@@ -1,0 +1,835 @@
+{
+ "voz": "pt-BR-FranciscaNeural",
+ "rate": "+0%",
+ "falas": [
+  {
+   "texto": "Cúria Online apresenta: Fiel Online.",
+   "arquivo": "fala_1.mp3",
+   "duracao": 3.336,
+   "palavras": [
+    {
+     "palavra": "Cúria",
+     "ini": 0.1,
+     "fim": 0.387
+    },
+    {
+     "palavra": "Online",
+     "ini": 0.4,
+     "fim": 0.788
+    },
+    {
+     "palavra": "apresenta",
+     "ini": 0.8,
+     "fim": 1.45
+    },
+    {
+     "palavra": "Fiel",
+     "ini": 1.6,
+     "fim": 1.938
+    },
+    {
+     "palavra": "Online",
+     "ini": 1.95,
+     "fim": 2.475
+    }
+   ]
+  },
+  {
+   "texto": "Contribuir com a sua paróquia ficou muito mais fácil.",
+   "arquivo": "fala_2.mp3",
+   "duracao": 3.768,
+   "palavras": [
+    {
+     "palavra": "Contribuir",
+     "ini": 0.1,
+     "fim": 0.688
+    },
+    {
+     "palavra": "com",
+     "ini": 0.7,
+     "fim": 0.825
+    },
+    {
+     "palavra": "a",
+     "ini": 0.838,
+     "fim": 0.888
+    },
+    {
+     "palavra": "sua",
+     "ini": 0.9,
+     "fim": 1.113
+    },
+    {
+     "palavra": "paróquia",
+     "ini": 1.125,
+     "fim": 1.575
+    },
+    {
+     "palavra": "ficou",
+     "ini": 1.587,
+     "fim": 1.862
+    },
+    {
+     "palavra": "muito",
+     "ini": 1.875,
+     "fim": 2.2
+    },
+    {
+     "palavra": "mais",
+     "ini": 2.212,
+     "fim": 2.438
+    },
+    {
+     "palavra": "fácil",
+     "ini": 2.45,
+     "fim": 2.9
+    }
+   ]
+  },
+  {
+   "texto": "Na missa, procure o QR Code no banco da igreja e aponte a câmera do celular.",
+   "arquivo": "fala_3.mp3",
+   "duracao": 5.64,
+   "palavras": [
+    {
+     "palavra": "Na",
+     "ini": 0.1,
+     "fim": 0.275
+    },
+    {
+     "palavra": "missa",
+     "ini": 0.287,
+     "fim": 0.712
+    },
+    {
+     "palavra": "procure",
+     "ini": 0.75,
+     "fim": 1.15
+    },
+    {
+     "palavra": "o",
+     "ini": 1.163,
+     "fim": 1.213
+    },
+    {
+     "palavra": "QR",
+     "ini": 1.225,
+     "fim": 1.6
+    },
+    {
+     "palavra": "Code",
+     "ini": 1.613,
+     "fim": 1.913
+    },
+    {
+     "palavra": "no",
+     "ini": 1.925,
+     "fim": 2.025
+    },
+    {
+     "palavra": "banco",
+     "ini": 2.038,
+     "fim": 2.375
+    },
+    {
+     "palavra": "da",
+     "ini": 2.388,
+     "fim": 2.513
+    },
+    {
+     "palavra": "igreja",
+     "ini": 2.525,
+     "fim": 3.062
+    },
+    {
+     "palavra": "e",
+     "ini": 3.112,
+     "fim": 3.2
+    },
+    {
+     "palavra": "aponte",
+     "ini": 3.212,
+     "fim": 3.65
+    },
+    {
+     "palavra": "a",
+     "ini": 3.663,
+     "fim": 3.712
+    },
+    {
+     "palavra": "câmera",
+     "ini": 3.737,
+     "fim": 4.112
+    },
+    {
+     "palavra": "do",
+     "ini": 4.125,
+     "fim": 4.225
+    },
+    {
+     "palavra": "celular",
+     "ini": 4.237,
+     "fim": 4.775
+    }
+   ]
+  },
+  {
+   "texto": "A página da sua paróquia abre na hora: toque em Contribuir agora e escolha o tipo.",
+   "arquivo": "fala_4.mp3",
+   "duracao": 5.664,
+   "palavras": [
+    {
+     "palavra": "A",
+     "ini": 0.1,
+     "fim": 0.213
+    },
+    {
+     "palavra": "página",
+     "ini": 0.225,
+     "fim": 0.637
+    },
+    {
+     "palavra": "da",
+     "ini": 0.65,
+     "fim": 0.75
+    },
+    {
+     "palavra": "sua",
+     "ini": 0.762,
+     "fim": 0.975
+    },
+    {
+     "palavra": "paróquia",
+     "ini": 0.988,
+     "fim": 1.45
+    },
+    {
+     "palavra": "abre",
+     "ini": 1.462,
+     "fim": 1.75
+    },
+    {
+     "palavra": "na",
+     "ini": 1.762,
+     "fim": 1.9
+    },
+    {
+     "palavra": "hora",
+     "ini": 1.913,
+     "fim": 2.212
+    },
+    {
+     "palavra": "toque",
+     "ini": 2.475,
+     "fim": 2.75
+    },
+    {
+     "palavra": "em",
+     "ini": 2.763,
+     "fim": 2.825
+    },
+    {
+     "palavra": "Contribuir",
+     "ini": 2.837,
+     "fim": 3.388
+    },
+    {
+     "palavra": "agora",
+     "ini": 3.4,
+     "fim": 3.825
+    },
+    {
+     "palavra": "e",
+     "ini": 3.85,
+     "fim": 3.9
+    },
+    {
+     "palavra": "escolha",
+     "ini": 3.913,
+     "fim": 4.287
+    },
+    {
+     "palavra": "o",
+     "ini": 4.3,
+     "fim": 4.337
+    },
+    {
+     "palavra": "tipo",
+     "ini": 4.35,
+     "fim": 4.787
+    }
+   ]
+  },
+  {
+   "texto": "Na oferta, o nome é opcional: você pode contribuir de forma anônima.",
+   "arquivo": "fala_5.mp3",
+   "duracao": 5.304,
+   "palavras": [
+    {
+     "palavra": "Na",
+     "ini": 0.1,
+     "fim": 0.325
+    },
+    {
+     "palavra": "oferta",
+     "ini": 0.338,
+     "fim": 0.875
+    },
+    {
+     "palavra": "o",
+     "ini": 0.975,
+     "fim": 1.05
+    },
+    {
+     "palavra": "nome",
+     "ini": 1.062,
+     "fim": 1.312
+    },
+    {
+     "palavra": "é",
+     "ini": 1.325,
+     "fim": 1.375
+    },
+    {
+     "palavra": "opcional",
+     "ini": 1.387,
+     "fim": 1.938
+    },
+    {
+     "palavra": "você",
+     "ini": 2.212,
+     "fim": 2.438
+    },
+    {
+     "palavra": "pode",
+     "ini": 2.45,
+     "fim": 2.775
+    },
+    {
+     "palavra": "contribuir",
+     "ini": 2.788,
+     "fim": 3.375
+    },
+    {
+     "palavra": "de",
+     "ini": 3.388,
+     "fim": 3.5
+    },
+    {
+     "palavra": "forma",
+     "ini": 3.513,
+     "fim": 3.888
+    },
+    {
+     "palavra": "anônima",
+     "ini": 3.9,
+     "fim": 4.438
+    }
+   ]
+  },
+  {
+   "texto": "Escolha o valor e a comunidade, toque em Gerar QR Code Pix e confirme os dados.",
+   "arquivo": "fala_6.mp3",
+   "duracao": 5.976,
+   "palavras": [
+    {
+     "palavra": "Escolha",
+     "ini": 0.1,
+     "fim": 0.562
+    },
+    {
+     "palavra": "o",
+     "ini": 0.575,
+     "fim": 0.6
+    },
+    {
+     "palavra": "valor",
+     "ini": 0.613,
+     "fim": 1.013
+    },
+    {
+     "palavra": "e",
+     "ini": 1.025,
+     "fim": 1.075
+    },
+    {
+     "palavra": "a",
+     "ini": 1.087,
+     "fim": 1.137
+    },
+    {
+     "palavra": "comunidade",
+     "ini": 1.15,
+     "fim": 1.938
+    },
+    {
+     "palavra": "toque",
+     "ini": 2.075,
+     "fim": 2.363
+    },
+    {
+     "palavra": "em",
+     "ini": 2.375,
+     "fim": 2.45
+    },
+    {
+     "palavra": "Gerar",
+     "ini": 2.462,
+     "fim": 2.837
+    },
+    {
+     "palavra": "QR",
+     "ini": 2.862,
+     "fim": 3.2
+    },
+    {
+     "palavra": "Code",
+     "ini": 3.212,
+     "fim": 3.512
+    },
+    {
+     "palavra": "Pix",
+     "ini": 3.525,
+     "fim": 3.812
+    },
+    {
+     "palavra": "e",
+     "ini": 3.825,
+     "fim": 3.938
+    },
+    {
+     "palavra": "confirme",
+     "ini": 3.962,
+     "fim": 4.475
+    },
+    {
+     "palavra": "os",
+     "ini": 4.487,
+     "fim": 4.575
+    },
+    {
+     "palavra": "dados",
+     "ini": 4.588,
+     "fim": 5.1
+    }
+   ]
+  },
+  {
+   "texto": "Agora é só pagar: escaneie o QR Code ou copie o código e cole no aplicativo do seu banco.",
+   "arquivo": "fala_7.mp3",
+   "duracao": 6.984,
+   "palavras": [
+    {
+     "palavra": "Agora",
+     "ini": 0.1,
+     "fim": 0.463
+    },
+    {
+     "palavra": "é",
+     "ini": 0.475,
+     "fim": 0.512
+    },
+    {
+     "palavra": "só",
+     "ini": 0.525,
+     "fim": 0.7
+    },
+    {
+     "palavra": "pagar",
+     "ini": 0.713,
+     "fim": 1.163
+    },
+    {
+     "palavra": "escaneie",
+     "ini": 1.462,
+     "fim": 2.0
+    },
+    {
+     "palavra": "o",
+     "ini": 2.013,
+     "fim": 2.075
+    },
+    {
+     "palavra": "QR",
+     "ini": 2.087,
+     "fim": 2.462
+    },
+    {
+     "palavra": "Code",
+     "ini": 2.487,
+     "fim": 2.875
+    },
+    {
+     "palavra": "ou",
+     "ini": 2.95,
+     "fim": 3.062
+    },
+    {
+     "palavra": "copie",
+     "ini": 3.075,
+     "fim": 3.5
+    },
+    {
+     "palavra": "o",
+     "ini": 3.513,
+     "fim": 3.575
+    },
+    {
+     "palavra": "código",
+     "ini": 3.587,
+     "fim": 4.075
+    },
+    {
+     "palavra": "e",
+     "ini": 4.1,
+     "fim": 4.188
+    },
+    {
+     "palavra": "cole",
+     "ini": 4.2,
+     "fim": 4.538
+    },
+    {
+     "palavra": "no",
+     "ini": 4.55,
+     "fim": 4.65
+    },
+    {
+     "palavra": "aplicativo",
+     "ini": 4.662,
+     "fim": 5.312
+    },
+    {
+     "palavra": "do",
+     "ini": 5.325,
+     "fim": 5.425
+    },
+    {
+     "palavra": "seu",
+     "ini": 5.438,
+     "fim": 5.65
+    },
+    {
+     "palavra": "banco",
+     "ini": 5.662,
+     "fim": 6.1
+    }
+   ]
+  },
+  {
+   "texto": "Para o dízimo, você se identifica com o seu CPF.",
+   "arquivo": "fala_8.mp3",
+   "duracao": 4.104,
+   "palavras": [
+    {
+     "palavra": "Para",
+     "ini": 0.1,
+     "fim": 0.3
+    },
+    {
+     "palavra": "o",
+     "ini": 0.312,
+     "fim": 0.362
+    },
+    {
+     "palavra": "dízimo",
+     "ini": 0.375,
+     "fim": 0.875
+    },
+    {
+     "palavra": "você",
+     "ini": 1.05,
+     "fim": 1.312
+    },
+    {
+     "palavra": "se",
+     "ini": 1.325,
+     "fim": 1.425
+    },
+    {
+     "palavra": "identifica",
+     "ini": 1.438,
+     "fim": 2.112
+    },
+    {
+     "palavra": "com",
+     "ini": 2.125,
+     "fim": 2.275
+    },
+    {
+     "palavra": "o",
+     "ini": 2.288,
+     "fim": 2.325
+    },
+    {
+     "palavra": "seu",
+     "ini": 2.337,
+     "fim": 2.525
+    },
+    {
+     "palavra": "CPF",
+     "ini": 2.538,
+     "fim": 3.225
+    }
+   ]
+  },
+  {
+   "texto": "Se ainda não tiver cadastro, é só fazer o seu, em três passos rápidos.",
+   "arquivo": "fala_9.mp3",
+   "duracao": 5.28,
+   "palavras": [
+    {
+     "palavra": "Se",
+     "ini": 0.1,
+     "fim": 0.312
+    },
+    {
+     "palavra": "ainda",
+     "ini": 0.325,
+     "fim": 0.637
+    },
+    {
+     "palavra": "não",
+     "ini": 0.65,
+     "fim": 0.812
+    },
+    {
+     "palavra": "tiver",
+     "ini": 0.825,
+     "fim": 1.137
+    },
+    {
+     "palavra": "cadastro",
+     "ini": 1.15,
+     "fim": 1.775
+    },
+    {
+     "palavra": "é",
+     "ini": 1.863,
+     "fim": 1.925
+    },
+    {
+     "palavra": "só",
+     "ini": 1.938,
+     "fim": 2.125
+    },
+    {
+     "palavra": "fazer",
+     "ini": 2.138,
+     "fim": 2.475
+    },
+    {
+     "palavra": "o",
+     "ini": 2.487,
+     "fim": 2.55
+    },
+    {
+     "palavra": "seu",
+     "ini": 2.562,
+     "fim": 2.913
+    },
+    {
+     "palavra": "em",
+     "ini": 2.987,
+     "fim": 3.1
+    },
+    {
+     "palavra": "três",
+     "ini": 3.112,
+     "fim": 3.4
+    },
+    {
+     "palavra": "passos",
+     "ini": 3.413,
+     "fim": 3.775
+    },
+    {
+     "palavra": "rápidos",
+     "ini": 3.788,
+     "fim": 4.4
+    }
+   ]
+  },
+  {
+   "texto": "Depois que a paróquia aprovar o cadastro, o dízimo é feito do mesmo jeito que a oferta.",
+   "arquivo": "fala_10.mp3",
+   "duracao": 5.928,
+   "palavras": [
+    {
+     "palavra": "Depois",
+     "ini": 0.1,
+     "fim": 0.512
+    },
+    {
+     "palavra": "que",
+     "ini": 0.525,
+     "fim": 0.6
+    },
+    {
+     "palavra": "a",
+     "ini": 0.613,
+     "fim": 0.663
+    },
+    {
+     "palavra": "paróquia",
+     "ini": 0.675,
+     "fim": 1.113
+    },
+    {
+     "palavra": "aprovar",
+     "ini": 1.125,
+     "fim": 1.525
+    },
+    {
+     "palavra": "o",
+     "ini": 1.538,
+     "fim": 1.575
+    },
+    {
+     "palavra": "cadastro",
+     "ini": 1.587,
+     "fim": 2.212
+    },
+    {
+     "palavra": "o",
+     "ini": 2.487,
+     "fim": 2.562
+    },
+    {
+     "palavra": "dízimo",
+     "ini": 2.575,
+     "fim": 2.975
+    },
+    {
+     "palavra": "é",
+     "ini": 2.987,
+     "fim": 3.025
+    },
+    {
+     "palavra": "feito",
+     "ini": 3.038,
+     "fim": 3.4
+    },
+    {
+     "palavra": "do",
+     "ini": 3.413,
+     "fim": 3.525
+    },
+    {
+     "palavra": "mesmo",
+     "ini": 3.538,
+     "fim": 3.938
+    },
+    {
+     "palavra": "jeito",
+     "ini": 3.95,
+     "fim": 4.338
+    },
+    {
+     "palavra": "que",
+     "ini": 4.35,
+     "fim": 4.438
+    },
+    {
+     "palavra": "a",
+     "ini": 4.45,
+     "fim": 4.5
+    },
+    {
+     "palavra": "oferta",
+     "ini": 4.513,
+     "fim": 5.062
+    }
+   ]
+  },
+  {
+   "texto": "Escaneie, escolha e contribua com o Fiel Online.",
+   "arquivo": "fala_11.mp3",
+   "duracao": 4.08,
+   "palavras": [
+    {
+     "palavra": "Escaneie",
+     "ini": 0.1,
+     "fim": 0.7
+    },
+    {
+     "palavra": "escolha",
+     "ini": 0.9,
+     "fim": 1.413
+    },
+    {
+     "palavra": "e",
+     "ini": 1.425,
+     "fim": 1.488
+    },
+    {
+     "palavra": "contribua",
+     "ini": 1.5,
+     "fim": 2.138
+    },
+    {
+     "palavra": "com",
+     "ini": 2.15,
+     "fim": 2.3
+    },
+    {
+     "palavra": "o",
+     "ini": 2.312,
+     "fim": 2.337
+    },
+    {
+     "palavra": "Fiel",
+     "ini": 2.35,
+     "fim": 2.7
+    },
+    {
+     "palavra": "Online",
+     "ini": 2.712,
+     "fim": 3.212
+    }
+   ]
+  },
+  {
+   "texto": "Cúria Online: missão de servir a Igreja.",
+   "arquivo": "fala_12.mp3",
+   "duracao": 3.48,
+   "palavras": [
+    {
+     "palavra": "Cúria",
+     "ini": 0.1,
+     "fim": 0.375
+    },
+    {
+     "palavra": "Online",
+     "ini": 0.388,
+     "fim": 0.887
+    },
+    {
+     "palavra": "missão",
+     "ini": 1.087,
+     "fim": 1.475
+    },
+    {
+     "palavra": "de",
+     "ini": 1.488,
+     "fim": 1.575
+    },
+    {
+     "palavra": "servir",
+     "ini": 1.587,
+     "fim": 1.987
+    },
+    {
+     "palavra": "a",
+     "ini": 2.0,
+     "fim": 2.062
+    },
+    {
+     "palavra": "Igreja",
+     "ini": 2.075,
+     "fim": 2.6
+    }
+   ]
+  }
+ ]
+}
