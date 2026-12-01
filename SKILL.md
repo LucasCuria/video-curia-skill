@@ -73,6 +73,20 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
 4. **Áudio**: música sintetizada (96 bpm D–A–Bm–G nas apresentações; 104 bpm G–D–Em–C no Festa), efeitos (whoosh,
    blip, toque, sino), ducking sob a voz, −14 LUFS, true peak ≤ −1,5 dBTP (no MP4: o AAC soma uns 0,1–0,3 dB; no
    Cúria Zap o teto da trilha foi −1,8 para o MP4 ficar em −1,8).
+5. **Capa (thumb) — SEMPRE, em todo vídeo e em cada formato** (pedido do usuário: "pra sempre sair com uma thumb
+   bonita referente ao assunto do vídeo"). Sem isso a miniatura é o 1º quadro, que é o fundo vazio da abertura.
+   - Desenhe uma capa própria em vetor, no padrão da série, **sobre o assunto do vídeo**: o título curto e grande
+     (o nome do produto ou do tema), uma frase de apoio, a logo (do produto, ou a vertical da Cúria quando não há
+     produto) e um painel com o elemento visual mais forte do vídeo (o aparelho com a tela principal, ou a
+     ilustração-chave). Referência: `capa()` em `escala_video.py` (fundo claro, pílula, "O FIM DA ESCALA", 6×1 riscado →
+     5×2, painel marinho com a igreja, o "sim" e a semana com as folgas; 16:9 texto à esquerda e painel à direita,
+     9:16 empilhado). Letras grandes: a capa é vista pequena.
+   - No script: função `capa(c)`, `--thumb ARQ.png` (só grava a capa) e `--capa` (o **1º quadro** do vídeo vira a capa:
+     WhatsApp e redes usam esse quadro; passe a flag também para os processos do Pool no `initargs`).
+   - Depois do render, **embuta a capa** no MP4 como capa (`attached_pic`, para o Explorer/players) e salve a capa em
+     JPG ao lado do vídeo (`<nome>-capa.jpg`, para subir como capa no Instagram/YouTube):
+     `ffmpeg -i video.mp4 -i capa.jpg -map 0 -map 1 -c copy -disposition:v:1 attached_pic saida.mp4`.
+   - Olhe a capa ampliada antes de renderizar (nada apertado: o usuário notou a seta colada no "5×2").
 
 ## Padrão visual
 - Abertura clara com o logo se montando (cruz cai, nome aparece) e frase sincronizada com a fala; meio em azul-
@@ -189,6 +203,8 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   maquininha diz, na fala 7).
 
 ## Conferência antes de entregar
+- Capa: o 1º quadro do MP4 é a capa, a capa está embutida (`ffprobe` mostra o stream `attached_pic`) e o JPG está na
+  pasta, em cada formato.
 - ffprobe: quadros decodificados = soma das partes; duração.
 - ebur128: −14 LUFS e pico.
 - Emendas entre partes sem salto; folha de quadros extraídos do MP4 olhada inteira.
@@ -243,6 +259,28 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   Narração `--video escala --rate +5%`; rode com `PYTHONPATH="<pylib>;<scripts da skill>"`; `--imagens` = as
   máscaras de `base/marca/`. Entrega na pasta de trabalho como `curia-online-fim-da-escala-6x1.mp4`.
   A EC é promulgada pelo Congresso (não "sancionada"): o vídeo fala só em "Emenda Constitucional 141".
+  **2ª versão** (feedback da revisora, Katia: "achei muito rápido", "juntou perguntas", "eles terão que assimilar"):
+  narração `--video escala2 --rate +0%`, cada pergunta dita em voz alta antes da resposta, falas como **listas de
+  frases** unidas com pausa (`narracao.frases`, 0,55 s depois de "?" e 0,7 s nas outras), 1,3 s entre as cenas e a
+  última cena 1 s parada antes do fim (~2min55). Pedidos de conteúdo: "Sim, vale para as igrejas que possuem
+  empregados contratados pelo regime da CLT"; as 40 horas já em 2026 são **opcionais** ("se quiser, a paróquia pode
+  optar": há sindicatos que não querem que vá direto); jornada reduzida **mantém as horas mas tem as duas folgas**;
+  a semana dos dias (cenas 2 e 5) maior ("dar zoom"). A 1ª versão ficou em `Versões antigas\...-v1.mp4`.
+  Público: paróquias de todas as dioceses e também as redes sociais (candidato a versão vertical).
+  **3ª versão** ("tô achando longe e desproporcional", "deixar mais próximo com zoom", e o usuário: "pode aumentar
+  de fato o tamanho"): as ilustrações são desenhadas no espaço antigo e ampliadas `ILU_K` 1,25 em volta de `ILU_C`
+  (1395, 530); coluna com título até 100 px, etiquetas 37 px (altura 90), notas 27 px; `confere_coluna()` barra
+  etiqueta ou nota que passe de x 905. Com a ampliação, nada da ilustração pode ficar em x > 1534 e y > 870 no espaço
+  antigo (é onde o selo cai). Também tirou "inclusive o piso" do salário (pedido da Katia). **Prefira já começar
+  assim: elementos grandes, que ocupem a tela; a revisora achou pequeno o que parecia equilibrado no computador.**
+  **4ª versão** (o usuário: "achei muito pausado e meio lento... achar um equilíbrio"): narração
+  `--video escala3 --rate +7%` (mesmo texto, pausas 0,35 s depois de "?" e 0,45 s nas outras), 0,9 s entre as cenas,
+  última cena 0,6 s parada (~2min37). Ritmo de referência para informativo em perguntas e respostas: 1min48 (+5%,
+  sem pausas, perguntas juntas) foi rápido demais; 2min55 (+0%, pausas 0,55/0,7, 1,3 s entre cenas) lento demais.
+  **Vertical** (`--vertical`, `curia-online-fim-da-escala-6x1-vertical.mp4`, mesma narração e trilha): selo em cima à
+  direita, texto da cena a partir de y 185 (assert se passar de 1000) e a ilustração no espaço livre embaixo, por cena:
+  escala `min(1,18, livre/680)` (as ilustrações têm ~680 de altura no espaço antigo, topo em y 190) e centralizada
+  quando sobra; título com o 6×1 → 5×2 a 0,95 no meio da altura; abertura e bordão com `CL_TOPO` 560/590.
 - `zap_video.py`, `zap_telas.py`, `texto_wa.py`, `zap_logo.py`: apresentação do Cúria Zap (WhatsApp no iPhone em
   vetor, alfinetada, integração com o Cúria Online, marca). `zap_telas.py` prepara as telas da gravação (contato e
   saudação com a paróquia do exemplo, QR fictício, folhas e balão como camadas); `zap_logo.py` separa a logo do Zap em partes

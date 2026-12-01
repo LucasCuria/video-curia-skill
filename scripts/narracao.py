@@ -242,7 +242,56 @@ FALAS_ESCALA = [
     "Cúria Online: missão de servir a Igreja.",
 ]
 
-FALAS = {"escala": FALAS_ESCALA, "online": FALAS_ONLINE, "festa": FALAS_FESTA, "relatorios": FALAS_RELATORIOS, "estoque": FALAS_ESTOQUE,
+# 2ª versão (feedback: "achei muito rápido", "juntou perguntas"): cada pergunta é feita em voz alta antes da resposta, a
+# voz sem acelerar (--rate +0%) e cada fala é uma lista de frases, sintetizadas à parte e unidas com uma pausa
+# (PAUSA_PERGUNTA depois de "?", PAUSA_FRASE nas outras). O vídeo continua com 10 cenas
+FALAS_ESCALA2 = [
+    "Cúria Online apresenta: o fim da escala seis por um na paróquia.",
+    ["A Emenda Constitucional cento e quarenta e um mudou a jornada de trabalho.",
+     "Ela vale para a igreja?",
+     "Sim. Vale para as igrejas que possuem empregados contratados pelo regime da CLT."],
+    ["O que muda?",
+     "São duas mudanças: dois dias de descanso por semana e menos horas de trabalho.",
+     "E sem reduzir o salário."],
+    ["Quando isso começa?",
+     "Em dezesseis de dezembro de dois mil e vinte e seis, a jornada cai de quarenta e quatro para quarenta e duas "
+     "horas semanais.",
+     "Um ano depois, em dezembro de dois mil e vinte e sete, cai para quarenta.",
+     "E, se quiser, a paróquia pode optar pelas quarenta horas já agora."],
+    ["Uma dica: o dia dezesseis cai numa quarta-feira.",
+     "Então, comece a nova escala na segunda, dia catorze."],
+    ["As duas folgas precisam ser seguidas?",
+     "Não. Podem ser seguidas ou separadas.",
+     "Precisam ser no sábado e no domingo?",
+     "Também não. Mas uma delas, de preferência, no domingo.",
+     "E não vale dividir: cada folga tem vinte e quatro horas seguidas."],
+    ["Quem tem direito às duas folgas?",
+     "Todos. Quem tem jornada reduzida, de quatro ou seis horas por dia, não precisa reduzir as horas, "
+     "mas deve ter as duas folgas.",
+     "A paróquia com um só funcionário também.",
+     "E quem já trabalha de segunda a sexta, com quarenta e quatro horas, precisa reduzir a jornada."],
+    ["Atenção!",
+     "Pagar hora extra no lugar da folga? Não pode.",
+     "Secretaria fechada ao público, mas com trabalho interno? Não é folga.",
+     "E a falta sem justificativa desconta o dia e só um descanso remunerado."],
+    ["A igreja pode continuar abrindo todos os dias?",
+     "Pode. O que muda é a escala de cada funcionário.",
+     "E, na transição, as quarenta e duas horas podem ser feitas em cinco dias de até oito horas e vinte e quatro "
+     "minutos."],
+    ["E se a paróquia quiser meio expediente no sábado?",
+     "Os outros dias passam de oito horas e vinte e quatro, e é preciso um acordo de compensação.",
+     "O caminho mais seguro é o acordo coletivo com o sindicato."],
+    ["Por fim: definiu os novos horários?",
+     "Envie ao Departamento Pessoal, para atualizar os contratos e o eSocial."],
+    "Cúria Online: missão de servir a Igreja.",
+]
+PAUSA_PERGUNTA, PAUSA_FRASE = 0.55, 0.7
+# 4ª versão do vídeo ("achei muito pausado e meio lento"): o mesmo texto, voz a +7% e pausas menores (equilíbrio
+# entre a 1ª, rápida demais, e a 3ª): narracao.py --video escala3 --rate +7%
+FALAS_ESCALA3 = FALAS_ESCALA2
+PAUSAS = {"escala3": (0.35, 0.45)}
+
+FALAS = {"escala": FALAS_ESCALA, "escala2": FALAS_ESCALA2, "escala3": FALAS_ESCALA3, "online": FALAS_ONLINE, "festa": FALAS_FESTA, "relatorios": FALAS_RELATORIOS, "estoque": FALAS_ESTOQUE,
          "online2": FALAS_ONLINE2, "online3": FALAS_ONLINE3, "online4": FALAS_ONLINE4, "online5": FALAS_ONLINE5,
          "online6": FALAS_ONLINE6, "exportacao": FALAS_EXPORTACAO, "exportacao2": FALAS_EXPORTACAO2, "pay": FALAS_PAY, "maquininha": FALAS_MAQUININHA, "maquininha2": FALAS_MAQUININHA2, "maquininha3": FALAS_MAQUININHA3,
          "fiel": FALAS_FIEL, "fiel2": FALAS_FIEL2, "fiel3": FALAS_FIEL3, "festa_maq": FALAS_FESTA_MAQ, "zap": FALAS_ZAP}
@@ -268,6 +317,36 @@ def duracao(mp3):
     return float(out.strip())
 
 
+async def frases(textos, mp3, rate, sr=24000, pausas=None):
+    """Sintetiza cada frase à parte (conferindo o corte do fim), junta com pausas e desloca o tempo das palavras."""
+    import numpy as np
+    partes, palavras, t0 = [], [], 0.0
+    for j, tx in enumerate(textos):
+        tmp = mp3 + f".parte{j}.mp3"
+        for _ in range(6):
+            pw = await sintetizar(tx, tmp, rate)
+            if duracao(tmp) >= pw[-1]["fim"] + 0.1:
+                break
+        else:
+            raise SystemExit(f"frase cortada: {tx}")
+        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", tmp, "-ac", "1", "-ar", str(sr), "-f", "s16le", "-"],
+                             capture_output=True, check=True, stdin=subprocess.DEVNULL).stdout
+        a = np.frombuffer(raw, np.int16)
+        os.remove(tmp)
+        palavras += [{"palavra": w["palavra"], "ini": round(w["ini"] + t0, 3), "fim": round(w["fim"] + t0, 3)}
+                     for w in pw]
+        if j < len(textos) - 1:
+            pp, pf = pausas or (PAUSA_PERGUNTA, PAUSA_FRASE)
+            pausa = pp if tx.rstrip().endswith("?") else pf
+            a = np.concatenate([a, np.zeros(int(pausa * sr), np.int16)])
+        partes.append(a)
+        t0 += len(a) / sr
+    tudo = np.concatenate(partes)
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "s16le", "-ar", str(sr), "-ac", "1", "-i", "-",
+                    "-c:a", "libmp3lame", "-b:a", "96k", mp3], input=tudo.tobytes(), check=True)
+    return palavras
+
+
 async def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dir", required=True)
@@ -287,6 +366,12 @@ async def main():
             meta.append(antigo[i])
             continue
         mp3 = os.path.join(args.dir, f"fala_{i + 1}.mp3")
+        if isinstance(texto, list):      # frases separadas, unidas com pausa
+            palavras = await frases(texto, mp3, args.rate, pausas=PAUSAS.get(args.video))
+            meta.append({"texto": " ".join(texto), "arquivo": os.path.basename(mp3), "duracao": duracao(mp3),
+                         "palavras": palavras})
+            print(f"{i + 1}: {meta[-1]['duracao']:.2f}s  {len(palavras)} palavras ({len(texto)} frases)")
+            continue
         # o edge-tts às vezes corta o fim do áudio (na maquininha, "opções" saiu "ops": o arquivo acabava 0,4 s antes do
         # fim da última palavra). Confere e gera de novo; se não resolver, para
         for tent in range(6):
