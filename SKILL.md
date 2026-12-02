@@ -26,13 +26,17 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
 - **Pix dinâmico gratuito** (vale para todos os produtos: Cúria Online, Zap, Pay, Eventos...): o Pix dinâmico é uma
   cobrança Pix gerada pelo banco parceiro (a **Cresol**) na conta em que a paróquia recebe o dinheiro dos fiéis. Na
   maioria dos bancos a instituição paga uma taxa por Pix recebido (uns R$ 0,10 cada); com a Cúria não há taxa. Sempre
-  que o vídeo mostrar Pix, **reforce que é gratuito / sem taxa para a paróquia** (fala, etiqueta "Pix gratuito" ou
-  "Sem taxa", selo "GRÁTIS" no QR Code). Não cite o nome do banco no vídeo, salvo pedido.
+  que o vídeo mostrar Pix, **diga que é gratuito**, mas **numa menção só e leve** ("a paróquia recebe pelo Pix
+  dinâmico, que é gratuito", etiqueta "Gratuito", selo pequeno "GRÁTIS"). No Cúria Eventos o usuário achou que
+  "forçou muito" a versão com "sem taxa por Pix recebido", taxa riscada e R$ 0,00: "deixa só até o recebido". Não
+  fale de taxa nem compare com outros bancos, e não cite o nome do banco no vídeo, salvo pedido.
   **Quem paga usa um Pix comum**: o fiel/participante "paga no Pix", nunca "paga pelo Pix dinâmico" (o usuário corrigiu).
   O Pix dinâmico é do lado da **paróquia**, que recebe por ele: "a paróquia recebe pelo Pix dinâmico, que é gratuito".
 - **Cúria Eventos**: a integração com o **Cúria Festa é opcional** (nunca "já vem integrado"); com o Cúria Online é
   direta. Na inscrição o participante paga só no Pix e recebe o ingresso com QR Code (tela, e-mail e ficha em PDF),
-  lido pela equipe no "Validador de QR Code" (check-in).
+  lido pela equipe no "Validador de QR Code" (check-in). A página pública se divulga pelo link ou por um QR Code
+  próprio (modal "QR Code da página pública", baixa em SVG/PNG). Roteiro e prints em
+  `C:\Curia Online\edits\#\2026\Curia Eventos\` (`roteiro-curia-eventos-apresentacao.md`, `Logo\`, `Prints\`).
 - Vídeos **curtos** ("o mais breve possível"); tutoriais até ~1 min; apresentações 30–50 s.
 - Voz não muito rápida (o usuário reclamou de vídeo corrido): rate +0% a +8%.
 - Formato padrão 1920x1080 @ 60 fps (16:9); vertical (1080x1920) só quando pedir: os scripts que aceitam
