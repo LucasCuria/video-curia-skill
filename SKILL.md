@@ -26,10 +26,10 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
 - **Pix dinâmico gratuito** (vale para todos os produtos: Cúria Online, Zap, Pay, Eventos...): o Pix dinâmico é uma
   cobrança Pix gerada pelo banco parceiro (a **Cresol**) na conta em que a paróquia recebe o dinheiro dos fiéis. Na
   maioria dos bancos a instituição paga uma taxa por Pix recebido (uns R$ 0,10 cada); com a Cúria não há taxa. Sempre
-  que o vídeo mostrar Pix, **diga que é gratuito**, mas **numa menção só e leve** ("a paróquia recebe pelo Pix
-  dinâmico, que é gratuito", etiqueta "Gratuito", selo pequeno "GRÁTIS"). No Cúria Eventos o usuário achou que
-  "forçou muito" a versão com "sem taxa por Pix recebido", taxa riscada e R$ 0,00: "deixa só até o recebido". Não
-  fale de taxa nem compare com outros bancos, e não cite o nome do banco no vídeo, salvo pedido.
+  que o vídeo mostrar Pix, **diga que é gratuito**, numa menção só: a fala aprovada no Cúria Eventos é "E a paróquia
+  recebe pelo Pix dinâmico, que é gratuito: sem taxa por Pix recebido." (o usuário gostou do "sem taxa"). Na tela,
+  leve: etiqueta "Gratuito", selo pequeno "GRÁTIS"; taxa riscada e R$ 0,00 "forçou muito". Não compare com outros
+  bancos e não cite o nome do banco no vídeo, salvo pedido.
   **Quem paga usa um Pix comum**: o fiel/participante "paga no Pix", nunca "paga pelo Pix dinâmico" (o usuário corrigiu).
   O Pix dinâmico é do lado da **paróquia**, que recebe por ele: "a paróquia recebe pelo Pix dinâmico, que é gratuito".
 - **Cúria Eventos**: a integração com o **Cúria Festa é opcional** (nunca "já vem integrado"); com o Cúria Online é
