@@ -23,6 +23,11 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
 - QR Code real (Pix, link) não vai para o vídeo: gere um fictício do mesmo tamanho (`cv2.QRCodeEncoder`, mesma versão,
   código de exemplo em domínio de exemplo) e confira com `cv2.QRCodeDetector` que ele lê o código fictício.
 - Não mostre telas de um produto no vídeo de outro, salvo pedido (no Cúria Zap: "não mostre imagens do Curia Pay").
+- **Pix dinâmico gratuito** (vale para todos os produtos: Cúria Online, Zap, Pay, Eventos...): o Pix dinâmico é uma
+  cobrança Pix gerada pelo banco parceiro (a **Cresol**) na conta em que a paróquia recebe o dinheiro dos fiéis. Na
+  maioria dos bancos a instituição paga uma taxa por Pix recebido (uns R$ 0,10 cada); com a Cúria não há taxa. Sempre
+  que o vídeo mostrar Pix, **reforce que é gratuito / sem taxa para a paróquia** (fala, etiqueta "Pix gratuito" ou
+  "Sem taxa", selo "GRÁTIS" no QR Code). Não cite o nome do banco no vídeo, salvo pedido.
 - Vídeos **curtos** ("o mais breve possível"); tutoriais até ~1 min; apresentações 30–50 s.
 - Voz não muito rápida (o usuário reclamou de vídeo corrido): rate +0% a +8%.
 - Formato padrão 1920x1080 @ 60 fps (16:9); vertical (1080x1920) só quando pedir: os scripts que aceitam
