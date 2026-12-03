@@ -417,7 +417,7 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
     brancas, pílulas no verde `#025C45` e as faixas das transições em verde e laranja. As partes que eram claras
     (abertura, apresentação, encerramento, bordão e capa) ficam num **laranja claro e suave** (gradiente `#FFF1E3`
     → `#F9BE86`, brilho branco no lugar do azul), a pedido do usuário: "deixa o fundo laranja o vídeo todo, sem
-    forçar muito". O texto escuro e as logos continuam legíveis. Abertura, selo e bordão da
+    forçar muito". O texto escuro e as logos continuam legíveis. Os desenhos da abertura, do selo e do bordão da
     Cúria continuam iguais.
   - Capa (`capa()`, `--thumb`, `--capa`): logo do Cúria Festa, "Vendas da festa / na maquininha", as etiquetas (Pix
     dinâmico gratuito + Cresol, Crédito e débito, Caixa e relatórios), "Em parceria com Cresol" e a Clover com o
