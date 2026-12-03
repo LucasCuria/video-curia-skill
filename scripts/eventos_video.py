@@ -27,7 +27,7 @@ Uso:
   python eventos_video.py --imagens IMG --vo narracao_eventos --stills 3,12.5 --dir PASTA
   python eventos_video.py --imagens IMG --vo narracao_eventos --thumb capa.png
 IMG: web_novo/editor/validador/painel/relatorios.png e telas.json (eventos_telas.py), ev_*.png e ev_logo.json (logo do
-Cúria Eventos em partes), cl_*.png, cl.json e curia_h.png (marca Cúria Online), 15.png (logo do Cúria Festa), cresol.png (logo da Cresol) e 32.png
+Cúria Eventos em partes), cl_*.png, cl.json e curia_h.png (marca Cúria Online), 15.png (logo do Cúria Festa), cresol.svg (logo da Cresol, cresol_logo.py) e 32.png
 (notebook).
 """
 import argparse
@@ -40,6 +40,9 @@ import subprocess
 import sys
 import tempfile
 from multiprocessing import Pool
+
+if "--vertical" in sys.argv:          # antes de importar curia_video (W e H trocam: 1080x1920)
+    os.environ["CURIA_VERTICAL"] = "1"
 
 import cairo
 import cv2
@@ -54,6 +57,7 @@ import festa_video as fv
 from festa_video import MIN_P, keyed, sweep
 from pay_video import lowpass, true_peak
 import curia_marca as cm
+import cresol_logo as crl        # logo da Cresol em vetor (SVG oficial do site deles)
 import zap_video as zv          # etiquetas, moldura do iPhone e destaques (o mesmo padrão do Cúria Zap)
 import eventos_vetor as ev
 
@@ -63,7 +67,7 @@ P.update({k: _hex(v) for k, v in dict(e_excel="#16A34A", e_pdf="#E5493A", e_yell
 LEAD_A = 1.85                 # "Cúria Online apresenta": a onda revela "CURIA" quando ele é dito
 GAP_A = 1.4                   # da abertura à 1ª fala (o logo do Cúria Eventos se monta nesse respiro)
 GAPS = [0.55, 0.6, 0.75, 0.5, 0.65, 0.55, 0.6]
-GAP_F = 0.5                   # da última fala ao bordão
+GAP_F = 0.5 + 2.0             # da última fala ao bordão (+2 s: o encerramento fica mais tempo na tela)
 TAIL = 1.7
 DUR = 53.0                    # recalculado em load_assets: fim do bordão + TAIL
 NF = int(round(FPS * DUR))
@@ -125,12 +129,22 @@ P_FLUXO = (1240, 540, 0.5, 0.0)   # inscrição no celular, sozinho, mais ao cen
 P_SAI = (900, 1790, 0.47, 0.1)
 PAR = (1180, 300, 600, 360)       # cartão da paróquia: x, y, largura, altura
 PAR_RODAPE = 112                  # o cartão cresce para baixo com o rodapé "Pix dinâmico" + logo da Cresol
-CRESOL_H = 80                     # altura da logo da Cresol no rodapé (discreta)
-CRESOL_ALVO = (PAR[0] + PAR[2] - 36 - 58, PAR[1] + PAR[3] + PAR_RODAPE // 2 - 4)
+CRESOL_H = 80                     # altura da logo da Cresol (vertical) no rodapé, discreta
+CRESOL_ALVO = (PAR[0] + PAR[2] - 36 - 66, PAR[1] + PAR[3] + PAR_RODAPE // 2 - 4)
+PIXP = (1505, 335, 385, 250)      # inscrição, na tela do Pix: cartão "Pix dinâmico gratuito, em parceria com a" + logo
+SEGURA_FIM = 2.0                  # segundos a mais no encerramento do produto, para ler as etiquetas
 FICHA_POS = (1450, 505, 0.30)     # ficha em PDF ao lado do celular: centro e escala
 INT_C, INT_L, INT_R = (960, 560), (360, 560), (1560, 520)     # integração: Eventos, Cúria Online e Cúria Festa
 URL_R = (180, 1180, 620, 1256)    # pílula do link na câmera do celular
 TX_L, TX_MAXW = 110, 520          # coluna de texto (à esquerda do notebook e do celular)
+VERT = H > W                      # versão vertical (--vertical, 1080x1920)
+HW, HH = 1920, 1080               # o "palco" das cenas com notebook e celular é sempre desenhado em 16:9
+# vertical: o palco (a faixa x 690-1890, y 90-1010 do 16:9, onde ficam notebook, celular e cartões) vai inteiro
+# para baixo do texto, centrado em (W/2, PALCO_Y), na escala PALCO_S; o texto da seção fica em cima
+PALCO_S, PALCO_CX, PALCO_CY, PALCO_Y = 0.88, 1288, 550, 1250
+TX_V, TX_TOPO_V, TX_MAXW_V = 70, 210, 940
+if VERT:   # integração em coluna: Cúria Online em cima, Cúria Eventos no meio e o Cúria Festa embaixo
+    INT_C, INT_L, INT_R = (540, 1100), (540, 690), (540, 1430)
 
 FALAS, T, M, E = [], [], [], []
 ABRE, FIM = {}, {}
@@ -177,6 +191,9 @@ _ICON_ZAP = zv.icon
 
 def icone(c, name, x, y, color="white"):
     """Ícones das etiquetas: os de eventos_vetor (traço) e, os demais, os do Cúria Zap."""
+    if name == "cresol":                        # símbolo da Cresol (o anel) no círculo da etiqueta
+        crl.simbolo(c, x, y, 46)
+        return
     if name in _EV_IC:
         ev.ic(c, name, x, y, 23, P[color] if isinstance(color, str) else color, lw=2.4)
         return
@@ -205,19 +222,7 @@ def load_assets(img_dir, vo_dir):
     A["ev"] = {p: zv.surf_a8(np.asarray(Image.open(os.path.join(img_dir, f"ev_{p}.png")).convert("L")).copy())
                for p in ev.EV_PARTES}
     ev.prepara(A)
-    im = Image.open(os.path.join(img_dir, "cresol.png")).convert("RGBA")       # logo da Cresol (Pix dinâmico)
-    im = im.resize((round(im.width * 2 * CRESOL_H / im.height), 2 * CRESOL_H), Image.LANCZOS)
-    buf = io.BytesIO()
-    im.save(buf, "PNG")
-    buf.seek(0)
-    A["cresol"] = cairo.ImageSurface.create_from_png(buf)
-    sim = Image.open(os.path.join(img_dir, "cresol.png")).convert("RGBA")
-    sim = sim.crop(sim.crop((0, 0, sim.width, 190)).getbbox())                 # só o símbolo (o anel), sem o nome
-    sim = sim.resize((round(sim.width * 120 / sim.height), 120), Image.LANCZOS)
-    buf = io.BytesIO()
-    sim.save(buf, "PNG")
-    buf.seek(0)
-    A["cresol_sim"] = cairo.ImageSurface.create_from_png(buf)
+    crl.carrega(os.path.join(img_dir, "cresol.svg"))      # logo da Cresol (parceria do Pix dinâmico gratuito)
 
     GRAD_N = cairo.RadialGradient(W * 0.5, H * 0.34, 60, W * 0.5, H * 0.34, 1400)
     GRAD_N.add_color_stop_rgb(0, *P["z_hi"])
@@ -418,7 +423,8 @@ def build_timeline():
     K["sw2"] = E[6] + 0.42
     # 8. encerramento do produto e da marca
     K["ev_fim"] = max(T[7] - 0.06, K["sw2"] + 0.1)
-    K["fim"] = E[7] + 0.12
+    K["fim"] = E[7] + 0.12 + SEGURA_FIM
+    K["pix_sai"] = K["card_in"] - 0.1
     K["end_all"] = K["fim"] + 0.25
 
     # notebook, páginas e câmeras
@@ -445,7 +451,7 @@ def build_timeline():
         for (ta, _, _), (tb, _, mv) in zip(keys, keys[1:]):
             assert tb - mv >= ta - 1e-6, f"{nome}: movimento que chega em {tb:.2f}s começa antes de {ta:.2f}s"
     fundo =L_R[1] + LAP.get_height() * L_R[2] + 5
-    assert fundo <= cm.SELO[1] - 8, f"o notebook encosta no selo do canto: base em {fundo:.0f}"
+    assert VERT or fundo <= cm.SELO[1] - 8, f"o notebook encosta no selo do canto: base em {fundo:.0f}"
 
     # celular
     POSE[:] = [(0.0, P_BAIXO, 0.0), (K["fone_ok"], P_MEIO, 0.8), (K["lap_out"] + 0.55, P_FLUXO, 0.55),
@@ -533,8 +539,8 @@ def build_timeline():
                 (WT(3, "aprovação") - 0.05, "check", "Aprovação na hora", "z_green2", ("f", ev.R_STATUS_PIX))]),
         dict(tag="PARA A PARÓQUIA", g=("z_orange", "z_orange2"), head=["Direto para", "a paróquia"],
              t0=T[3] + 0.05, t1=E[3] + 0.45, chips=[
-                (K["dinamico"], "pix", "Pix dinâmico Cresol", "z_teal", ("v", CRESOL_ALVO)),
-                (K["gratis"], "check", "Gratuito", "z_green2", ("v", (PAR[0] + PAR[2] - 78, PAR[1] + 4)))]),
+                (K["dinamico"], "pix", "Pix dinâmico gratuito", "z_teal", ("v", (PAR[0] + 210, PAR[1] + 240))),
+                (K["cresol"], "cresol", "Em parceria com a Cresol", "white", ("v", CRESOL_ALVO))]),
         dict(tag="INGRESSO", g=("z_blue", "z_blue2"), head=["Ingresso com", "QR Code"],
              t0=T[4] + 0.05, t1=E[4] + 0.45, chips=[
                 (K["foco_ing"], "qr", "QR Code de entrada", "z_blue", ("f", qf)),
@@ -1381,17 +1387,11 @@ def paroquia(c, t):
         c.fill()
         cy = h + PAR_RODAPE / 2 - 4 + dy
         font(c, 26)
-        text(c, "Pix dinâmico", 44, cy + 9, "z_sub", fa)
-        lg = A["cresol"]
-        k2 = CRESOL_H / lg.get_height()
+        text(c, "em parceria com a", 44, cy + 9, "z_sub", fa)
         pu = 1 + 0.1 * bump(prog(t, K["cresol"], K["cresol"] + 0.5))
-        lw_ = lg.get_width() * k2
-        c.translate(w - 36 - lw_ / 2, cy)
-        c.scale(k2 * pu, k2 * pu)
-        c.translate(-lg.get_width() / 2, -lg.get_height() / 2)
-        c.set_source_surface(lg, 0, 0)
-        c.get_source().set_filter(cairo.FILTER_GOOD)
-        c.paint_with_alpha(fa)
+        c.translate(w - 36 - crl.LARG_V * CRESOL_H / 2, cy)
+        c.scale(pu, pu)
+        crl.vertical(c, 0, -CRESOL_H / 2, CRESOL_H, "cor", fa)
         c.restore()
     c.arc(86, 92, 50, 0, TAU)
     col(c, "z_ink")
@@ -1437,6 +1437,37 @@ def paroquia(c, t):
         cv.check(c, -bw / 2 + 26, 1, 20, 1.0, "white", 3.4)
         text(c, "GRÁTIS", -bw / 2 + 46, 8, "white")
         c.restore()
+    c.pop_group_to_source()
+    c.paint_with_alpha(a)
+    c.restore()
+
+
+def pix_parceria(c, t):
+    """Inscrição, na tela do Pix: cartão "Pix dinâmico gratuito, em parceria com a" + logo da Cresol, ao lado do celular."""
+    t0, t1 = K["foco_pix"], K["pix_sai"]
+    if t < t0 or t > t1 + 0.35:
+        return
+    p = prog(t, t0, t0 + 0.5)
+    sai = prog(t, t1, t1 + 0.3)
+    a = min(1.0, p * 2.5) * (1 - sai)
+    if a <= MIN_P:
+        return
+    x0, y0, w, h = PIXP
+    k = max(oback(p, 1.5) if p < 1 else 1.0, 0.01) * lerp(1.0, 0.9, in3(sai))
+    c.save()
+    c.translate(x0 + w / 2, y0 + h / 2)
+    c.scale(k, k)
+    c.translate(-w / 2, -h / 2)
+    c.push_group()
+    shadow(c, 0, 0, w, h, 30, 30, 0.35, 16)
+    rrect(c, 0, 0, w, h, 30)
+    c.set_source_rgb(1, 1, 1)
+    c.fill()
+    font(c, 30, bold=True)
+    text(c, "Pix dinâmico gratuito", w / 2, 60, "z_ink", 1.0, "c")
+    font(c, 24)
+    text(c, "em parceria com a", w / 2, 100, "z_sub", 1.0, "c")
+    crl.vertical(c, w / 2, 124, 98)
     c.pop_group_to_source()
     c.paint_with_alpha(a)
     c.restore()
@@ -1707,12 +1738,17 @@ def integracao(c, t):
         return
     a = 1 - prog(t, K["sw2"] - 0.3, K["sw2"] - 0.05)
     c.push_group()
-    pill(c, W / 2, 110, "INTEGRAÇÃO", "z_blue", "z_blue2", t, K["int"], size=24, align="c")
-    head_lines(c, ["Tudo integrado"], W / 2, 250, 64, 76, "white", t, K["int"] + 0.1, align="c")
+    ty = 230 if VERT else 110
+    pill(c, W / 2, ty, "INTEGRAÇÃO", "z_blue", "z_blue2", t, K["int"], size=26 if VERT else 24, align="c")
+    head_lines(c, ["Tudo integrado"], W / 2, ty + 140, 74 if VERT else 64, 76, "white", t, K["int"] + 0.1,
+               align="c")
     c.pop_group_to_source()
     c.paint_with_alpha(a)
     ex, ey = INT_C
-    lk = ligacao(c, t, (ex - 238, ey), (INT_L[0] + 165, INT_L[1]), K["online"], True, a)
+    if VERT:
+        lk = ligacao(c, t, (ex, ey - 110), (INT_L[0], INT_L[1] + 162), K["online"], True, a)
+    else:
+        lk = ligacao(c, t, (ex - 238, ey), (INT_L[0] + 165, INT_L[1]), K["online"], True, a)
     if lk:                                      # selo de sincronização no meio da ligação com o Cúria Online
         (bx, by), la = lk
         es = max(oback(prog(t, K["online"] + 0.3, K["online"] + 0.75), 1.8), 0.01)
@@ -1738,7 +1774,10 @@ def integracao(c, t):
         if ok > MIN_P:
             cv.check(c, 0, 1, 46, out3(ok), "z_green2", 6.5, la)
         c.restore()
-    lk = ligacao(c, t, (ex + 238, ey), (INT_R[0] - 180, INT_R[1]), K["festa"], False, a)
+    if VERT:
+        lk = ligacao(c, t, (ex, ey + 110), (INT_R[0], INT_R[1] - 102), K["festa"], False, a)
+    else:
+        lk = ligacao(c, t, (ex + 238, ey), (INT_R[0] - 180, INT_R[1]), K["festa"], False, a)
     produtos_festa(c, t, a)
     cartao_int(c, t, INT_C, 470, 216, K["int"], a,
                lambda cc: (ev.logo_ev(cc, A, -200, -62, 0.5),
@@ -1758,7 +1797,7 @@ def integracao(c, t):
             font(c, 22, bold=True)
             pw_ = adv(c, "Opcional") + 40
             c.save()
-            c.translate(bx, by - 46)
+            c.translate(*((bx + pw_ / 2 + 34, by) if VERT else (bx, by - 46)))
             c.scale(e, e)
             rrect(c, -pw_ / 2, -22, pw_, 44, 22)
             c.set_source_rgba(1, 1, 1, la * min(1.0, q * 3))
@@ -1774,7 +1813,23 @@ def integracao(c, t):
 _SRC = {}
 
 
+def palco_xy(x, y):
+    """Ponto do palco 16:9 na tela (no vertical, o palco fica embaixo do texto)."""
+    if not VERT:
+        return x, y
+    return W / 2 + PALCO_S * (x - PALCO_CX), PALCO_Y + PALCO_S * (y - PALCO_CY)
+
+
 def chip_src(src, tc):
+    if src is None:
+        return None
+    if VERT:
+        p = _chip_src(src, tc)
+        return palco_xy(*p)
+    return _chip_src(src, tc)
+
+
+def _chip_src(src, tc):
     if src is None:
         return None
     key = (repr(src), round(tc, 3))
@@ -1797,20 +1852,22 @@ def sections(c, t):
         a = 1 - prog(t, t1 - 0.25, t1)
         if a <= MIN_P:
             continue
-        font(c, 64, bold=True)
-        size = min(64.0, 64.0 * TX_MAXW / max(adv(c, ln) for ln in s["head"]))
+        base = 74 if VERT else 64
+        tx = TX_V if VERT else TX_L
+        font(c, base, bold=True)
+        size = min(base, base * (TX_MAXW_V if VERT else TX_MAXW) / max(adv(c, ln) for ln in s["head"]))
         n = len(s["chips"])
-        slot = 88
+        slot = 82 if VERT else 88
         alt = size * (1.02 + 1.18 * (len(s["head"]) - 1))
         block = 49 + 34 + alt + 46 + n * slot
-        top = (H - block) / 2 + 10
+        top = TX_TOPO_V if VERT else (H - block) / 2 + 10
         c.push_group()
         c.translate(-60 * prog(t, t1 - 0.25, t1), 0)
-        pill(c, TX_L, top, s["tag"], s["g"][0], s["g"][1], t, t0, size=24)
-        head_lines(c, s["head"], TX_L, top + 49 + 34 + size * 0.8, size, size * 1.18, "white", t, t0 + 0.1)
+        pill(c, tx, top, s["tag"], s["g"][0], s["g"][1], t, t0, size=26 if VERT else 24)
+        head_lines(c, s["head"], tx, top + 49 + 34 + size * 0.8, size, size * 1.18, "white", t, t0 + 0.1)
         y = top + 49 + 34 + alt + 46 + 36
         for k, (tc, ic_, label, icol, src) in enumerate(s["chips"]):
-            zv.chip(c, TX_L, y + k * slot, label, ic_, icol, t, tc, size=s.get("size", 29), src=chip_src(src, tc))
+            zv.chip(c, tx, y + k * slot, label, ic_, icol, t, tc, size=s.get("size", 29), src=chip_src(src, tc))
         c.pop_group_to_source()
         c.paint_with_alpha(a)
 
@@ -1924,6 +1981,8 @@ def final(c, t):
 
 
 EV_S, EV_Y = 1.15, 392            # logo do Cúria Eventos na abertura (escala e topo)
+if VERT:
+    EV_S, EV_Y = 1.15, H / 2 - 142
 
 
 def intro(c, t):
@@ -1949,7 +2008,7 @@ def outro(c, t):
     if sai >= 1:
         return
     c.push_group()
-    c.translate(-90 * io3(sai), 0)
+    c.translate(-90 * io3(sai), 330 if VERT else 0)
     s = 1.05
     lx, ly = W / 2 - 400 * s, 130
     glow(c, W / 2, ly + 247 * s * 0.5, 520, "z_orange", 0.12 * prog(t, K["ev_fim"], K["ev_fim"] + 0.6))
@@ -1971,61 +2030,34 @@ def outro(c, t):
         c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.stroke()
     chips = [(M[7] + w_[2]["ini"] + 0.1, "layout", "Página pública", "z_violet"),
-             (M[7] + w_[3]["ini"] + 0.1, "cresol", "Pix gratuito Cresol", "z_teal"),
+             (M[7] + w_[3]["ini"] + 0.1, "pix", "Pix dinâmico gratuito", "z_teal"),
              (M[7] + w_[5]["ini"] + 0.1, "qr", "Check-in por QR Code", "z_blue")]
     font(c, 27, bold=True)
     hh = 66
     ws = [adv(c, lab) + hh + 34 for _, _, lab, _ in chips]
     gap = 28
     x = W / 2 - (sum(ws) + gap * (len(ws) - 1)) / 2
-    for (tc, ic_, lab, cc), wc in zip(chips, ws):
-        if ic_ == "cresol":
-            chip_cresol(c, x, 780, lab, t, tc, size=27, h=hh)
+    for k, ((tc, ic_, lab, cc), wc) in enumerate(zip(chips, ws)):
+        if VERT:   # uma etiqueta por linha, centradas
+            zv.chip(c, W / 2 - wc / 2, 790 + k * 84, lab, ic_, cc, t, tc, size=27, light=True, h=hh)
         else:
             zv.chip(c, x, 780, lab, ic_, cc, t, tc, size=27, light=True, h=hh)
         x += wc + gap
+    ypar = 790 + 2 * 84 + 128 if VERT else 922
+    q = prog(t, chips[1][0] + 0.35, chips[1][0] + 0.8)      # embaixo: "Em parceria com a" + logo da Cresol
+    if q > MIN_P:
+        font(c, 30)
+        wt = adv(c, "Em parceria com a")
+        hl = 92
+        wl = crl.LARG_V * hl
+        x = W / 2 - (wt + 22 + wl) / 2
+        c.save()
+        c.translate(0, 14 * (1 - out3(q)))
+        text(c, "Em parceria com a", x, ypar, "z_sub", min(1.0, q * 2))
+        crl.vertical(c, x + wt + 22 + wl / 2, ypar - 10 - hl / 2 - 4, hl, "cor", min(1.0, q * 2))
+        c.restore()
     c.pop_group_to_source()
     c.paint_with_alpha(1 - sai)
-
-
-CRESOL_VERDE = (3 / 255, 100 / 255, 81 / 255)      # o verde da logo da Cresol
-
-
-def chip_cresol(c, x, y, label, t, t0, size=27, h=66):
-    """Etiqueta clara igual à zv.chip, mas com o símbolo da Cresol no lugar do ícone e "Cresol" no verde da marca."""
-    p = prog(t, t0, t0 + 0.42)
-    if p <= MIN_P:
-        return
-    font(c, size, bold=True)
-    w = adv(c, label) + h + 34
-    e = oback(p, 1.7)
-    c.save()
-    c.translate(x + 30 * (1 - out3(p)), y)
-    c.scale(max(e, 0.01), max(e, 0.01))
-    c.push_group()
-    shadow(c, 0, -h / 2, w, h, h / 2, 16, 0.2, 8)
-    rrect(c, 0, -h / 2, w, h, h / 2)
-    col(c, "white")
-    c.fill_preserve()
-    col(c, "z_lline")
-    c.set_line_width(1.5)
-    c.stroke()
-    sim = A["cresol_sim"]
-    d = h - 16
-    k = d / sim.get_height()
-    c.save()
-    c.translate(h / 2 + 1 - sim.get_width() * k / 2, -d / 2)
-    c.scale(k, k)
-    c.set_source_surface(sim, 0, 0)
-    c.get_source().set_filter(cairo.FILTER_GOOD)
-    c.paint()
-    c.restore()
-    base, marca = label.rsplit(" ", 1)
-    text(c, base + " ", h + 2, size * 0.36, "z_ink")
-    text(c, marca, h + 2 + adv(c, base + " "), size * 0.36, CRESOL_VERDE)
-    c.pop_group_to_source()
-    c.paint_with_alpha(min(1.0, p * 2.5))
-    c.restore()
 
 
 # ───────────────────────────── fundo ─────────────────────────────
@@ -2033,20 +2065,28 @@ def navy_now(t):
     return K["sw1"] <= t < K["sw2"]
 
 
+def glow_v(c, x, y, r, *a):
+    """glow com x e y do 16:9, levados para a mesma proporção da tela (no vertical)."""
+    if VERT:
+        x, y = x * W / HW, y * H / HH
+    glow(c, x, y, r, *a)
+
+
 def bg(c, t):
     off = (t * 14) % cv.DOT_SP
     if navy_now(t):
         c.set_source(GRAD_N)
         c.paint()
-        glow(c, 300 + 60 * math.cos(t * 0.19), 950 + 40 * math.sin(t * 0.23), 700, "z_blue", 0.12)
-        zv.glow_rgb(c, 1230 + 50 * math.sin(t * 0.3), 520, 820, keyed(t, GLOWS), 0.24)
+        glow_v(c, 300 + 60 * math.cos(t * 0.19), 950 + 40 * math.sin(t * 0.23), 700, "z_blue", 0.12)
+        gx_, gy_ = palco_xy(1230 + 50 * math.sin(t * 0.3), 520)
+        zv.glow_rgb(c, gx_, gy_, 820, keyed(t, GLOWS), 0.24)
         c.set_source_surface(DOTS_N, -cv.DOT_SP + off, -cv.DOT_SP + off * 0.5)
         c.mask(DOT_MASK)
     else:
         c.set_source(GRAD_L)
         c.paint()
-        glow(c, 1500 + 70 * math.sin(t * 0.21), 330 + 50 * math.cos(t * 0.17), 860, "z_orange", 0.16)
-        glow(c, 240 + 60 * math.cos(t * 0.19), 960 + 40 * math.sin(t * 0.23), 680, "z_navy2", 0.10)
+        glow_v(c, 1500 + 70 * math.sin(t * 0.21), 330 + 50 * math.cos(t * 0.17), 860, "z_orange", 0.16)
+        glow_v(c, 240 + 60 * math.cos(t * 0.19), 960 + 40 * math.sin(t * 0.23), 680, "z_navy2", 0.10)
         c.set_source_surface(DOTS_L, -cv.DOT_SP + off, -cv.DOT_SP + off * 0.5)
         c.mask(DOT_MASK)
 
@@ -2069,6 +2109,9 @@ def capa(c):
     página do acampamento e o cartão da inscrição confirmada."""
     c.set_source(GRAD_L)
     c.paint()
+    if VERT:
+        capa_v(c)
+        return
     glow(c, 500, 430, 900, "z_orange", 0.16)
     glow(c, 1560, 820, 800, "z_navy2", 0.10)
     c.set_source_surface(DOTS_L, -cv.DOT_SP, -cv.DOT_SP)
@@ -2097,7 +2140,62 @@ def capa(c):
     text(c, "Pago no Pix · R$ 185,00", x0 + 123, y0 + 96, "z_sub")
 
 
+def capa_v(c):
+    """Capa vertical (9:16), empilhada: o logo, o título em letras grandes e o celular com o cartão embaixo."""
+    glow(c, 300, 520, 900, "z_orange", 0.16)
+    glow(c, 860, 1500, 900, "z_navy2", 0.10)
+    c.set_source_surface(DOTS_L, -cv.DOT_SP, -cv.DOT_SP)
+    c.mask(DOT_MASK)
+    ev.logo_ev(c, A, 90, 120, 1.1)
+    pill(c, 96, 470, "INSCRIÇÕES ONLINE", "z_orange", "z_orange2", 1000.0, 0.0, size=30)
+    font(c, 100, bold=True)
+    text(c, "Inscrição,", 88, 660, "z_ink")
+    text(c, "Pix e check-in", 88, 778, "z_ink")
+    text(c, "num só lugar", 88, 896, "z_orange2")
+    font(c, 38)
+    text(c, "Página pública · Pix gratuito · QR Code", 92, 986, "z_sub")
+    iphone(c, 0.0, (640, 1490, 0.44, 0.05), conteudo_fn=lambda cc: tela_fixa(cc, "pub"))
+    x0, y0, w, h = 120, 1640, 470, 136
+    shadow(c, x0, y0, w, h, 26, 30, 0.35, 16)
+    rrect(c, x0, y0, w, h, 26)
+    c.set_source_rgb(1, 1, 1)
+    c.fill()
+    c.arc(x0 + 68, y0 + h / 2, 38, 0, TAU)
+    col(c, "e_excel")
+    c.fill()
+    cv.check(c, x0 + 68, y0 + h / 2 + 1, 42, 1.0, "white", 6)
+    font(c, 31, bold=True)
+    text(c, "Inscrição confirmada", x0 + 128, y0 + 62, "z_ink")
+    font(c, 25)
+    text(c, "Pago no Pix · R$ 185,00", x0 + 129, y0 + 102, "z_sub")
+
+
 # ───────────────────────────── quadro ─────────────────────────────
+def palco(c, t):
+    """Notebook, celular, cartões e relatórios. No vertical, desenhados no 16:9 (W e H do palco) e encaixados embaixo
+    do texto da seção."""
+    global W, H
+    c.save()
+    if VERT:
+        c.translate(W / 2, PALCO_Y)
+        c.scale(PALCO_S, PALCO_S)
+        c.translate(-PALCO_CX, -PALCO_CY)
+        W, H = HW, HH
+    try:
+        draw_laptop(c, t)
+        cursor_web(c, t)
+        ficha_pdf(c, t)
+        iphone(c, t, phone_pose(t))
+        voo_qr(c, t)
+        pix_parceria(c, t)
+        paroquia(c, t)
+        voo_pix(c, t)
+        leque(c, t)
+    finally:
+        W, H = cv.W, cv.H
+        c.restore()
+
+
 def frame(c, t):
     if CAPA and t < 0.5 / FPS:
         capa(c)
@@ -2106,14 +2204,7 @@ def frame(c, t):
     bg(c, t)
     intro(c, t)
     if navy_now(t):
-        draw_laptop(c, t)
-        cursor_web(c, t)
-        ficha_pdf(c, t)
-        iphone(c, t, phone_pose(t))
-        voo_qr(c, t)
-        paroquia(c, t)
-        voo_pix(c, t)
-        leque(c, t)
+        palco(c, t)
         sections(c, t)
         integracao(c, t)
     outro(c, t)
@@ -2509,6 +2600,7 @@ def main():
     ap.add_argument("--audio", default="", help="só gera a trilha neste .wav")
     ap.add_argument("--capa", action="store_true", help="o 1º quadro do vídeo é a capa")
     ap.add_argument("--thumb", default="", help="só grava a capa neste PNG")
+    ap.add_argument("--vertical", action="store_true", help="versão 1080x1920 (lido antes dos imports)")
     args = ap.parse_args()
     load_assets(args.imagens, args.vo)
     CAPA = args.capa
