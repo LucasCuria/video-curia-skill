@@ -216,6 +216,29 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   "dí zimistas" também saem certos mas podem criar pausa. Vale para qualquer vídeo que diga "dizimistas" (a
   maquininha diz, na fala 7).
 
+## Cúria Eventos (site de inscrições de eventos e retiros)
+- 1ª versão (03/12/2026, `eventos_video.py`, 16:9, ~53 s) do roteiro v6 aprovado ("ta ok"), em
+  `C:\Curia Online\edits\#\2026\Curia Eventos\roteiro-curia-eventos-apresentacao.md`. Narração `--video eventos`
+  (rate +0%). Duas falas foram escritas diferente do roteiro só pela pronúncia: "...a paróquia cria tudo no Cúria
+  Eventos, em poucos passos." e "Cúria Eventos. Inscrição, pagamento e presença num só lugar." (avisar o usuário).
+- Cenas: marca Cúria Online e o logo do Eventos se montando (a cruz cai, "curia" entra, as letras de EVENTOS saltam, o
+  subtítulo sobe); Novo Evento no notebook (os tipos acendem com a fala, o título é digitado, os 6 passos se
+  completam); editor da página pública (Elegante → Convite, cores, foto, texto, prévia no celular); modal "QR Code da
+  página pública" e o iPhone lendo o QR com a câmera → página Convite → formulário → pagamento só PIX → QR do Pix →
+  "Inscrição Confirmada!"; o valor voa até o cartão da paróquia ("+ R$ 185,00 recebido" e selo pequeno GRÁTIS;
+  etiquetas "Pix dinâmico" e "Gratuito"); o celular rola até o QR de entrada, a ficha em PDF sai dele e o QR voa até
+  o Validador ("Check-in realizado"); painel contando e os relatórios em leque com PDF e Excel acendendo; integração
+  (Cúria Online direto; Cúria Festa com a pílula "Opcional" e os produtos da festa); encerramento claro e bordão.
+- Página pública de exemplo: a do acampamento, anonimizada mas **mantendo acampamento** (pedido do usuário), com a arte
+  desenhada (barraca, pinheiros, fogueira). Dados: Acampamento Jovem 2027, Paróquia São Judas Tadeu, Sítio Bom Pastor,
+  Ana Beatriz Souza, ana.souza@exemplo.com, (00) 98765-4321, CPF 123.456.789-00, inscrição EVJ7K2Q9, R$ 150,00 +
+  camiseta R$ 35,00 = R$ 185,00 (o roteiro dizia R$ 150,00 no cartão da paróquia; ela recebe o total). QR Codes em
+  exemplo.com.br, conferidos com o leitor.
+- Arquivos prontos: `base/eventos/telas/` (web_*.png e telas.json de `eventos_telas.py`; ev_*.png e ev_logo.json, o
+  logo em partes, 2400x741, k=3) e `base/eventos/narracao/`. Para `--imagens`, junte numa pasta `base/marca/*`,
+  `base/15.png`, `base/32.png` e `base/eventos/telas/*`. Entrega em
+  `Apresentações\Horizontal\curia-eventos-apresentacao.mp4` (com `-capa.jpg`).
+
 ## Conferência antes de entregar
 - Capa: o 1º quadro do MP4 é a capa, a capa está embutida (`ffprobe` mostra o stream `attached_pic`) e o JPG está na
   pasta, em cada formato.
@@ -295,6 +318,14 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   direita, texto da cena a partir de y 185 (assert se passar de 1000) e a ilustração no espaço livre embaixo, por cena:
   escala `min(1,18, livre/680)` (as ilustrações têm ~680 de altura no espaço antigo, topo em y 190) e centralizada
   quando sobra; título com o 6×1 → 5×2 a 0,95 no meio da altura; abertura e bordão com `CL_TOPO` 560/590.
+- `eventos_video.py`, `eventos_vetor.py`, `eventos_telas.py`: apresentação do Cúria Eventos (ver a seção dele).
+  `eventos_telas.py` anonimiza as prints (topo e barra lateral como "Usuário", sem diocese, números do painel em
+  branco) e separa o logo em partes; `eventos_vetor.py` desenha em vetor, com dados fictícios, as telas do celular
+  (página Convite, formulário, pagamento, Pix, confirmação de 3600 px que rola), a ficha em PDF, a prévia do editor, o
+  modal do QR e o Validador; `eventos_video.py` monta o vídeo: notebook (32.png) com câmera por página
+  (`CAMS`, `PAGES`), iPhone em vetor com a moldura do Zap, destaques dourados na página (`WTRACKS`) e no celular
+  (`FTRACKS`), etiquetas `zv.chip` que saem do elemento destacado (`zv.icon` trocado para somar os ícones de
+  `eventos_vetor.ic`). `--capa`, `--thumb`, `--stills` e `--audio` como nos outros.
 - `zap_video.py`, `zap_telas.py`, `texto_wa.py`, `zap_logo.py`: apresentação do Cúria Zap (WhatsApp no iPhone em
   vetor, alfinetada, integração com o Cúria Online, marca). `zap_telas.py` prepara as telas da gravação (contato e
   saudação com a paróquia do exemplo, QR fictício, folhas e balão como camadas); `zap_logo.py` separa a logo do Zap em partes

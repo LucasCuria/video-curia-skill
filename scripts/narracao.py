@@ -291,7 +291,24 @@ PAUSA_PERGUNTA, PAUSA_FRASE = 0.55, 0.7
 FALAS_ESCALA3 = FALAS_ESCALA2
 PAUSAS = {"escala3": (0.35, 0.45)}
 
-FALAS = {"escala": FALAS_ESCALA, "escala2": FALAS_ESCALA2, "escala3": FALAS_ESCALA3, "online": FALAS_ONLINE, "festa": FALAS_FESTA, "relatorios": FALAS_RELATORIOS, "estoque": FALAS_ESTOQUE,
+# Cúria Eventos (dez/2026): inscrições pela página pública, pagas no Pix; a paróquia recebe pelo Pix dinâmico gratuito;
+# ingresso em QR Code e check-in; o Cúria Festa é opcional. Roteiro aprovado pelo usuário (v6). Pronúncia: com
+# "no Cúria Eventos, a paróquia..." e "Cúria Eventos: inscrição..." a voz cola "Cúria Eventos" ("Cureventos", "Cura
+# eventos" na transcrição); com a ordem e o ponto abaixo ela fala certo.
+FALAS_EVENTOS = [
+    "Cúria Online apresenta: Cúria Eventos.",
+    "Retiro, encontro, peregrinação ou rifa: a paróquia cria tudo no Cúria Eventos, em poucos passos.",
+    "E monta a página pública do jeito que quiser: modelos, cores, fotos e textos.",
+    "O participante abre a página pelo link ou pelo QR Code, se inscreve e paga no Pix, com aprovação na hora.",
+    "E a paróquia recebe pelo Pix dinâmico, que é gratuito: sem taxa por Pix recebido.",
+    "A confirmação já traz o ingresso com QR Code, e na entrada a equipe faz o check-in.",
+    "No painel, você acompanha inscritos, recebimentos e presença, com relatórios em PDF e Excel.",
+    "Tudo integrado ao Cúria Online e, se quiser, ao Cúria Festa.",
+    "Cúria Eventos. Inscrição, pagamento e presença num só lugar.",
+    "Cúria Online: missão de servir a Igreja.",
+]
+
+FALAS = {"eventos": FALAS_EVENTOS, "escala": FALAS_ESCALA, "escala2": FALAS_ESCALA2, "escala3": FALAS_ESCALA3, "online": FALAS_ONLINE, "festa": FALAS_FESTA, "relatorios": FALAS_RELATORIOS, "estoque": FALAS_ESTOQUE,
          "online2": FALAS_ONLINE2, "online3": FALAS_ONLINE3, "online4": FALAS_ONLINE4, "online5": FALAS_ONLINE5,
          "online6": FALAS_ONLINE6, "exportacao": FALAS_EXPORTACAO, "exportacao2": FALAS_EXPORTACAO2, "pay": FALAS_PAY, "maquininha": FALAS_MAQUININHA, "maquininha2": FALAS_MAQUININHA2, "maquininha3": FALAS_MAQUININHA3,
          "fiel": FALAS_FIEL, "fiel2": FALAS_FIEL2, "fiel3": FALAS_FIEL3, "festa_maq": FALAS_FESTA_MAQ, "zap": FALAS_ZAP}

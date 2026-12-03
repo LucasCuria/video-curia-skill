@@ -1,0 +1,716 @@
+{
+ "voz": "pt-BR-FranciscaNeural",
+ "rate": "+3%",
+ "falas": [
+  {
+   "texto": "Cúria Online apresenta: Cúria Eventos.",
+   "arquivo": "fala_1.mp3",
+   "duracao": 3.408,
+   "palavras": [
+    {
+     "palavra": "Cúria",
+     "ini": 0.099,
+     "fim": 0.378
+    },
+    {
+     "palavra": "Online",
+     "ini": 0.39,
+     "fim": 0.766
+    },
+    {
+     "palavra": "apresenta",
+     "ini": 0.778,
+     "fim": 1.421
+    },
+    {
+     "palavra": "Cúria",
+     "ini": 1.628,
+     "fim": 1.931
+    },
+    {
+     "palavra": "Eventos",
+     "ini": 1.943,
+     "fim": 2.55
+    }
+   ]
+  },
+  {
+   "texto": "Retiro, encontro, peregrinação ou rifa: a paróquia cria tudo no Cúria Eventos, em poucos passos.",
+   "arquivo": "fala_2.mp3",
+   "duracao": 6.624,
+   "palavras": [
+    {
+     "palavra": "Retiro",
+     "ini": 0.099,
+     "fim": 0.657
+    },
+    {
+     "palavra": "encontro",
+     "ini": 0.693,
+     "fim": 1.203
+    },
+    {
+     "palavra": "peregrinação",
+     "ini": 1.227,
+     "fim": 1.98
+    },
+    {
+     "palavra": "ou",
+     "ini": 1.992,
+     "fim": 2.089
+    },
+    {
+     "palavra": "rifa",
+     "ini": 2.101,
+     "fim": 2.477
+    },
+    {
+     "palavra": "a",
+     "ini": 2.671,
+     "fim": 2.732
+    },
+    {
+     "palavra": "paróquia",
+     "ini": 2.744,
+     "fim": 3.181
+    },
+    {
+     "palavra": "cria",
+     "ini": 3.193,
+     "fim": 3.484
+    },
+    {
+     "palavra": "tudo",
+     "ini": 3.521,
+     "fim": 3.788
+    },
+    {
+     "palavra": "no",
+     "ini": 3.8,
+     "fim": 3.909
+    },
+    {
+     "palavra": "Cúria",
+     "ini": 3.921,
+     "fim": 4.176
+    },
+    {
+     "palavra": "Eventos",
+     "ini": 4.188,
+     "fim": 4.686
+    },
+    {
+     "palavra": "em",
+     "ini": 4.747,
+     "fim": 4.844
+    },
+    {
+     "palavra": "poucos",
+     "ini": 4.856,
+     "fim": 5.22
+    },
+    {
+     "palavra": "passos",
+     "ini": 5.232,
+     "fim": 5.766
+    }
+   ]
+  },
+  {
+   "texto": "E monta a página pública do jeito que quiser: modelos, cores, fotos e textos.",
+   "arquivo": "fala_3.mp3",
+   "duracao": 5.568,
+   "palavras": [
+    {
+     "palavra": "E",
+     "ini": 0.099,
+     "fim": 0.183
+    },
+    {
+     "palavra": "monta",
+     "ini": 0.196,
+     "fim": 0.475
+    },
+    {
+     "palavra": "a",
+     "ini": 0.487,
+     "fim": 0.523
+    },
+    {
+     "palavra": "página",
+     "ini": 0.535,
+     "fim": 0.924
+    },
+    {
+     "palavra": "pública",
+     "ini": 0.936,
+     "fim": 1.349
+    },
+    {
+     "palavra": "do",
+     "ini": 1.361,
+     "fim": 1.482
+    },
+    {
+     "palavra": "jeito",
+     "ini": 1.494,
+     "fim": 1.834
+    },
+    {
+     "palavra": "que",
+     "ini": 1.846,
+     "fim": 1.931
+    },
+    {
+     "palavra": "quiser",
+     "ini": 1.943,
+     "fim": 2.344
+    },
+    {
+     "palavra": "modelos",
+     "ini": 2.611,
+     "fim": 3.096
+    },
+    {
+     "palavra": "cores",
+     "ini": 3.133,
+     "fim": 3.509
+    },
+    {
+     "palavra": "fotos",
+     "ini": 3.703,
+     "fim": 3.994
+    },
+    {
+     "palavra": "e",
+     "ini": 4.006,
+     "fim": 4.128
+    },
+    {
+     "palavra": "textos",
+     "ini": 4.14,
+     "fim": 4.722
+    }
+   ]
+  },
+  {
+   "texto": "O participante abre a página pelo link ou pelo QR Code, se inscreve e paga no Pix, com aprovação na hora.",
+   "arquivo": "fala_4.mp3",
+   "duracao": 7.056,
+   "palavras": [
+    {
+     "palavra": "O",
+     "ini": 0.099,
+     "fim": 0.183
+    },
+    {
+     "palavra": "participante",
+     "ini": 0.196,
+     "fim": 0.912
+    },
+    {
+     "palavra": "abre",
+     "ini": 0.924,
+     "fim": 1.154
+    },
+    {
+     "palavra": "a",
+     "ini": 1.167,
+     "fim": 1.215
+    },
+    {
+     "palavra": "página",
+     "ini": 1.227,
+     "fim": 1.615
+    },
+    {
+     "palavra": "pelo",
+     "ini": 1.628,
+     "fim": 1.846
+    },
+    {
+     "palavra": "link",
+     "ini": 1.858,
+     "fim": 2.234
+    },
+    {
+     "palavra": "ou",
+     "ini": 2.271,
+     "fim": 2.356
+    },
+    {
+     "palavra": "pelo",
+     "ini": 2.368,
+     "fim": 2.562
+    },
+    {
+     "palavra": "QR",
+     "ini": 2.574,
+     "fim": 2.926
+    },
+    {
+     "palavra": "Code",
+     "ini": 2.938,
+     "fim": 3.351
+    },
+    {
+     "palavra": "se",
+     "ini": 3.557,
+     "fim": 3.666
+    },
+    {
+     "palavra": "inscreve",
+     "ini": 3.679,
+     "fim": 4.176
+    },
+    {
+     "palavra": "e",
+     "ini": 4.2,
+     "fim": 4.249
+    },
+    {
+     "palavra": "paga",
+     "ini": 4.261,
+     "fim": 4.54
+    },
+    {
+     "palavra": "no",
+     "ini": 4.552,
+     "fim": 4.662
+    },
+    {
+     "palavra": "Pix",
+     "ini": 4.674,
+     "fim": 5.014
+    },
+    {
+     "palavra": "com",
+     "ini": 5.074,
+     "fim": 5.208
+    },
+    {
+     "palavra": "aprovação",
+     "ini": 5.22,
+     "fim": 5.754
+    },
+    {
+     "palavra": "na",
+     "ini": 5.766,
+     "fim": 5.899
+    },
+    {
+     "palavra": "hora",
+     "ini": 5.912,
+     "fim": 6.215
+    }
+   ]
+  },
+  {
+   "texto": "E a paróquia recebe pelo Pix dinâmico, que é gratuito: sem taxa por Pix recebido.",
+   "arquivo": "fala_5.mp3",
+   "duracao": 5.736,
+   "palavras": [
+    {
+     "palavra": "E",
+     "ini": 0.099,
+     "fim": 0.183
+    },
+    {
+     "palavra": "a",
+     "ini": 0.196,
+     "fim": 0.256
+    },
+    {
+     "palavra": "paróquia",
+     "ini": 0.268,
+     "fim": 0.717
+    },
+    {
+     "palavra": "recebe",
+     "ini": 0.73,
+     "fim": 1.179
+    },
+    {
+     "palavra": "pelo",
+     "ini": 1.191,
+     "fim": 1.409
+    },
+    {
+     "palavra": "Pix",
+     "ini": 1.421,
+     "fim": 1.676
+    },
+    {
+     "palavra": "dinâmico",
+     "ini": 1.688,
+     "fim": 2.259
+    },
+    {
+     "palavra": "que",
+     "ini": 2.283,
+     "fim": 2.38
+    },
+    {
+     "palavra": "é",
+     "ini": 2.392,
+     "fim": 2.453
+    },
+    {
+     "palavra": "gratuito",
+     "ini": 2.465,
+     "fim": 3.084
+    },
+    {
+     "palavra": "sem",
+     "ini": 3.302,
+     "fim": 3.509
+    },
+    {
+     "palavra": "taxa",
+     "ini": 3.521,
+     "fim": 3.824
+    },
+    {
+     "palavra": "por",
+     "ini": 3.836,
+     "fim": 3.994
+    },
+    {
+     "palavra": "Pix",
+     "ini": 4.031,
+     "fim": 4.273
+    },
+    {
+     "palavra": "recebido",
+     "ini": 4.285,
+     "fim": 4.88
+    }
+   ]
+  },
+  {
+   "texto": "A confirmação já traz o ingresso com QR Code, e na entrada a equipe faz o check-in.",
+   "arquivo": "fala_6.mp3",
+   "duracao": 5.688,
+   "palavras": [
+    {
+     "palavra": "A",
+     "ini": 0.099,
+     "fim": 0.183
+    },
+    {
+     "palavra": "confirmação",
+     "ini": 0.196,
+     "fim": 0.924
+    },
+    {
+     "palavra": "já",
+     "ini": 0.936,
+     "fim": 1.069
+    },
+    {
+     "palavra": "traz",
+     "ini": 1.082,
+     "fim": 1.288
+    },
+    {
+     "palavra": "o",
+     "ini": 1.3,
+     "fim": 1.421
+    },
+    {
+     "palavra": "ingresso",
+     "ini": 1.433,
+     "fim": 1.883
+    },
+    {
+     "palavra": "com",
+     "ini": 1.895,
+     "fim": 2.04
+    },
+    {
+     "palavra": "QR",
+     "ini": 2.052,
+     "fim": 2.38
+    },
+    {
+     "palavra": "Code",
+     "ini": 2.392,
+     "fim": 2.805
+    },
+    {
+     "palavra": "e",
+     "ini": 2.975,
+     "fim": 3.035
+    },
+    {
+     "palavra": "na",
+     "ini": 3.048,
+     "fim": 3.145
+    },
+    {
+     "palavra": "entrada",
+     "ini": 3.157,
+     "fim": 3.545
+    },
+    {
+     "palavra": "a",
+     "ini": 3.557,
+     "fim": 3.594
+    },
+    {
+     "palavra": "equipe",
+     "ini": 3.606,
+     "fim": 3.958
+    },
+    {
+     "palavra": "faz",
+     "ini": 3.97,
+     "fim": 4.176
+    },
+    {
+     "palavra": "o",
+     "ini": 4.188,
+     "fim": 4.298
+    },
+    {
+     "palavra": "check-in",
+     "ini": 4.31,
+     "fim": 4.832
+    }
+   ]
+  },
+  {
+   "texto": "No painel, você acompanha inscritos, recebimentos e presença, com relatórios em PDF e Excel.",
+   "arquivo": "fala_7.mp3",
+   "duracao": 6.456,
+   "palavras": [
+    {
+     "palavra": "No",
+     "ini": 0.099,
+     "fim": 0.232
+    },
+    {
+     "palavra": "painel",
+     "ini": 0.244,
+     "fim": 0.705
+    },
+    {
+     "palavra": "você",
+     "ini": 0.754,
+     "fim": 0.984
+    },
+    {
+     "palavra": "acompanha",
+     "ini": 0.997,
+     "fim": 1.421
+    },
+    {
+     "palavra": "inscritos",
+     "ini": 1.433,
+     "fim": 2.028
+    },
+    {
+     "palavra": "recebimentos",
+     "ini": 2.052,
+     "fim": 2.696
+    },
+    {
+     "palavra": "e",
+     "ini": 2.708,
+     "fim": 2.805
+    },
+    {
+     "palavra": "presença",
+     "ini": 2.817,
+     "fim": 3.424
+    },
+    {
+     "palavra": "com",
+     "ini": 3.484,
+     "fim": 3.618
+    },
+    {
+     "palavra": "relatórios",
+     "ini": 3.63,
+     "fim": 4.213
+    },
+    {
+     "palavra": "em",
+     "ini": 4.225,
+     "fim": 4.395
+    },
+    {
+     "palavra": "PDF",
+     "ini": 4.407,
+     "fim": 5.026
+    },
+    {
+     "palavra": "e",
+     "ini": 5.038,
+     "fim": 5.123
+    },
+    {
+     "palavra": "Excel",
+     "ini": 5.135,
+     "fim": 5.62
+    }
+   ]
+  },
+  {
+   "texto": "Tudo integrado ao Cúria Online e, se quiser, ao Cúria Festa.",
+   "arquivo": "fala_8.mp3",
+   "duracao": 4.272,
+   "palavras": [
+    {
+     "palavra": "Tudo",
+     "ini": 0.099,
+     "fim": 0.317
+    },
+    {
+     "palavra": "integrado",
+     "ini": 0.329,
+     "fim": 0.863
+    },
+    {
+     "palavra": "ao",
+     "ini": 0.875,
+     "fim": 0.972
+    },
+    {
+     "palavra": "Cúria",
+     "ini": 0.984,
+     "fim": 1.251
+    },
+    {
+     "palavra": "Online",
+     "ini": 1.264,
+     "fim": 1.749
+    },
+    {
+     "palavra": "e",
+     "ini": 1.798,
+     "fim": 1.81
+    },
+    {
+     "palavra": "se",
+     "ini": 1.834,
+     "fim": 1.968
+    },
+    {
+     "palavra": "quiser",
+     "ini": 1.98,
+     "fim": 2.392
+    },
+    {
+     "palavra": "ao",
+     "ini": 2.562,
+     "fim": 2.659
+    },
+    {
+     "palavra": "Cúria",
+     "ini": 2.671,
+     "fim": 2.963
+    },
+    {
+     "palavra": "Festa",
+     "ini": 2.975,
+     "fim": 3.436
+    }
+   ]
+  },
+  {
+   "texto": "Cúria Eventos. Inscrição, pagamento e presença num só lugar.",
+   "arquivo": "fala_9.mp3",
+   "duracao": 4.728,
+   "palavras": [
+    {
+     "palavra": "Cúria",
+     "ini": 0.099,
+     "fim": 0.366
+    },
+    {
+     "palavra": "Eventos",
+     "ini": 0.378,
+     "fim": 0.997
+    },
+    {
+     "palavra": "Inscrição",
+     "ini": 1.25,
+     "fim": 1.881
+    },
+    {
+     "palavra": "pagamento",
+     "ini": 1.893,
+     "fim": 2.464
+    },
+    {
+     "palavra": "e",
+     "ini": 2.476,
+     "fim": 2.512
+    },
+    {
+     "palavra": "presença",
+     "ini": 2.524,
+     "fim": 3.058
+    },
+    {
+     "palavra": "num",
+     "ini": 3.07,
+     "fim": 3.265
+    },
+    {
+     "palavra": "só",
+     "ini": 3.277,
+     "fim": 3.459
+    },
+    {
+     "palavra": "lugar",
+     "ini": 3.471,
+     "fim": 3.871
+    }
+   ]
+  },
+  {
+   "texto": "Cúria Online: missão de servir a Igreja.",
+   "arquivo": "fala_10.mp3",
+   "duracao": 3.36,
+   "palavras": [
+    {
+     "palavra": "Cúria",
+     "ini": 0.099,
+     "fim": 0.366
+    },
+    {
+     "palavra": "Online",
+     "ini": 0.378,
+     "fim": 0.863
+    },
+    {
+     "palavra": "missão",
+     "ini": 1.057,
+     "fim": 1.433
+    },
+    {
+     "palavra": "de",
+     "ini": 1.446,
+     "fim": 1.531
+    },
+    {
+     "palavra": "servir",
+     "ini": 1.543,
+     "fim": 1.931
+    },
+    {
+     "palavra": "a",
+     "ini": 1.943,
+     "fim": 2.004
+    },
+    {
+     "palavra": "Igreja",
+     "ini": 2.016,
+     "fim": 2.526
+    }
+   ]
+  }
+ ]
+}
