@@ -548,8 +548,7 @@ def build_timeline():
              t0=K["to_pag"] + 0.55, t1=E[2] + 0.25, chips=[
                 (WT(3, "crédito") - 0.05, "card", "Crédito e débito", "x_blue", CRED),
                 *([(WT(3, "pix") - 0.05, "pix", "Pix dinâmico gratuito", "x_teal", PIX_D,
-                    dict(logo=WT(3, "cressol") - 0.08)),
-                   (WT(3, "cressol") + 0.45, "check", "Direto na conta, sem taxas", "x_cgreen", PIX_D)] if CRESOL else
+                    dict(logo=WT(3, "cressol") - 0.08))] if CRESOL else
                   [(WT(3, "pix") - 0.05, "pix", "Pix", "x_teal", PIX_D)]),
                 (WT(3, "dinheiro") - 0.05, "cash", "Dinheiro", "x_green", DIN_P),
                 (K["troco_hl"] - 0.3, "coin", "Troco calculado", "x_orange", TROCO_B)]),   # junto com o destaque

@@ -401,9 +401,9 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   - Pix: a 4ª fala é "Receba no crédito, no débito, no Pix dinâmico, que é gratuito em parceria com a Cressol, ou em
     dinheiro, com o troco calculado na hora." (redação do usuário, 03/12/2026: "fala assim, receba no pix dinâmico
     que é gratuito em parceria com a cresol"; a anterior, "...gratuito da Cressol, direto na conta e sem taxas...",
-    foi trocada). Gere com `--video festa_cresol --so 4` sobre uma cópia da narração do festa_maq. Etiquetas: "Pix
-    dinâmico gratuito" com o logo da Cresol, que aparece quando a voz diz "Cressol", e logo depois (0,45 s) "Direto
-    na conta, sem taxas" (só na tela). No encerramento do Festa, "Em parceria com" + logo da Cresol.
+    foi trocada). Gere com `--video festa_cresol --so 4` sobre uma cópia da narração do festa_maq. Etiqueta: "Pix
+    dinâmico gratuito" com o logo da Cresol, que aparece quando a voz diz "Cressol" (a "Direto na conta, sem taxas"
+    o usuário mandou tirar). No encerramento do Festa, "Em parceria com" + logo da Cresol.
   - Vertical: com 5 etiquetas numa seção, o passo entre elas é 88 px (94 com até 4); com 72 elas ficavam coladas
     (o usuário reclamou).
   - Cores: o miolo é laranja da Cresol (gradiente `#F9A04A` → `#D45F0C`) no lugar do azul-marinho, com etiquetas
