@@ -304,12 +304,16 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
     em vez do azul-marinho: `m_hi` `#F9A04A` → `m_lo` `#D45F0C`.
     - etiquetas brancas (`light=True`) e pílulas no verde da Cresol (`m_cresolg` → `m_cresolg2`);
     - brilho e anéis claros, e as faixas das transições em verde e laranja;
-    - abertura, encerramento da marca e capa continuam claros.
+    - depois o usuário pediu "a partir do curia pay já pode colocar essa cor de fundo": o laranja abre em círculo a
+      partir da logo do Curia Pay (`pay_in` − 0,25 s, `LAR_D` 0,7 s) e vai até o encerramento da marca (`fim`), quando
+      o claro volta em círculo a partir da logo da Cúria. Só a vinheta "Cúria Online apresenta" e o encerramento da
+      marca ficam claros. Sobre o laranja: logo do Curia Pay e da Cresol em branco (`branco=True`), títulos brancos e
+      texto de apoio em `m_clara` `#FFF1E2`; a capa também é laranja (pílula verde).
   - Logo da Cresol em partes (`cresol_marca.png`, `cresol_nome.png` e `cresol.json`) em `base/maquininha_cresol/`.
     Para `--imagens`, junte `base/maquininha/*`, as máscaras de `base/marca/`, `base/maquininha_cresol/*.png|json` e,
     por cima, a moldura e o `tela.json` de `base/festa_cresol/`.
-  - Capa (`capa()`, `--thumb`, `--capa`): fundo claro **sem painel atrás da maquininha** (o usuário estranhou o painel
-    azul: "pq esse fundo azul atrás da máquina?"). Tem a logo do Curia Pay, a pílula laranja "MAQUININHA DA PARÓQUIA",
+  - Capa (`capa()`, `--thumb`, `--capa`): fundo laranja (era claro) **sem painel atrás da maquininha** (o usuário estranhou o painel
+    azul: "pq esse fundo azul atrás da máquina?"). Tem a logo do Curia Pay, a pílula verde "MAQUININHA DA PARÓQUIA",
     "A maquininha / inteligente", "para a gestão da sua paróquia" e a etiqueta "Pix dinâmico
     gratuito". No 16:9 vem embaixo "Em parceria com" + a logo da Cresol; no 9:16, a etiqueta leva a logo dentro. A Clover fica na tela inicial com brilho e arcos laranja, que somem antes dos textos.
     No 9:16 tudo fica empilhado, com o cartão da Cresol no canto.
@@ -421,14 +425,16 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
     **Do logo do Cúria Festa até o fim do encerramento do Festa, e na capa, o fundo é esse mesmo laranja** (o mesmo
     do Curia Pay Cresol). Foi pedido do usuário: "a partir do curia festa, já pode pôr essa cor de fundo". A função
     `laranja(t)` faz a transição em ~0,6 s antes do logo do Festa e ~0,5 s depois de `fim`. Nesse trecho:
-    - o texto é branco (`cor_txt`, `cor_sub`) e a cruz do logo do Festa também (`festa_logo_c(..., branca=True)`),
-      porque a laranja sumia no fundo;
-    - "Em parceria com" + Cresol fica em branco;
+    - o texto é branco (`cor_txt`, `cor_sub`);
+    - o **logo do Cúria Festa sai todo branco** (`festa_logo_c(..., branca=True)`), que o usuário achou "melhor e
+      mais legível" (a cruz laranja sumia no fundo);
+    - "Em parceria com" + Cresol fica em branco. Também aparece na tela do começo, embaixo de "direto na
+      maquininha", 1,1 s depois do logo do Festa (pedido do usuário). Se entrar só no fim da fala, "não dá nem
+      tempo de ler";
     - os anéis são brancos.
 
-    A abertura e o bordão da Cúria ficam num **laranja claro e suave** (gradiente `#FFF1E3` → `#F9BE86`), para não
-    sumir o laranja da logo da Cúria. Antes disso o usuário tinha pedido "deixa o fundo laranja o vídeo todo, sem
-    forçar muito", e o laranja claro valia também para a apresentação, o encerramento e a capa.
+    A abertura e o bordão da Cúria Online ficam no **fundo branco** de sempre ("aqui é branco ainda, é do Cúria
+    Online"). O laranja claro que eu tinha posto ali foi recusado.
   - Capa (`capa()`, `--thumb`, `--capa`): logo do Cúria Festa, "Vendas da festa / na maquininha", as etiquetas (Pix
     dinâmico gratuito + Cresol, Crédito e débito, Caixa e relatórios), "Em parceria com Cresol" e a Clover com o
     pedido na tela; 16:9 texto à esquerda e maquininha à direita, 9:16 empilhado.

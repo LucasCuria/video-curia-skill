@@ -241,10 +241,8 @@ def load_assets(img_dir, vo_dir):
     GRAD_N.add_color_stop_rgb(0, *P["x_hi"])
     GRAD_N.add_color_stop_rgb(1, *P["x_lo"])
     GRAD_L = cairo.RadialGradient(W * 0.42, H * 0.42, 60, W * 0.42, H * 0.42, 1300)
-    # Cresol: as partes claras (abertura, apresentação, encerramento, bordão, capa) ficam num laranja claro, suave
-    # ("deixa o fundo laranja o vídeo todo, sem forçar muito"), para o texto escuro e as logos continuarem legíveis
-    GRAD_L.add_color_stop_rgb(0, *(_hex("#FFF1E3") if CRESOL else P["x_lhi"]))
-    GRAD_L.add_color_stop_rgb(1, *(_hex("#F9BE86") if CRESOL else P["x_llo"]))
+    GRAD_L.add_color_stop_rgb(0, *P["x_lhi"])     # claro: abertura e bordão da Cúria (no Cresol, só eles)
+    GRAD_L.add_color_stop_rgb(1, *P["x_llo"])
     DOT_MASK = cairo.RadialGradient(W / 2, H / 2, 150, W / 2, H / 2, 1150)
     DOT_MASK.add_color_stop_rgba(0, 0, 0, 0, 0.15)
     DOT_MASK.add_color_stop_rgba(1, 0, 0, 0, 1)
@@ -993,8 +991,7 @@ def bg(c, t, pose):
         c.paint()
         (ox, oy), (nx, ny) = ((820, 520), (200, 1500)) if VERT else ((1500, 330), (240, 960))
         glow(c, ox + 70 * math.sin(t * 0.21), oy + 50 * math.cos(t * 0.17), 860, "x_orange", 0.16)
-        glow(c, nx + 60 * math.cos(t * 0.19), ny + 40 * math.sin(t * 0.23), 680, *(("white", 0.22) if CRESOL else
-                                                                                   ("x_navy2", 0.10)))
+        glow(c, nx + 60 * math.cos(t * 0.19), ny + 40 * math.sin(t * 0.23), 680, "x_navy2", 0.10)
         m = laranja(t)
         if m > MIN_P:
             fundo_laranja(c, m, *((180, 1500) if VERT else (300, 950)))
@@ -1395,25 +1392,32 @@ def final(c, t):
         c.stroke()
 
 
+LOGO_BRANCO = {}
+
+
+def _branco(surf):
+    """Cópia da parte do logo em branco (mesmo alfa)."""
+    k = id(surf)
+    if k not in LOGO_BRANCO:
+        s = cairo.ImageSurface(cairo.FORMAT_ARGB32, surf.get_width(), surf.get_height())
+        g = cairo.Context(s)
+        g.set_source_rgb(1, 1, 1)
+        g.mask_surface(surf, 0, 0)
+        LOGO_BRANCO[k] = s
+    return LOGO_BRANCO[k]
+
+
 def festa_logo_c(c, x, y, s, cross=1.0, word=1.0, sub=1.0, a=1.0, branca=False):
-    """Logo do Cúria Festa; com branca=True a cruz (laranja no original) sai branca, para aparecer no fundo laranja."""
+    """Logo do Cúria Festa; com branca=True sai todo branco, para o fundo laranja (o usuário: "mais legível")."""
     if not branca:
         fv.festa_logo(c, x, y, s, cross, word, sub, a=a)
         return
-    fv.festa_logo(c, x, y, s, 0.0, word, sub, a=a)
-    if cross <= MIN_P:
-        return
-    c.save()
-    c.translate(x, y)
-    c.scale(s, s)
-    c.translate(229, 66 - 70 * (1 - min(cross, 1.0)))
-    c.scale(cross, cross)
-    c.rotate(-0.35 * (1 - min(cross, 1.0)))
-    c.translate(-229, -66)
-    c.scale(1 / fv.LK, 1 / fv.LK)
-    c.set_source_rgba(1, 1, 1, clamp(min(1.0, cross * 1.4) * a))
-    c.mask_surface(fv.LOGO_O, 0, 0)
-    c.restore()
+    n, o = fv.LOGO_N, fv.LOGO_O
+    fv.LOGO_N, fv.LOGO_O = _branco(n), _branco(o)
+    try:
+        fv.festa_logo(c, x, y, s, cross, word, sub, a=a)
+    finally:
+        fv.LOGO_N, fv.LOGO_O = n, o
 
 
 def festa_logo_anim(c, x, y, s, t, t0, a=1.0):
@@ -1456,6 +1460,9 @@ def intro(c, t):
     synced_words(c, it, W / 2, 580, 50 if VERT else 58, t)
     it = [(s_, M[0] + w_[6 + j]["ini"], cor_sub(t), False) for j, s_ in enumerate(["direto", "na", "maquininha"])]
     synced_words(c, it, W / 2, 648 if VERT else 654, 40 if VERT else 44, t)
+    if CRESOL:     # o usuário pediu a parceria também aqui
+        parceria(c, W / 2, (648 if VERT else 654) + 84, t, f0 + 1.1, size=28, lh=56,
+                 cor=cor_sub(t), modo="branco" if laranja(t) > 0.5 else "cor")
     c.restore()
 
 
