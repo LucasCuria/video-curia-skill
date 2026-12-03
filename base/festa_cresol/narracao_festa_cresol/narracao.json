@@ -169,9 +169,9 @@
    ]
   },
   {
-   "texto": "Receba no crédito, no débito, no Pix dinâmico gratuito da Cressol, direto na conta e sem taxas, ou em dinheiro, com o troco calculado na hora.",
+   "texto": "Receba no crédito, no débito, no Pix dinâmico, que é gratuito em parceria com a Cressol, ou em dinheiro, com o troco calculado na hora.",
    "arquivo": "fala_4.mp3",
-   "duracao": 8.952,
+   "duracao": 8.28,
    "palavras": [
     {
      "palavra": "Receba",
@@ -191,117 +191,112 @@
     {
      "palavra": "no",
      "ini": 1.137,
-     "fim": 1.25
+     "fim": 1.262
     },
     {
      "palavra": "débito",
-     "ini": 1.262,
-     "fim": 1.737
+     "ini": 1.275,
+     "fim": 1.725
     },
     {
      "palavra": "no",
-     "ini": 1.762,
-     "fim": 1.875
+     "ini": 1.75,
+     "fim": 1.863
     },
     {
      "palavra": "Pix",
-     "ini": 1.887,
-     "fim": 2.163
+     "ini": 1.875,
+     "fim": 2.125
     },
     {
      "palavra": "dinâmico",
-     "ini": 2.175,
-     "fim": 2.675
+     "ini": 2.138,
+     "fim": 2.763
+    },
+    {
+     "palavra": "que",
+     "ini": 2.788,
+     "fim": 2.888
+    },
+    {
+     "palavra": "é",
+     "ini": 2.9,
+     "fim": 2.975
     },
     {
      "palavra": "gratuito",
-     "ini": 2.688,
-     "fim": 3.2
-    },
-    {
-     "palavra": "da",
-     "ini": 3.212,
-     "fim": 3.325
-    },
-    {
-     "palavra": "Cressol",
-     "ini": 3.337,
-     "fim": 3.862
-    },
-    {
-     "palavra": "direto",
-     "ini": 3.938,
-     "fim": 4.35
-    },
-    {
-     "palavra": "na",
-     "ini": 4.362,
-     "fim": 4.5
-    },
-    {
-     "palavra": "conta",
-     "ini": 4.513,
-     "fim": 4.788
-    },
-    {
-     "palavra": "e",
-     "ini": 4.8,
-     "fim": 4.837
-    },
-    {
-     "palavra": "sem",
-     "ini": 4.85,
-     "fim": 5.062
-    },
-    {
-     "palavra": "taxas",
-     "ini": 5.075,
-     "fim": 5.55
-    },
-    {
-     "palavra": "ou",
-     "ini": 5.612,
-     "fim": 5.8
+     "ini": 2.987,
+     "fim": 3.562
     },
     {
      "palavra": "em",
-     "ini": 5.812,
-     "fim": 5.875
+     "ini": 3.575,
+     "fim": 3.65
     },
     {
-     "palavra": "dinheiro",
-     "ini": 5.888,
-     "fim": 6.4
+     "palavra": "parceria",
+     "ini": 3.663,
+     "fim": 4.162
     },
     {
      "palavra": "com",
-     "ini": 6.5,
-     "fim": 6.638
+     "ini": 4.175,
+     "fim": 4.312
+    },
+    {
+     "palavra": "a",
+     "ini": 4.325,
+     "fim": 4.375
+    },
+    {
+     "palavra": "Cressol",
+     "ini": 4.388,
+     "fim": 4.925
+    },
+    {
+     "palavra": "ou",
+     "ini": 5.013,
+     "fim": 5.15
+    },
+    {
+     "palavra": "em",
+     "ini": 5.162,
+     "fim": 5.237
+    },
+    {
+     "palavra": "dinheiro",
+     "ini": 5.25,
+     "fim": 5.737
+    },
+    {
+     "palavra": "com",
+     "ini": 5.812,
+     "fim": 5.95
     },
     {
      "palavra": "o",
-     "ini": 6.65,
-     "fim": 6.7
+     "ini": 5.963,
+     "fim": 6.013
     },
     {
      "palavra": "troco",
-     "ini": 6.713,
-     "fim": 7.025
+     "ini": 6.025,
+     "fim": 6.338
     },
     {
      "palavra": "calculado",
-     "ini": 7.037,
-     "fim": 7.612
+     "ini": 6.35,
+     "fim": 6.925
     },
     {
      "palavra": "na",
-     "ini": 7.625,
-     "fim": 7.763
+     "ini": 6.938,
+     "fim": 7.088
     },
     {
      "palavra": "hora",
-     "ini": 7.775,
-     "fim": 8.088
+     "ini": 7.1,
+     "fim": 7.412
     }
    ]
   },

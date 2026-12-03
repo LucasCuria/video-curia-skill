@@ -549,7 +549,7 @@ def build_timeline():
                 (WT(3, "crédito") - 0.05, "card", "Crédito e débito", "x_blue", CRED),
                 *([(WT(3, "pix") - 0.05, "pix", "Pix dinâmico gratuito", "x_teal", PIX_D,
                     dict(logo=WT(3, "cressol") - 0.08)),
-                   (WT(3, "direto") - 0.05, "check", "Direto na conta, sem taxas", "x_cgreen", PIX_D)] if CRESOL else
+                   (WT(3, "cressol") + 0.45, "check", "Direto na conta, sem taxas", "x_cgreen", PIX_D)] if CRESOL else
                   [(WT(3, "pix") - 0.05, "pix", "Pix", "x_teal", PIX_D)]),
                 (WT(3, "dinheiro") - 0.05, "cash", "Dinheiro", "x_green", DIN_P),
                 (K["troco_hl"] - 0.3, "coin", "Troco calculado", "x_orange", TROCO_B)]),   # junto com o destaque
@@ -1198,7 +1198,7 @@ def sections(c, t):
         maxw = (870 if s["side"] == "L" else W - TX_R - 110)
         smax, slot = 68.0, 88
         if VERT:   # em cima da maquininha, sempre à esquerda
-            tx, maxw, smax, slot = 80, W - 160, 64.0, (78 if len(s["chips"]) <= 4 else 72)
+            tx, maxw, smax, slot = 80, W - 160, 64.0, (94 if len(s["chips"]) <= 4 else 88)
         font(c, smax, bold=True)
         size = min(smax, smax * maxw / max(adv(c, ln) for ln in s["head"]))
         n = len(s["chips"])

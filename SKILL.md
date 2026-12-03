@@ -31,7 +31,8 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
   taxa"). Na tela, leve: etiqueta "Gratuito", selo pequeno "GRÁTIS"; taxa riscada e R$ 0,00 "forçou muito". Não
   compare com outros bancos.
   **Cresol junto do Pix dinâmico gratuito** (pedido do usuário em 03/12/2026, vale para todos os vídeos): sempre que
-  falar do Pix dinâmico gratuito, a voz diz "Cresol" logo depois do "gratuito" ("...que é gratuito com a Cresol") e a
+  falar do Pix dinâmico gratuito, a voz diz "Cresol" logo depois do "gratuito" ("...que é gratuito com a Cresol" ou
+  "...que é gratuito em parceria com a Cresol", a forma que o usuário pediu no Cúria Festa) e a
   tela escreve "Cresol" e mostra a logo. **Pronúncia: "Cressol"** (som de dois ss); escrito "Cresol" a voz fala
   "Crezol", então no texto da narração escreva **"Cressol"** (só na narração; na tela é sempre "Cresol"). Confira o
   "s" medindo a fricativa (`fricativa.py`): sem vibração grave (surdo) e ~130 ms; o "z" tem grave forte e ~60 ms (no
@@ -113,6 +114,8 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
      JPG ao lado do vídeo (`<nome>-capa.jpg`, para subir como capa no Instagram/YouTube):
      `ffmpeg -i video.mp4 -i capa.jpg -map 0 -map 1 -c copy -disposition:v:1 attached_pic saida.mp4`.
    - Olhe a capa ampliada antes de renderizar (nada apertado: o usuário notou a seta colada no "5×2").
+   - Quando o elemento é um aparelho (maquininha, celular), ponha-o **direto no fundo claro**, sem painel escuro atrás:
+     o usuário estranhou o painel marinho na capa do Curia Pay ("pq esse fundo azul atrás da máquina? não entendi").
 
 ## Padrão visual
 - Abertura clara com o logo se montando (cruz cai, nome aparece) e frase sincronizada com a fala; meio em azul-
@@ -280,6 +283,26 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   maquininha fica mais baixa para a segunda via subir sem cobrir as etiquetas; na integração o notebook embaixo do
   título (40, 390, 0,5), as etiquetas empilhadas à esquerda e a maquininha menor embaixo à direita, ligada à base do
   notebook. Confira com `--checa-selo` (o selo fica em cima à direita).
+  **4ª versão, Cresol** (03/12/2026, horizontal e vertical, ~51 s): pedido do usuário: "sempre que for falar PIX
+  vincule isso à Cresol" e trocar a maquininha da Stone pela **Clover da Cresol**, com toques de laranja "sem exagerar".
+  - Narração `--video maquininha4 --rate +0%` (só a 5ª fala muda: "...dinheiro ou Pix dinâmico gratuito Cressol,
+    direto na conta e sem taxas..."; o "s" de "Cressol" foi conferido com `fricativa.py`: 140 ms, surdo). Pronta em
+    `base/maquininha_cresol/narracao_maq4/`.
+  - Moldura: a **mesma Clover 3D do Cúria Festa** (`base/festa_cresol/moldura.png` e `tela.json`, de
+    `clover_moldura.py`). O usuário recusou a que eu fiz à parte ("não está 3D", "clover são folhas, não quadrados",
+    o símbolo da Cresol saindo do fundo) e mandou usar essa. O `load_assets` lê do `tela.json` o `centro`, a caixa da
+    tela e o `papel` (a segunda via sai pela impressora de cima, como na Clover de verdade). As poses da Stone servem.
+  - Tela: etiquetas "Pix dinâmico gratuito Cresol" (na palavra "Pix") e "Direto na conta, sem taxas" (em "conta");
+    um 4º cartão com a logo da Cresol abaixo do QR (`tile_cresol`); no fim, a etiqueta "Pix Cresol e cartões". O
+    laranja da Cresol (`m_cresol` `#F4831F`) entra no lugar do verde nos brilhos, arcos e faixas; o resto continua igual.
+  - Logo da Cresol em partes (`cresol_marca.png`, `cresol_nome.png` e `cresol.json`) em `base/maquininha_cresol/`.
+    Para `--imagens`, junte `base/maquininha/*`, as máscaras de `base/marca/`, `base/maquininha_cresol/*.png|json` e,
+    por cima, a moldura e o `tela.json` de `base/festa_cresol/`.
+  - Capa (`capa()`, `--thumb`, `--capa`): fundo claro **sem painel atrás da maquininha** (o usuário estranhou o painel
+    azul: "pq esse fundo azul atrás da máquina?"). Tem a logo do Curia Pay, a pílula laranja "MAQUININHA DA PARÓQUIA",
+    "A maquininha / inteligente", "para a gestão da sua paróquia", a etiqueta "Pix dinâmico gratuito Cresol" e, no 16:9,
+    "Em parceria com" + Cresol. A Clover fica na tela inicial com brilho e arcos laranja, que somem antes dos textos.
+    No 9:16 tudo fica empilhado, com o cartão da Cresol no canto.
 - `fiel_video.py` e `fiel_telas.py`: Fiel Online, com iPhone, igreja, QR Code, app de banco genérico e a marca
   Cúria Online. A narração é `--video fiel2`: as falas 3 a 11 são as 2 a 10 da `fiel` (regerar as 12 com `--rate +0%`
   dá a mesma narração: a trilha bate com a do vídeo antigo com atraso zero). As prints originais (61 a 73) se perderam;
@@ -375,10 +398,14 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
     proporção da tela plana (936x1944) e a mesma altura da moldura da Stone, então as poses servem. `tela.json` diz
     também de onde sai o ticket (`papel`). Para mexer na moldura, gere com `--dir` numa pasta à parte e compare lado
     a lado com a foto antes de renderizar.
-  - Pix: a 4ª fala virou "Receba no crédito, no débito, no Pix dinâmico gratuito da Cressol, direto na conta e sem
-    taxas, ou em dinheiro, com o troco calculado na hora." (`--video festa_cresol --so 4` sobre uma cópia da
-    narração do festa_maq). Etiquetas: "Pix dinâmico gratuito" com o logo da Cresol, que aparece quando a voz diz
-    "Cressol", e "Direto na conta, sem taxas". No encerramento do Festa, "Em parceria com" + logo da Cresol.
+  - Pix: a 4ª fala é "Receba no crédito, no débito, no Pix dinâmico, que é gratuito em parceria com a Cressol, ou em
+    dinheiro, com o troco calculado na hora." (redação do usuário, 03/12/2026: "fala assim, receba no pix dinâmico
+    que é gratuito em parceria com a cresol"; a anterior, "...gratuito da Cressol, direto na conta e sem taxas...",
+    foi trocada). Gere com `--video festa_cresol --so 4` sobre uma cópia da narração do festa_maq. Etiquetas: "Pix
+    dinâmico gratuito" com o logo da Cresol, que aparece quando a voz diz "Cressol", e logo depois (0,45 s) "Direto
+    na conta, sem taxas" (só na tela). No encerramento do Festa, "Em parceria com" + logo da Cresol.
+  - Vertical: com 5 etiquetas numa seção, o passo entre elas é 88 px (94 com até 4); com 72 elas ficavam coladas
+    (o usuário reclamou).
   - Cores: o miolo é laranja da Cresol (gradiente `#F9A04A` → `#D45F0C`) no lugar do azul-marinho, com etiquetas
     brancas, pílulas no verde `#025C45` e as faixas das transições em verde e laranja; abertura, selo e bordão da
     Cúria continuam iguais.

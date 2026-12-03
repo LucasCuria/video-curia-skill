@@ -1,0 +1,651 @@
+{
+ "voz": "pt-BR-FranciscaNeural",
+ "rate": "+0%",
+ "falas": [
+  {
+   "texto": "Cúria Online apresenta: Cúria Pei.",
+   "arquivo": "fala_1.mp3",
+   "duracao": 3.192,
+   "palavras": [
+    {
+     "palavra": "Cúria",
+     "ini": 0.1,
+     "fim": 0.387
+    },
+    {
+     "palavra": "Online",
+     "ini": 0.4,
+     "fim": 0.8
+    },
+    {
+     "palavra": "apresenta",
+     "ini": 0.812,
+     "fim": 1.5
+    },
+    {
+     "palavra": "Cúria",
+     "ini": 1.65,
+     "fim": 1.975
+    },
+    {
+     "palavra": "Pei",
+     "ini": 1.988,
+     "fim": 2.325
+    }
+   ]
+  },
+  {
+   "texto": "A maquininha inteligente para a gestão da sua paróquia.",
+   "arquivo": "fala_2.mp3",
+   "duracao": 3.72,
+   "palavras": [
+    {
+     "palavra": "A",
+     "ini": 0.1,
+     "fim": 0.188
+    },
+    {
+     "palavra": "maquininha",
+     "ini": 0.2,
+     "fim": 0.663
+    },
+    {
+     "palavra": "inteligente",
+     "ini": 0.675,
+     "fim": 1.337
+    },
+    {
+     "palavra": "para",
+     "ini": 1.35,
+     "fim": 1.5
+    },
+    {
+     "palavra": "a",
+     "ini": 1.512,
+     "fim": 1.537
+    },
+    {
+     "palavra": "gestão",
+     "ini": 1.55,
+     "fim": 1.95
+    },
+    {
+     "palavra": "da",
+     "ini": 1.962,
+     "fim": 2.062
+    },
+    {
+     "palavra": "sua",
+     "ini": 2.075,
+     "fim": 2.288
+    },
+    {
+     "palavra": "paróquia",
+     "ini": 2.3,
+     "fim": 2.85
+    }
+   ]
+  },
+  {
+   "texto": "Na tela inicial: contribuir, atalhos, relatórios, modo PDV e opções.",
+   "arquivo": "fala_3.mp3",
+   "duracao": 5.952,
+   "palavras": [
+    {
+     "palavra": "Na",
+     "ini": 0.1,
+     "fim": 0.263
+    },
+    {
+     "palavra": "tela",
+     "ini": 0.275,
+     "fim": 0.512
+    },
+    {
+     "palavra": "inicial",
+     "ini": 0.525,
+     "fim": 1.038
+    },
+    {
+     "palavra": "contribuir",
+     "ini": 1.275,
+     "fim": 1.925
+    },
+    {
+     "palavra": "atalhos",
+     "ini": 2.087,
+     "fim": 2.587
+    },
+    {
+     "palavra": "relatórios",
+     "ini": 2.612,
+     "fim": 3.325
+    },
+    {
+     "palavra": "modo",
+     "ini": 3.5,
+     "fim": 3.8
+    },
+    {
+     "palavra": "PDV",
+     "ini": 3.812,
+     "fim": 4.3
+    },
+    {
+     "palavra": "e",
+     "ini": 4.325,
+     "fim": 4.4
+    },
+    {
+     "palavra": "opções",
+     "ini": 4.412,
+     "fim": 5.075
+    }
+   ]
+  },
+  {
+   "texto": "Escolha o tipo de contribuição e o dizimista: o sistema preenche os dados e mostra o histórico.",
+   "arquivo": "fala_4.mp3",
+   "duracao": 6.24,
+   "palavras": [
+    {
+     "palavra": "Escolha",
+     "ini": 0.1,
+     "fim": 0.55
+    },
+    {
+     "palavra": "o",
+     "ini": 0.562,
+     "fim": 0.613
+    },
+    {
+     "palavra": "tipo",
+     "ini": 0.625,
+     "fim": 0.925
+    },
+    {
+     "palavra": "de",
+     "ini": 0.938,
+     "fim": 1.025
+    },
+    {
+     "palavra": "contribuição",
+     "ini": 1.038,
+     "fim": 1.85
+    },
+    {
+     "palavra": "e",
+     "ini": 1.863,
+     "fim": 1.913
+    },
+    {
+     "palavra": "o",
+     "ini": 1.925,
+     "fim": 1.988
+    },
+    {
+     "palavra": "dizimista",
+     "ini": 2.0,
+     "fim": 2.625
+    },
+    {
+     "palavra": "o",
+     "ini": 2.788,
+     "fim": 2.837
+    },
+    {
+     "palavra": "sistema",
+     "ini": 2.85,
+     "fim": 3.3
+    },
+    {
+     "palavra": "preenche",
+     "ini": 3.312,
+     "fim": 3.737
+    },
+    {
+     "palavra": "os",
+     "ini": 3.75,
+     "fim": 3.837
+    },
+    {
+     "palavra": "dados",
+     "ini": 3.85,
+     "fim": 4.162
+    },
+    {
+     "palavra": "e",
+     "ini": 4.175,
+     "fim": 4.3
+    },
+    {
+     "palavra": "mostra",
+     "ini": 4.325,
+     "fim": 4.713
+    },
+    {
+     "palavra": "o",
+     "ini": 4.725,
+     "fim": 4.762
+    },
+    {
+     "palavra": "histórico",
+     "ini": 4.775,
+     "fim": 5.375
+    }
+   ]
+  },
+  {
+   "texto": "Aceite crédito, débito, dinheiro ou Pix dinâmico gratuito Cressol, direto na conta e sem taxas, e envie o comprovante pelo WhatsApp.",
+   "arquivo": "fala_5.mp3",
+   "duracao": 9.168,
+   "palavras": [
+    {
+     "palavra": "Aceite",
+     "ini": 0.1,
+     "fim": 0.55
+    },
+    {
+     "palavra": "crédito",
+     "ini": 0.562,
+     "fim": 1.038
+    },
+    {
+     "palavra": "débito",
+     "ini": 1.075,
+     "fim": 1.562
+    },
+    {
+     "palavra": "dinheiro",
+     "ini": 1.6,
+     "fim": 2.1
+    },
+    {
+     "palavra": "ou",
+     "ini": 2.138,
+     "fim": 2.238
+    },
+    {
+     "palavra": "Pix",
+     "ini": 2.25,
+     "fim": 2.55
+    },
+    {
+     "palavra": "dinâmico",
+     "ini": 2.562,
+     "fim": 3.062
+    },
+    {
+     "palavra": "gratuito",
+     "ini": 3.075,
+     "fim": 3.575
+    },
+    {
+     "palavra": "Cressol",
+     "ini": 3.587,
+     "fim": 4.112
+    },
+    {
+     "palavra": "direto",
+     "ini": 4.338,
+     "fim": 4.75
+    },
+    {
+     "palavra": "na",
+     "ini": 4.763,
+     "fim": 4.9
+    },
+    {
+     "palavra": "conta",
+     "ini": 4.912,
+     "fim": 5.2
+    },
+    {
+     "palavra": "e",
+     "ini": 5.213,
+     "fim": 5.25
+    },
+    {
+     "palavra": "sem",
+     "ini": 5.263,
+     "fim": 5.475
+    },
+    {
+     "palavra": "taxas",
+     "ini": 5.487,
+     "fim": 5.975
+    },
+    {
+     "palavra": "e",
+     "ini": 6.225,
+     "fim": 6.312
+    },
+    {
+     "palavra": "envie",
+     "ini": 6.325,
+     "fim": 6.688
+    },
+    {
+     "palavra": "o",
+     "ini": 6.7,
+     "fim": 6.737
+    },
+    {
+     "palavra": "comprovante",
+     "ini": 6.75,
+     "fim": 7.388
+    },
+    {
+     "palavra": "pelo",
+     "ini": 7.4,
+     "fim": 7.6
+    },
+    {
+     "palavra": "WhatsApp",
+     "ini": 7.612,
+     "fim": 8.3
+    }
+   ]
+  },
+  {
+   "texto": "Confirme e, se quiser, imprima a segunda via.",
+   "arquivo": "fala_6.mp3",
+   "duracao": 3.6,
+   "palavras": [
+    {
+     "palavra": "Confirme",
+     "ini": 0.1,
+     "fim": 0.675
+    },
+    {
+     "palavra": "e",
+     "ini": 0.7,
+     "fim": 0.712
+    },
+    {
+     "palavra": "se",
+     "ini": 0.738,
+     "fim": 0.875
+    },
+    {
+     "palavra": "quiser",
+     "ini": 0.887,
+     "fim": 1.312
+    },
+    {
+     "palavra": "imprima",
+     "ini": 1.475,
+     "fim": 1.875
+    },
+    {
+     "palavra": "a",
+     "ini": 1.887,
+     "fim": 1.912
+    },
+    {
+     "palavra": "segunda",
+     "ini": 1.925,
+     "fim": 2.375
+    },
+    {
+     "palavra": "via",
+     "ini": 2.388,
+     "fim": 2.738
+    }
+   ]
+  },
+  {
+   "texto": "Sem internet, continue recebendo em dinheiro e sincronize depois.",
+   "arquivo": "fala_7.mp3",
+   "duracao": 4.92,
+   "palavras": [
+    {
+     "palavra": "Sem",
+     "ini": 0.1,
+     "fim": 0.438
+    },
+    {
+     "palavra": "internet",
+     "ini": 0.45,
+     "fim": 1.125
+    },
+    {
+     "palavra": "continue",
+     "ini": 1.15,
+     "fim": 1.612
+    },
+    {
+     "palavra": "recebendo",
+     "ini": 1.625,
+     "fim": 2.163
+    },
+    {
+     "palavra": "em",
+     "ini": 2.175,
+     "fim": 2.237
+    },
+    {
+     "palavra": "dinheiro",
+     "ini": 2.25,
+     "fim": 2.712
+    },
+    {
+     "palavra": "e",
+     "ini": 2.725,
+     "fim": 2.763
+    },
+    {
+     "palavra": "sincronize",
+     "ini": 2.775,
+     "fim": 3.412
+    },
+    {
+     "palavra": "depois",
+     "ini": 3.425,
+     "fim": 4.037
+    }
+   ]
+  },
+  {
+   "texto": "E tudo se integra ao Cúria Online: usuários, djizimistas, tipos de oferta e recebimentos.",
+   "arquivo": "fala_8.mp3",
+   "duracao": 6.624,
+   "palavras": [
+    {
+     "palavra": "E",
+     "ini": 0.1,
+     "fim": 0.213
+    },
+    {
+     "palavra": "tudo",
+     "ini": 0.225,
+     "fim": 0.475
+    },
+    {
+     "palavra": "se",
+     "ini": 0.487,
+     "fim": 0.6
+    },
+    {
+     "palavra": "integra",
+     "ini": 0.613,
+     "fim": 1.1
+    },
+    {
+     "palavra": "ao",
+     "ini": 1.113,
+     "fim": 1.225
+    },
+    {
+     "palavra": "Cúria",
+     "ini": 1.238,
+     "fim": 1.513
+    },
+    {
+     "palavra": "Online",
+     "ini": 1.525,
+     "fim": 2.012
+    },
+    {
+     "palavra": "usuários",
+     "ini": 2.263,
+     "fim": 2.85
+    },
+    {
+     "palavra": "djizimistas",
+     "ini": 2.9,
+     "fim": 3.675
+    },
+    {
+     "palavra": "tipos",
+     "ini": 3.888,
+     "fim": 4.213
+    },
+    {
+     "palavra": "de",
+     "ini": 4.225,
+     "fim": 4.287
+    },
+    {
+     "palavra": "oferta",
+     "ini": 4.3,
+     "fim": 4.8
+    },
+    {
+     "palavra": "e",
+     "ini": 4.812,
+     "fim": 4.85
+    },
+    {
+     "palavra": "recebimentos",
+     "ini": 4.862,
+     "fim": 5.75
+    }
+   ]
+  },
+  {
+   "texto": "Adquira o Cúria Pei, comece a usar e simplifique o dia a dia da secretaria.",
+   "arquivo": "fala_9.mp3",
+   "duracao": 5.52,
+   "palavras": [
+    {
+     "palavra": "Adquira",
+     "ini": 0.1,
+     "fim": 0.612
+    },
+    {
+     "palavra": "o",
+     "ini": 0.625,
+     "fim": 0.675
+    },
+    {
+     "palavra": "Cúria",
+     "ini": 0.688,
+     "fim": 1.012
+    },
+    {
+     "palavra": "Pei",
+     "ini": 1.025,
+     "fim": 1.325
+    },
+    {
+     "palavra": "comece",
+     "ini": 1.45,
+     "fim": 1.9
+    },
+    {
+     "palavra": "a",
+     "ini": 1.913,
+     "fim": 1.975
+    },
+    {
+     "palavra": "usar",
+     "ini": 1.988,
+     "fim": 2.3
+    },
+    {
+     "palavra": "e",
+     "ini": 2.312,
+     "fim": 2.375
+    },
+    {
+     "palavra": "simplifique",
+     "ini": 2.388,
+     "fim": 3.088
+    },
+    {
+     "palavra": "o",
+     "ini": 3.1,
+     "fim": 3.163
+    },
+    {
+     "palavra": "dia",
+     "ini": 3.175,
+     "fim": 3.438
+    },
+    {
+     "palavra": "a",
+     "ini": 3.45,
+     "fim": 3.488
+    },
+    {
+     "palavra": "dia",
+     "ini": 3.5,
+     "fim": 3.775
+    },
+    {
+     "palavra": "da",
+     "ini": 3.788,
+     "fim": 3.888
+    },
+    {
+     "palavra": "secretaria",
+     "ini": 3.9,
+     "fim": 4.638
+    }
+   ]
+  },
+  {
+   "texto": "Cúria Online: missão de servir a Igreja.",
+   "arquivo": "fala_10.mp3",
+   "duracao": 3.48,
+   "palavras": [
+    {
+     "palavra": "Cúria",
+     "ini": 0.1,
+     "fim": 0.375
+    },
+    {
+     "palavra": "Online",
+     "ini": 0.388,
+     "fim": 0.887
+    },
+    {
+     "palavra": "missão",
+     "ini": 1.087,
+     "fim": 1.475
+    },
+    {
+     "palavra": "de",
+     "ini": 1.488,
+     "fim": 1.575
+    },
+    {
+     "palavra": "servir",
+     "ini": 1.587,
+     "fim": 1.987
+    },
+    {
+     "palavra": "a",
+     "ini": 2.0,
+     "fim": 2.062
+    },
+    {
+     "palavra": "Igreja",
+     "ini": 2.075,
+     "fim": 2.6
+    }
+   ]
+  }
+ ]
+}

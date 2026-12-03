@@ -206,7 +206,7 @@ FALAS_FESTA_MAQ = [
 # pediu ("Cresol" sai "Crezol"; "Crésol" sai "Creso"). Só a 4ª fala muda: --video festa_cresol --so 4 sobre uma cópia
 # da narração do festa_maq
 FALAS_FESTA_CRESOL = FALAS_FESTA_MAQ[:3] + [
-    "Receba no crédito, no débito, no Pix dinâmico gratuito da Cressol, direto na conta e sem taxas, "
+    "Receba no crédito, no débito, no Pix dinâmico, que é gratuito em parceria com a Cressol, "
     "ou em dinheiro, com o troco calculado na hora.",
 ] + FALAS_FESTA_MAQ[4:]
 
