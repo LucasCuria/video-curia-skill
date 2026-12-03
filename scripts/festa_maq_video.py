@@ -964,6 +964,19 @@ def glow_rgb(c, x, y, r, rgb_, a):
     c.paint()
 
 
+def laranja(t):
+    """Cresol: quanto do laranja forte vai no fundo fora do miolo (do logo do Cúria Festa ao fim do encerramento)."""
+    if not CRESOL:
+        return 0.0
+    return prog(t, K["festa_in"] - 0.45, K["festa_in"] + 0.15) * (1 - prog(t, K["fim"], K["fim"] + 0.5))
+
+
+def fundo_laranja(c, m, gx, gy):
+    c.set_source(GRAD_N)
+    c.paint_with_alpha(m)
+    glow(c, gx, gy, 760, "x_lhi", 0.10 * m)
+
+
 def bg(c, t, pose):
     off = (t * 14) % cv.DOT_SP
     if navy_now(t):
@@ -982,8 +995,21 @@ def bg(c, t, pose):
         glow(c, ox + 70 * math.sin(t * 0.21), oy + 50 * math.cos(t * 0.17), 860, "x_orange", 0.16)
         glow(c, nx + 60 * math.cos(t * 0.19), ny + 40 * math.sin(t * 0.23), 680, *(("white", 0.22) if CRESOL else
                                                                                    ("x_navy2", 0.10)))
-        c.set_source_surface(DOTS_L, -cv.DOT_SP + off, -cv.DOT_SP + off * 0.5)
-        c.mask(DOT_MASK)
+        m = laranja(t)
+        if m > MIN_P:
+            fundo_laranja(c, m, *((180, 1500) if VERT else (300, 950)))
+        if m < 1 - MIN_P:
+            c.push_group()
+            c.set_source_surface(DOTS_L, -cv.DOT_SP + off, -cv.DOT_SP + off * 0.5)
+            c.mask(DOT_MASK)
+            c.pop_group_to_source()
+            c.paint_with_alpha(1 - m)
+        if m > MIN_P:
+            c.push_group()
+            c.set_source_surface(DOTS_N, -cv.DOT_SP + off, -cv.DOT_SP + off * 0.5)
+            c.mask(DOT_MASK)
+            c.pop_group_to_source()
+            c.paint_with_alpha(m)
 
 
 def rings(c, t, pose):
@@ -991,7 +1017,7 @@ def rings(c, t, pose):
     x, y, s, _ = pose
     if y > H + 500:
         return
-    rgb_ = keyed(t, GLOWS) if navy_now(t) else P["x_orange"]
+    rgb_ = keyed(t, GLOWS) if navy_now(t) or laranja(t) > 0.5 else P["x_orange"]
     al = 0.42 if navy_now(t) else 0.5 * (1 - prog(t, K["fim"], K["fim"] + 0.45))
     if al <= MIN_P:
         return
@@ -1369,12 +1395,33 @@ def final(c, t):
         c.stroke()
 
 
+def festa_logo_c(c, x, y, s, cross=1.0, word=1.0, sub=1.0, a=1.0, branca=False):
+    """Logo do Cúria Festa; com branca=True a cruz (laranja no original) sai branca, para aparecer no fundo laranja."""
+    if not branca:
+        fv.festa_logo(c, x, y, s, cross, word, sub, a=a)
+        return
+    fv.festa_logo(c, x, y, s, 0.0, word, sub, a=a)
+    if cross <= MIN_P:
+        return
+    c.save()
+    c.translate(x, y)
+    c.scale(s, s)
+    c.translate(229, 66 - 70 * (1 - min(cross, 1.0)))
+    c.scale(cross, cross)
+    c.rotate(-0.35 * (1 - min(cross, 1.0)))
+    c.translate(-229, -66)
+    c.scale(1 / fv.LK, 1 / fv.LK)
+    c.set_source_rgba(1, 1, 1, clamp(min(1.0, cross * 1.4) * a))
+    c.mask_surface(fv.LOGO_O, 0, 0)
+    c.restore()
+
+
 def festa_logo_anim(c, x, y, s, t, t0, a=1.0):
     """Logo do Cúria Festa se montando a partir de t0: a cruz cai, o nome aparece e o subtítulo sobe."""
     cross = oback(prog(t, t0, t0 + 0.55), 1.8)
     word = out3(prog(t, t0 + 0.12, t0 + 0.75))
     sub = out3(prog(t, t0 + 0.45, t0 + 0.9))
-    fv.festa_logo(c, x, y, s, cross, word, sub, a=a)
+    festa_logo_c(c, x, y, s, cross, word, sub, a=a, branca=laranja(t) > 0.5)
 
 
 def intro(c, t):
@@ -1404,15 +1451,15 @@ def intro(c, t):
     festa_logo_anim(c, lx, ly, s, t, f0)
     fv.logo_shine(c, lx, ly, s, prog(t, f0 + 0.95, f0 + 1.6))
     w_ = FALAS[0]["palavras"]
-    it = [(s_, M[0] + w_[j]["ini"], "x_ink", True) for j, s_ in enumerate(
+    it = [(s_, M[0] + w_[j]["ini"], cor_txt(t), True) for j, s_ in enumerate(
         ["As", "vendas", "da", "sua", "festa", "paroquial,"])]
     synced_words(c, it, W / 2, 580, 50 if VERT else 58, t)
-    it = [(s_, M[0] + w_[6 + j]["ini"], "x_sub", False) for j, s_ in enumerate(["direto", "na", "maquininha"])]
+    it = [(s_, M[0] + w_[6 + j]["ini"], cor_sub(t), False) for j, s_ in enumerate(["direto", "na", "maquininha"])]
     synced_words(c, it, W / 2, 648 if VERT else 654, 40 if VERT else 44, t)
     c.restore()
 
 
-def parceria(c, cx, y, t, t0, size=30, lh=62, cor="x_sub"):
+def parceria(c, cx, y, t, t0, size=30, lh=62, cor="x_sub", modo="cor"):
     """"Em parceria com" e o logo da Cresol, centrados em cx (y = meio da linha)."""
     p = prog(t, t0, t0 + 0.5)
     if p <= MIN_P:
@@ -1424,8 +1471,17 @@ def parceria(c, cx, y, t, t0, size=30, lh=62, cor="x_sub"):
     c.save()
     c.translate(0, 16 * (1 - out3(p)))
     text(c, "Em parceria com", x0, y + size * 0.36, cor, out3(p))
-    crl.horizontal(c, x0 + tw + 20, y - lh / 2, lh, "cor", out3(p))
+    crl.horizontal(c, x0 + tw + 20, y - lh / 2, lh, modo, out3(p))
     c.restore()
+
+
+def cor_txt(t, escura="x_ink"):
+    """Texto das partes do Cúria Festa: escuro no fundo claro, branco no laranja (Cresol)."""
+    return "white" if laranja(t) > 0.5 else escura
+
+
+def cor_sub(t):
+    return "#FFEBD6" if laranja(t) > 0.5 else "x_sub"
 
 
 RECAP = [("Vendas", "cart", "x_orange"), ("Pagamentos", "card", "x_blue"), ("Caixa", "cash", "x_teal"),
@@ -1445,9 +1501,10 @@ def outro(c, t):
     lx, ly = COL_X - 471 * s / 2, 150
     festa_logo_anim(c, lx, ly, s, t, M[7] + w_[0]["ini"] - 0.08)
     fv.logo_shine(c, lx, ly, s, prog(t, M[7] + w_[1]["ini"] + 0.6, M[7] + w_[1]["ini"] + 1.3))
-    it = [(s_, M[7] + w_[2 + j]["ini"], "x_ink", True) for j, s_ in enumerate(["Mais", "agilidade", "e", "controle"])]
+    it = [(s_, M[7] + w_[2 + j]["ini"], cor_txt(t), True) for j, s_ in enumerate(["Mais", "agilidade", "e",
+                                                                                     "controle"])]
     synced_words(c, it, COL_X, 488, 60, t)
-    it = [(s_, M[7] + w_[6 + j]["ini"], "x_sub", False) for j, s_ in enumerate(["na", "festa", "da", "sua",
+    it = [(s_, M[7] + w_[6 + j]["ini"], cor_sub(t), False) for j, s_ in enumerate(["na", "festa", "da", "sua",
                                                                                  "paróquia"])]
     synced_words(c, it, COL_X, 556, 40, t)
     tc = M[7] + w_[5]["ini"] + 0.05
@@ -1462,7 +1519,7 @@ def outro(c, t):
             chip(c, x, 680 + row * 84, lab, ic, cc, t, tc + i * 0.18, light=True)
             x += ws[i] + gap
     if CRESOL:
-        parceria(c, COL_X, 880, t, tc + 0.9)
+        parceria(c, COL_X, 880, t, tc + 0.9, cor=cor_sub(t), modo="branco" if laranja(t) > 0.5 else "cor")
     c.pop_group_to_source()
     c.paint_with_alpha(1 - sai)
 
@@ -1497,18 +1554,23 @@ def frame(c, t):
 
 # ───────────────────────────── capa ─────────────────────────────
 def capa(c):
-    """Capa do vídeo: fundo claro, logo do Cúria Festa, a frase, as etiquetas e a maquininha com o pedido na tela."""
+    """Capa do vídeo: fundo claro (Cresol: o laranja do miolo), logo do Cúria Festa, a frase, as etiquetas e a maquininha com o pedido na tela."""
     t = K["sw2"] + 1.0                      # tela com o pedido montado (cat3), sem destaques
     c.set_source(GRAD_L)
     c.paint()
-    if VERT:
-        glow(c, 860, 520, 900, "x_orange", 0.22)
-        glow(c, 200, 1500, 700, *(("white", 0.22) if CRESOL else ("x_navy2", 0.10)))
+    if CRESOL:     # Cresol: o laranja do miolo, texto branco
+        fundo_laranja(c, 1.0, *((180, 1500) if VERT else (300, 950)))
+        c.set_source_surface(DOTS_N, -cv.DOT_SP, -cv.DOT_SP)
     else:
-        glow(c, 1450, 300, 900, "x_orange", 0.22)
-        glow(c, 240, 960, 680, *(("white", 0.22) if CRESOL else ("x_navy2", 0.10)))
-    c.set_source_surface(DOTS_L, -cv.DOT_SP, -cv.DOT_SP)
+        if VERT:
+            glow(c, 860, 520, 900, "x_orange", 0.22)
+            glow(c, 200, 1500, 700, "x_navy2", 0.10)
+        else:
+            glow(c, 1450, 300, 900, "x_orange", 0.22)
+            glow(c, 240, 960, 680, "x_navy2", 0.10)
+        c.set_source_surface(DOTS_L, -cv.DOT_SP, -cv.DOT_SP)
     c.mask(DOT_MASK)
+    anel, txt = ("white", "white") if CRESOL else ("x_orange", "x_ink")
     if VERT:
         pose, cx, y0 = (540, 1650, 0.66, 0.0), W / 2, 150
     else:
@@ -1516,17 +1578,17 @@ def capa(c):
     # anéis e brilho atrás da maquininha
     for k, rr in enumerate((1.0, 1.14, 1.29)):
         c.arc(pose[0], pose[1], 600 * pose[2] / 0.68 * rr, 0, TAU)
-        col(c, "x_orange", 0.20 - 0.05 * k)
+        col(c, anel, 0.20 - 0.05 * k)
         c.set_line_width(3 - k * 0.7)
         c.stroke()
-    glow(c, pose[0], pose[1] - 80, 720, "x_orange", 0.25)
+    glow(c, pose[0], pose[1] - 80, 720, "x_lhi" if CRESOL else "x_orange", 0.18 if CRESOL else 0.25)
     draw_device(c, t, pose)
     s = 1.25 if VERT else 1.35
-    fv.festa_logo(c, cx - 471 * s / 2, y0, s, 1, 1, 1)
+    festa_logo_c(c, cx - 471 * s / 2, y0, s, branca=CRESOL)
     yl = y0 + 178 * s + 90
     font(c, 64 if VERT else 66, bold=True)
     for j, ln in enumerate(["Vendas da festa", "na maquininha"]):
-        text(c, ln, cx, yl + j * 78, "x_ink", align="c")
+        text(c, ln, cx, yl + j * 78, txt, align="c")
     itens = [("Pix dinâmico gratuito", "pix", "x_teal", True), ("Crédito e débito", "card", "x_blue", False),
              ("Caixa e relatórios", "bars", "x_violet", False)] if CRESOL else \
         [("Pix e cartões", "card", "x_blue", False), ("Caixa e relatórios", "bars", "x_violet", False)]
@@ -1536,7 +1598,7 @@ def capa(c):
         w = adv(c, lab) + 106 + (18 + 29 * 1.1 * crl.LARG_H if lg else 0)
         chip(c, cx - w / 2, yc + k * 86, lab, ic, cc, 10.0, 0.0, light=True, logo=0.0 if lg else None)
     if CRESOL:
-        parceria(c, cx, yc + len(itens) * 86 + 40, 10.0, 0.0)
+        parceria(c, cx, yc + len(itens) * 86 + 40, 10.0, 0.0, cor="#FFEBD6", modo="branco")
     bx, by, bw, bh = cm.SELO
     cm.selo(c, 10.0, 1.0)
 

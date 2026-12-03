@@ -296,12 +296,15 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   - Tela:
     - a etiqueta "Pix dinâmico gratuito" entra na palavra "Pix";
     - um 4º cartão, com a logo da Cresol, fica abaixo do QR (`tile_cresol`) e entra em "Cressol";
-    - no fim, a etiqueta "Pix [logo da Cresol] e cartões": onde estava escrito "Cresol" entra a **logo**, a pedido do
-      usuário. Para isso, ponha `{cresol}` (`CRESOL_TAG`) no texto de qualquer `chip`: `lab_w`/`lab_draw` desenham a
-      logo com 1,5x a altura da fonte.
-
-    O
-    laranja da Cresol (`m_cresol` `#F4831F`) entra no lugar do verde nos brilhos, arcos e faixas; o resto continua igual.
+    - no fim, as etiquetas (com "Pix gratuito e cartões") e embaixo **"Em parceria com" + a logo da Cresol**
+      (`parceria()`), como no Cúria Festa. O usuário pediu essa linha depois de ver "Pix [logo] e cartões".
+    - Para pôr a logo dentro de uma etiqueta, escreva `{cresol}` (`CRESOL_TAG`) no texto do `chip`: `lab_w` e
+      `lab_draw` desenham a logo com 1,5x a altura da fonte. A capa vertical usa isso.
+  - Cores: "deixa o fundo laranja o vídeo todo, sem forçar muito". O miolo ficou no laranja do Cúria Festa Cresol,
+    em vez do azul-marinho: `m_hi` `#F9A04A` → `m_lo` `#D45F0C`.
+    - etiquetas brancas (`light=True`) e pílulas no verde da Cresol (`m_cresolg` → `m_cresolg2`);
+    - brilho e anéis claros, e as faixas das transições em verde e laranja;
+    - abertura, encerramento da marca e capa continuam claros.
   - Logo da Cresol em partes (`cresol_marca.png`, `cresol_nome.png` e `cresol.json`) em `base/maquininha_cresol/`.
     Para `--imagens`, junte `base/maquininha/*`, as máscaras de `base/marca/`, `base/maquininha_cresol/*.png|json` e,
     por cima, a moldura e o `tela.json` de `base/festa_cresol/`.
@@ -414,11 +417,18 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   - Vertical: com 5 etiquetas numa seção, o passo entre elas é 88 px (94 com até 4); com 72 elas ficavam coladas
     (o usuário reclamou).
   - Cores: o miolo é laranja da Cresol (gradiente `#F9A04A` → `#D45F0C`) no lugar do azul-marinho, com etiquetas
-    brancas, pílulas no verde `#025C45` e as faixas das transições em verde e laranja. As partes que eram claras
-    (abertura, apresentação, encerramento, bordão e capa) ficam num **laranja claro e suave** (gradiente `#FFF1E3`
-    → `#F9BE86`, brilho branco no lugar do azul), a pedido do usuário: "deixa o fundo laranja o vídeo todo, sem
-    forçar muito". O texto escuro e as logos continuam legíveis. Os desenhos da abertura, do selo e do bordão da
-    Cúria continuam iguais.
+    brancas, pílulas no verde `#025C45` e as faixas das transições em verde e laranja.
+    **Do logo do Cúria Festa até o fim do encerramento do Festa, e na capa, o fundo é esse mesmo laranja** (o mesmo
+    do Curia Pay Cresol). Foi pedido do usuário: "a partir do curia festa, já pode pôr essa cor de fundo". A função
+    `laranja(t)` faz a transição em ~0,6 s antes do logo do Festa e ~0,5 s depois de `fim`. Nesse trecho:
+    - o texto é branco (`cor_txt`, `cor_sub`) e a cruz do logo do Festa também (`festa_logo_c(..., branca=True)`),
+      porque a laranja sumia no fundo;
+    - "Em parceria com" + Cresol fica em branco;
+    - os anéis são brancos.
+
+    A abertura e o bordão da Cúria ficam num **laranja claro e suave** (gradiente `#FFF1E3` → `#F9BE86`), para não
+    sumir o laranja da logo da Cúria. Antes disso o usuário tinha pedido "deixa o fundo laranja o vídeo todo, sem
+    forçar muito", e o laranja claro valia também para a apresentação, o encerramento e a capa.
   - Capa (`capa()`, `--thumb`, `--capa`): logo do Cúria Festa, "Vendas da festa / na maquininha", as etiquetas (Pix
     dinâmico gratuito + Cresol, Crédito e débito, Caixa e relatórios), "Em parceria com Cresol" e a Clover com o
     pedido na tela; 16:9 texto à esquerda e maquininha à direita, 9:16 empilhado.
