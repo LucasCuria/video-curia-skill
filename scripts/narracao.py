@@ -201,6 +201,15 @@ FALAS_FESTA_MAQ = [
     "Cúria Online: missão de servir a Igreja.",
 ]
 
+# versão Cresol do Cúria Festa na maquininha (dez/2026): a maquininha é a Clover da Cresol, parceira, e o Pix é o Pix
+# dinâmico gratuito da Cresol (cai direto na conta, sem taxas). "Cressol" é a grafia para a voz dizer como o usuário
+# pediu ("Cresol" sai "Crezol"; "Crésol" sai "Creso"). Só a 4ª fala muda: --video festa_cresol --so 4 sobre uma cópia
+# da narração do festa_maq
+FALAS_FESTA_CRESOL = FALAS_FESTA_MAQ[:3] + [
+    "Receba no crédito, no débito, no Pix dinâmico gratuito da Cressol, direto na conta e sem taxas, "
+    "ou em dinheiro, com o troco calculado na hora.",
+] + FALAS_FESTA_MAQ[4:]
+
 # apresentação do Cúria Zap (o chat de autoatendimento da paróquia no WhatsApp), como produto do Cúria Online: abertura
 # "Cúria Online apresenta" e o bordão no fim. A 2ª fala é a alfinetada nos sistemas com "cara genérica de dízimo"; a 7ª,
 # a frase do usuário ("só aqui no Curia Zap você integra a sua personalidade na paróquia") reescrita; na 2ª versão,
@@ -313,7 +322,7 @@ FALAS_EVENTOS = [
 FALAS = {"eventos": FALAS_EVENTOS, "escala": FALAS_ESCALA, "escala2": FALAS_ESCALA2, "escala3": FALAS_ESCALA3, "online": FALAS_ONLINE, "festa": FALAS_FESTA, "relatorios": FALAS_RELATORIOS, "estoque": FALAS_ESTOQUE,
          "online2": FALAS_ONLINE2, "online3": FALAS_ONLINE3, "online4": FALAS_ONLINE4, "online5": FALAS_ONLINE5,
          "online6": FALAS_ONLINE6, "exportacao": FALAS_EXPORTACAO, "exportacao2": FALAS_EXPORTACAO2, "pay": FALAS_PAY, "maquininha": FALAS_MAQUININHA, "maquininha2": FALAS_MAQUININHA2, "maquininha3": FALAS_MAQUININHA3,
-         "fiel": FALAS_FIEL, "fiel2": FALAS_FIEL2, "fiel3": FALAS_FIEL3, "festa_maq": FALAS_FESTA_MAQ, "zap": FALAS_ZAP}
+         "fiel": FALAS_FIEL, "fiel2": FALAS_FIEL2, "fiel3": FALAS_FIEL3, "festa_maq": FALAS_FESTA_MAQ, "festa_cresol": FALAS_FESTA_CRESOL, "zap": FALAS_ZAP}
 
 
 async def sintetizar(texto, mp3, rate):

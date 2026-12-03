@@ -19,6 +19,13 @@ Uso:
   python festa_maq_video.py --imagens prints_festa_maq --vo narracao_festa_maq --stills 3,12.5 --dir PASTA
   python festa_maq_video.py ... --vertical      versão vertical (1080x1920): texto em cima, maquininha embaixo e o
                                                 selo no canto de cima (mesma narração e mesma trilha)
+  python festa_maq_video.py ... --cresol        versão Cresol (dez/2026): a maquininha é a Clover da Cresol
+                                                (clover_moldura.py), o Pix é o "Pix dinâmico gratuito" com o logo da
+                                                Cresol (cresol_logo.py; cresol.svg na pasta de imagens), o miolo é
+                                                laranja com o verde da Cresol e o fim diz "Em parceria com" a Cresol.
+                                                Narração: narracao.py --video festa_cresol (só a 4ª fala muda)
+  python festa_maq_video.py ... --thumb capa.png só grava a capa (16:9 ou, com --vertical, 9:16)
+  python festa_maq_video.py ... --capa          o 1º quadro do vídeo é a capa (a miniatura de WhatsApp e redes)
 """
 import argparse
 import bisect
@@ -34,6 +41,8 @@ from multiprocessing import Pool
 
 if "--vertical" in sys.argv:          # antes de importar curia_video (W e H)
     os.environ["CURIA_VERTICAL"] = "1"
+if "--cresol" in sys.argv:            # os processos do render herdam o ambiente
+    os.environ["CURIA_CRESOL"] = "1"
 
 import cairo
 import cv2
@@ -48,9 +57,11 @@ import festa_video as fv
 from festa_video import MIN_P, keyed, sweep
 from pay_video import icon as icon_base, lowpass, true_peak
 import curia_marca as cm
+import cresol_logo as crl
 from festa_maq_comum import FW, FH, plana, sr, sp
 
 VERT = H > W
+CRESOL = os.environ.get("CURIA_CRESOL") == "1"
 cv.FAM = "Montserrat"          # a Gotham não está instalada; a Montserrat é a mais parecida
 cv2.setNumThreads(1)
 
@@ -61,6 +72,9 @@ P.update({k: _hex(v) for k, v in dict(
     x_red2="#B83226", x_teal="#178A70", x_teal2="#0F6B57", x_blue="#3B82C4", x_blue2="#24609E", x_violet="#7C5CC4",
     x_violet2="#5B3FA6", x_gold="#F5B23D", x_lhi="#FFFFFF", x_llo="#E3E9F4", x_lline="#DCE3EF",
 ).items()})
+P.update({k: _hex(v) for k, v in dict(x_cgreen="#025C45", x_cgreen2="#03795A", x_corange="#F48321").items()})
+if CRESOL:   # miolo laranja da Cresol (antes azul-marinho)
+    P.update({k: _hex(v) for k, v in dict(x_hi="#F9A04A", x_lo="#D45F0C").items()})
 
 LEAD_A = 1.85                 # "Cúria Online apresenta": a onda revela "CURIA" quando ele é dito (1,65 na 1ª versão)
 GAP_A = 0.35                  # da abertura à 1ª fala
@@ -79,6 +93,7 @@ IMGS = {}
 QT, QA = [], []
 CACHE = OrderedDict()
 PUSH_D = 0.35
+PAPEL = [505, 118]
 
 # elementos (coordenadas do vídeo do celular, 480x1068 -> tela plana com sr())
 TABS = sr(4, 170, 476, 223)
@@ -218,6 +233,9 @@ def load_assets(img_dir, vo_dir):
     WEB = surf_rgb(np.asarray(Image.open(os.path.join(img_dir, "web.png")).convert("RGB")))
     fv.init_visuals(img_dir)          # logo do Cúria Festa (15.png)
     cm.carrega(img_dir)               # logo vertical da Cúria e a horizontal do selo
+    if CRESOL:
+        crl.carrega(os.path.join(img_dir, "cresol.svg"))
+    PAPEL[:] = info.get("papel", [505, 118])         # de onde sai o ticket (a impressora, em cima)
 
     GRAD_N = cairo.RadialGradient(W * 0.5, H * 0.34, 60, W * 0.5, H * 0.34, 1400)
     GRAD_N.add_color_stop_rgb(0, *P["x_hi"])
@@ -328,6 +346,9 @@ if VERT:           # vertical: a maquininha embaixo, no meio; o texto em cima
     P_HERO = (540, 1300, 0.78, 0.0)        # abertura, embaixo do logo do Cúria Festa
     P_HERO2 = (540, 1400, 0.70, 0.0)       # encerramento do Cúria Festa
     P_HERO3 = (540, 1410, 0.72, 0.0)
+    if CRESOL:     # embaixo da linha "Em parceria com Cresol"
+        P_HERO2 = (540, 1560, 0.68, 0.0)
+        P_HERO3 = (540, 1570, 0.70, 0.0)
     P_SAI = (700, 2700, 0.56, 0.22)
     COL_X = W / 2
 V_CY = 1375        # vertical: onde fica o meio da tela da maquininha
@@ -475,6 +496,8 @@ def build_timeline():
     GLOWS[:] = [(0.0, P["x_orange"], 0.0), (K["to_pag"] + 0.3, P["x_blue"], 0.5), (K["suc"], P["x_green"], 0.5),
                 (K["to_caixa"] + 0.3, P["x_teal"], 0.5), (K["to_rec"] + 0.3, P["x_violet"], 0.5),
                 (K["to_int"] + 0.3, P["x_orange"], 0.5)]
+    if CRESOL:   # no laranja, o brilho e os anéis são claros
+        GLOWS[:] = [(0.0, (1.0, 0.95, 0.86), 0.0)]
 
     def tr(keys, rad, t_in, t_out, segue=None):
         """keys: (instante, retângulo, duração do movimento, toque?, ponto do toque (fração) opcional). segue: (de, até,
@@ -524,7 +547,10 @@ def build_timeline():
         dict(side="R", tag="PAGAMENTO", g=("x_blue", "x_blue2"), head=["Receba por:"],
              t0=K["to_pag"] + 0.55, t1=E[2] + 0.25, chips=[
                 (WT(3, "crédito") - 0.05, "card", "Crédito e débito", "x_blue", CRED),
-                (WT(3, "pix") - 0.05, "pix", "Pix", "x_teal", PIX_D),
+                *([(WT(3, "pix") - 0.05, "pix", "Pix dinâmico gratuito", "x_teal", PIX_D,
+                    dict(logo=WT(3, "cressol") - 0.08)),
+                   (WT(3, "direto") - 0.05, "check", "Direto na conta, sem taxas", "x_cgreen", PIX_D)] if CRESOL else
+                  [(WT(3, "pix") - 0.05, "pix", "Pix", "x_teal", PIX_D)]),
                 (WT(3, "dinheiro") - 0.05, "cash", "Dinheiro", "x_green", DIN_P),
                 (K["troco_hl"] - 0.3, "coin", "Troco calculado", "x_orange", TROCO_B)]),   # junto com o destaque
         dict(side="R", tag="IMPRESSÃO", g=("x_green", "x_green2"), head=["Confirme", "e imprima"],
@@ -736,8 +762,8 @@ def ticket(c, t):
     if h <= 1:
         return
     c.save()
-    c.translate(505, 118)
-    c.rotate(0.05)
+    c.translate(*PAPEL)
+    c.rotate(-0.01 if CRESOL else 0.05)
     c.translate(0, -h - 1400 * out)
     w = PAPER_W
     c.move_to(-w / 2, h + 40)
@@ -897,12 +923,12 @@ def flow_link(c, t, pose):
         u = (t * 0.8 + j / 3) % 1
         x, y = pt(u)
         c.arc(x, y, 8, 0, TAU)
-        col(c, "x_green", a * math.sin(PI * u))
+        col(c, "x_cgreen" if CRESOL else "x_green", a * math.sin(PI * u))
         c.fill()
         u = 1 - (t * 0.8 + j / 3 + 0.17) % 1
         x, y = pt(u)
         c.arc(x, y, 6, 0, TAU)
-        col(c, "x_orange", a * math.sin(PI * u))
+        col(c, "white" if CRESOL else "x_orange", a * math.sin(PI * u))
         c.fill()
     bx, by = pt(0.5)
     e = oback(prog(t, t0, t0 + 0.45), 1.8)
@@ -943,7 +969,8 @@ def bg(c, t, pose):
         c.set_source(GRAD_N)
         c.paint()
         gx, gy = (180, 1500) if VERT else (300, 950)
-        glow(c, gx + 60 * math.cos(t * 0.19), gy + 40 * math.sin(t * 0.23), 700, "x_blue", 0.12)
+        glow(c, gx + 60 * math.cos(t * 0.19), gy + 40 * math.sin(t * 0.23), 700, "x_lhi" if CRESOL else "x_blue",
+             0.10 if CRESOL else 0.12)
         glow_rgb(c, pose[0], pose[1] - 60, 780, keyed(t, GLOWS), 0.3)
         c.set_source_surface(DOTS_N, -cv.DOT_SP + off, -cv.DOT_SP + off * 0.5)
         c.mask(DOT_MASK)
@@ -1087,7 +1114,7 @@ def icon(c, name, x, y, color="white"):
     c.restore()
 
 
-def chip(c, x, y, label, ic, icol, t, t0, size=29, src=None, light=False, h=72):
+def chip(c, x, y, label, ic, icol, t, t0, size=29, src=None, light=False, h=72, logo=None):
     """Etiqueta com ícone em círculo colorido; (x, y) é a ponta esquerda, no meio da altura. Com src (um ponto do vídeo:
     o elemento destacado na tela), ela sai pequena de lá e voa num arco até o lugar dela."""
     dur = 0.55 if src else 0.42
@@ -1096,6 +1123,9 @@ def chip(c, x, y, label, ic, icol, t, t0, size=29, src=None, light=False, h=72):
         return
     font(c, size, bold=True)
     w = adv(c, label) + h + 34
+    lh = size * 1.1                       # altura do logo da Cresol na etiqueta
+    if logo is not None:
+        w += 18 + lh * crl.LARG_H
     c.save()
     if src:
         e = io3(p)
@@ -1126,6 +1156,16 @@ def chip(c, x, y, label, ic, icol, t, t0, size=29, src=None, light=False, h=72):
     icon(c, ic, 0, 0)
     c.restore()
     text(c, label, h + 2, size * 0.36, "x_ink" if light else "x_text")
+    if logo is not None:
+        q = prog(t, logo, logo + 0.35)
+        if q > MIN_P:
+            lx = h + 2 + adv(c, label) + 18
+            e = oback(q, 1.6)
+            c.save()
+            c.translate(lx + lh * crl.LARG_H / 2, 0)
+            c.scale(e, e)
+            crl.horizontal(c, -lh * crl.LARG_H / 2, -lh / 2, lh, "cor" if light else "branco", min(1.0, q * 2))
+            c.restore()
     c.pop_group_to_source()
     c.paint_with_alpha(alpha)
     c.restore()
@@ -1158,7 +1198,7 @@ def sections(c, t):
         maxw = (870 if s["side"] == "L" else W - TX_R - 110)
         smax, slot = 68.0, 88
         if VERT:   # em cima da maquininha, sempre à esquerda
-            tx, maxw, smax, slot = 80, W - 160, 64.0, 78
+            tx, maxw, smax, slot = 80, W - 160, 64.0, (78 if len(s["chips"]) <= 4 else 72)
         font(c, smax, bold=True)
         size = min(smax, smax * maxw / max(adv(c, ln) for ln in s["head"]))
         n = len(s["chips"])
@@ -1167,11 +1207,13 @@ def sections(c, t):
         top = 150 if VERT else (H - block) / 2 + 10
         c.push_group()
         c.translate((-60 if s["side"] == "L" else 60) * prog(t, t1 - 0.25, t1), 0)
-        pill(c, tx, top, s["tag"], s["g"][0], s["g"][1], t, t0, size=24)
+        g0, g1 = ("x_cgreen", "x_cgreen2") if CRESOL else s["g"]
+        pill(c, tx, top, s["tag"], g0, g1, t, t0, size=24)
         head_lines(c, s["head"], tx, top + 49 + 34 + size * 0.8, size, size * 1.18, "white", t, t0 + 0.1)
         y = top + 49 + 34 + alt + 46 + 36
-        for k, (tc, ic, label, icol, r) in enumerate(s["chips"]):
-            chip(c, tx, y + k * slot, label, ic, icol, t, tc, src=chip_src(r, tc))
+        for k, (tc, ic, label, icol, r, *extra) in enumerate(s["chips"]):
+            chip(c, tx, y + k * slot, label, ic, icol, t, tc, src=chip_src(r, tc), light=CRESOL,
+                 **(extra[0] if extra else {}))
         c.pop_group_to_source()
         c.paint_with_alpha(a)
 
@@ -1185,12 +1227,14 @@ def integration(c, t):
     c.push_group()
     if VERT:
         tx = 80
-        pill(c, tx, 150, "INTEGRAÇÃO", "x_orange", "x_orange2", t, t0, size=24)
+        pill(c, tx, 150, "INTEGRAÇÃO", *(("x_cgreen", "x_cgreen2") if CRESOL else ("x_orange", "x_orange2")), t, t0,
+             size=24)
         head_lines(c, ["Integrado ao Cúria", "Festa na web"], tx, 150 + 49 + 34 + 60 * 0.8, 60, 71, "white", t,
                    t0 + 0.1)
     else:
         tx = L_POSE[0] + L_POSE[2] * SCR[0]
-        pill(c, tx, 22, "INTEGRAÇÃO", "x_orange", "x_orange2", t, t0, size=22)
+        pill(c, tx, 22, "INTEGRAÇÃO", *(("x_cgreen", "x_cgreen2") if CRESOL else ("x_orange", "x_orange2")), t,
+             t0, size=22)
         head_lines(c, ["Integrado ao Cúria Festa na web"], tx, 118, 50, 60, "white", t, t0 + 0.1)
     items = [(WT(7, "exportações") - 0.05, "export", "Exportações", "x_orange", WEB_EXP),
              (WT(7, "relatórios") - 0.05, "doc", "Relatórios", "x_blue", WEB_REL),
@@ -1201,9 +1245,9 @@ def integration(c, t):
     for k, ((tc, ic, lab, cc, r), w) in enumerate(zip(items, ws)):
         src = web_to_video(tc, (r[0] + r[2]) / 2, (r[1] + r[3]) / 2)
         if VERT:   # uma embaixo da outra, à esquerda da maquininha
-            chip(c, 80, 1130 + 80 * k, lab, ic, cc, t, tc, size=26, src=src, h=64)
+            chip(c, 80, 1130 + 80 * k, lab, ic, cc, t, tc, size=26, src=src, h=64, light=CRESOL)
             continue
-        chip(c, x, 1000, lab, ic, cc, t, tc, size=24, src=src, h=60)
+        chip(c, x, 1000, lab, ic, cc, t, tc, size=24, src=src, h=60, light=CRESOL)
         x += w + 16
     c.pop_group_to_source()
     c.paint_with_alpha(a)
@@ -1366,6 +1410,22 @@ def intro(c, t):
     c.restore()
 
 
+def parceria(c, cx, y, t, t0, size=30, lh=62, cor="x_sub"):
+    """"Em parceria com" e o logo da Cresol, centrados em cx (y = meio da linha)."""
+    p = prog(t, t0, t0 + 0.5)
+    if p <= MIN_P:
+        return
+    font(c, size)
+    tw = adv(c, "Em parceria com")
+    lw = lh * crl.LARG_H
+    x0 = cx - (tw + 20 + lw) / 2
+    c.save()
+    c.translate(0, 16 * (1 - out3(p)))
+    text(c, "Em parceria com", x0, y + size * 0.36, cor, out3(p))
+    crl.horizontal(c, x0 + tw + 20, y - lh / 2, lh, "cor", out3(p))
+    c.restore()
+
+
 RECAP = [("Vendas", "cart", "x_orange"), ("Pagamentos", "card", "x_blue"), ("Caixa", "cash", "x_teal"),
          ("Relatórios", "bars", "x_violet")]
 
@@ -1399,12 +1459,20 @@ def outro(c, t):
             lab, ic, cc = RECAP[i]
             chip(c, x, 680 + row * 84, lab, ic, cc, t, tc + i * 0.18, light=True)
             x += ws[i] + gap
+    if CRESOL:
+        parceria(c, COL_X, 880, t, tc + 0.9)
     c.pop_group_to_source()
     c.paint_with_alpha(1 - sai)
 
 
+CAPA = os.environ.get("CURIA_CAPA") == "1"     # --capa: o 1º quadro do vídeo é a capa (os processos herdam)
+
+
 def frame(c, t):
     c.new_path()
+    if CAPA and t < 0.5 / FPS:
+        capa(c)
+        return
     pose = device_pose(t)
     bg(c, t, pose)
     rings(c, t, pose)
@@ -1416,9 +1484,59 @@ def frame(c, t):
     integration(c, t)
     outro(c, t)
     final(c, t)
-    sweep(c, t, K["sw1"], 1, ("x_orange", "x_navy2", "x_hi"))
-    sweep(c, t, K["sw2"], -1, ("x_navy2", "x_orange", "white"))
+    if CRESOL:
+        sweep(c, t, K["sw1"], 1, ("x_cgreen", "x_corange", "x_hi"))
+        sweep(c, t, K["sw2"], -1, ("x_cgreen", "x_corange", "white"))
+    else:
+        sweep(c, t, K["sw1"], 1, ("x_orange", "x_navy2", "x_hi"))
+        sweep(c, t, K["sw2"], -1, ("x_navy2", "x_orange", "white"))
     selo_curia(c, t)
+
+
+# ───────────────────────────── capa ─────────────────────────────
+def capa(c):
+    """Capa do vídeo: fundo claro, logo do Cúria Festa, a frase, as etiquetas e a maquininha com o pedido na tela."""
+    t = K["sw2"] + 1.0                      # tela com o pedido montado (cat3), sem destaques
+    c.set_source(GRAD_L)
+    c.paint()
+    if VERT:
+        glow(c, 860, 520, 900, "x_orange", 0.22)
+        glow(c, 200, 1500, 700, "x_navy2", 0.10)
+    else:
+        glow(c, 1450, 300, 900, "x_orange", 0.22)
+        glow(c, 240, 960, 680, "x_navy2", 0.10)
+    c.set_source_surface(DOTS_L, -cv.DOT_SP, -cv.DOT_SP)
+    c.mask(DOT_MASK)
+    if VERT:
+        pose, cx, y0 = (540, 1650, 0.66, 0.0), W / 2, 150
+    else:
+        pose, cx, y0 = (1395, 560, 0.62, 0.0), 600, 150
+    # anéis e brilho atrás da maquininha
+    for k, rr in enumerate((1.0, 1.14, 1.29)):
+        c.arc(pose[0], pose[1], 600 * pose[2] / 0.68 * rr, 0, TAU)
+        col(c, "x_orange", 0.20 - 0.05 * k)
+        c.set_line_width(3 - k * 0.7)
+        c.stroke()
+    glow(c, pose[0], pose[1] - 80, 720, "x_orange", 0.25)
+    draw_device(c, t, pose)
+    s = 1.25 if VERT else 1.35
+    fv.festa_logo(c, cx - 471 * s / 2, y0, s, 1, 1, 1)
+    yl = y0 + 178 * s + 90
+    font(c, 64 if VERT else 66, bold=True)
+    for j, ln in enumerate(["Vendas da festa", "na maquininha"]):
+        text(c, ln, cx, yl + j * 78, "x_ink", align="c")
+    itens = [("Pix dinâmico gratuito", "pix", "x_teal", True), ("Crédito e débito", "card", "x_blue", False),
+             ("Caixa e relatórios", "bars", "x_violet", False)] if CRESOL else \
+        [("Pix e cartões", "card", "x_blue", False), ("Caixa e relatórios", "bars", "x_violet", False)]
+    yc = yl + 78 + 100
+    font(c, 29, bold=True)
+    for k, (lab, ic, cc, lg) in enumerate(itens):
+        w = adv(c, lab) + 106 + (18 + 29 * 1.1 * crl.LARG_H if lg else 0)
+        chip(c, cx - w / 2, yc + k * 86, lab, ic, cc, 10.0, 0.0, light=True, logo=0.0 if lg else None)
+    if CRESOL:
+        parceria(c, cx, yc + len(itens) * 86 + 40, 10.0, 0.0)
+    bx, by, bw, bh = cm.SELO
+    cm.selo(c, 10.0, 1.0)
 
 
 # ───────────────────────────── trilha sonora ─────────────────────────────
@@ -1747,11 +1865,25 @@ def main():
     ap.add_argument("--dir", default=".")
     ap.add_argument("--audio", default="", help="só gera a trilha neste .wav")
     ap.add_argument("--vertical", action="store_true", help="1080x1920 (lido antes dos imports)")
+    ap.add_argument("--cresol", action="store_true", help="versão Cresol (lido antes dos imports)")
+    ap.add_argument("--thumb", default="", help="só grava a capa neste .png")
+    ap.add_argument("--capa", action="store_true", help="o 1º quadro do vídeo é a capa")
     args = ap.parse_args()
     load_assets(args.imagens, args.vo)
     if args.audio:
         l0, l1, pk = synth_audio(args.vo, args.audio)
         print(f"áudio: {l0:.1f} → {l1:.1f} LUFS, pico {pk:.3f}")
+        return
+    global CAPA
+    if args.capa:
+        CAPA = True
+        os.environ["CURIA_CAPA"] = "1"
+    if args.thumb:
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+        c = cairo.Context(surf)
+        capa(c)
+        surf.write_to_png(args.thumb)
+        print("capa:", args.thumb)
         return
     if args.stills:
         os.makedirs(args.dir, exist_ok=True)

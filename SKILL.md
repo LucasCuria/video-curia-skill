@@ -34,8 +34,11 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
   falar do Pix dinâmico gratuito, a voz diz "Cresol" logo depois do "gratuito" ("...que é gratuito com a Cresol") e a
   tela escreve "Cresol" e mostra a logo. **Pronúncia: "Cressol"** (som de dois ss); escrito "Cresol" a voz fala
   "Crezol", então no texto da narração escreva **"Cressol"** (só na narração; na tela é sempre "Cresol"). Confira o
-  "s" medindo a fricativa: sem vibração grave (surdo) e ~130 ms; o "z" tem grave forte e ~60 ms (`base/marca/cresol.png`, 500x342, vertical com o slogan), mas **sem
-  exagero, para não perder o sentido**: no Cúria Eventos é a etiqueta "Pix dinâmico Cresol" e um rodapé no cartão da
+  "s" medindo a fricativa (`fricativa.py`): sem vibração grave (surdo) e ~130 ms; o "z" tem grave forte e ~60 ms (no
+  Festa Cresol: "Cressol" 140 ms, grave 0,02; "Cresol" grave 0,14). Logo da Cresol: em vetor, `cresol_logo.py` com
+  `base/marca/cresol.svg` (o SVG oficial do site da Cresol, horizontal; anel laranja `#F48321`, símbolo e nome verde
+  `#025C45`; modos "cor" e "branco", horizontal, vertical ou só o símbolo); em imagem, `base/marca/cresol.png`
+  (500x342, vertical com o slogan). Mostre a marca, mas **sem exagero, para não perder o sentido**: no Cúria Eventos é a etiqueta "Pix dinâmico Cresol" e um rodapé no cartão da
   paróquia ("Pix dinâmico" + logo com 80 px de altura) que pulsa de leve quando a voz diz "Cresol", e no fechamento
   a etiqueta "Pix gratuito Cresol" (símbolo da Cresol no lugar do ícone, "Cresol" no verde da marca). Nada de logo
   gigante, tela só da Cresol ou vinheta do banco.
@@ -115,6 +118,7 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
 - Abertura clara com o logo se montando (cruz cai, nome aparece) e frase sincronizada com a fala; meio em azul-
   marinho; encerramento claro com logo, frase e etiquetas; transições com faixas (`festa_video.sweep`).
 - Aparelho com a tela real: notebook (`base/32.png`) no Cúria Online/Festa/Pay web; maquininha verde no Curia Pay;
+  Clover branca da Cresol em vetor (`clover_moldura.py`) nas versões Cresol;
   iPhone em vetor (`base/iphone.png` como referência) no Fiel Online e no Cúria Zap (a moldura do usuário,
   `base/moldura_iphone.png`, tem as mesmas proporções: tela 800x1740, borda 26, aro 9, canto 92, os mesmos botões).
 - Gravação de celular Android dentro do iPhone: só a área do app (sem as barras), com a barra de status do iPhone
@@ -349,3 +353,39 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   (`--vertical`). Telas prontas e narração em `base/festa_maq/` (`prints_festa_maq` para `--imagens`,
   `narracao_festa_maq` para `--vo`). Entrega em `<pasta de trabalho>\Apresentações\Horizontal\curia-festa-maquininha.mp4` e
   `Apresentações\Vertical\curia-festa-maquininha-vertical.mp4` (as anteriores em `Apresentações\Versões antigas\`).
+  **Versão Cresol** (`--cresol`, 03/12/2026; ~49,6 s), pedida pelo usuário: "uma versão mais voltada pra Cresol",
+  parceira do Cúria Online.
+  - A maquininha é a **Clover (Flex) da Cresol** em vetor e **em 3D** (`clover_moldura.py`, v3). A 1ª versão,
+    fina e quase sem perspectiva, o usuário recusou ("não achei parecido", "olhe os detalhes da máquina", "tem que ser
+    em 3D"). Hoje ela tem:
+    - frente: corpo branco; o vidro em relevo (tela + queixo) com sombra e brilho na borda, sem borda preta em volta
+      da tela; "clover" no queixo (trevo de 4 folhas, uma vazada, + nome); embaixo, a leitora rebaixada entre os dois
+      pés, com duas setas verdes e um traço verde;
+    - lateral grossa em cima (impressora, ~0,68 da largura) e fina na pega (~0,27), com curva em S:
+      - faixa branca da carcaça junto da frente, com a câmera, um pontinho, o botão verde de ligar entre emendas e o
+        pé branco atrás;
+      - painel laranja embutido, com "CRESOL" de cima para baixo e o símbolo;
+      - pega cinza-chumbo;
+    - projeção com perspectiva de verdade: giro de 30°, câmera a ~3 alturas, olho perto da base. A borda da frente
+      mais perto fica maior, o fundo da lateral menor, e as bordas de cima convergem;
+    - os cantos da direita da frente são quase retos, para emendar na lateral sem degrau (o usuário apontou:
+      "lembra de juntar essas bordas").
+
+    Referência: as fotos do usuário em `base/festa_cresol/ref/` (a `3.png` é a melhor para a lateral). A tela tem a
+    proporção da tela plana (936x1944) e a mesma altura da moldura da Stone, então as poses servem. `tela.json` diz
+    também de onde sai o ticket (`papel`). Para mexer na moldura, gere com `--dir` numa pasta à parte e compare lado
+    a lado com a foto antes de renderizar.
+  - Pix: a 4ª fala virou "Receba no crédito, no débito, no Pix dinâmico gratuito da Cressol, direto na conta e sem
+    taxas, ou em dinheiro, com o troco calculado na hora." (`--video festa_cresol --so 4` sobre uma cópia da
+    narração do festa_maq). Etiquetas: "Pix dinâmico gratuito" com o logo da Cresol, que aparece quando a voz diz
+    "Cressol", e "Direto na conta, sem taxas". No encerramento do Festa, "Em parceria com" + logo da Cresol.
+  - Cores: o miolo é laranja da Cresol (gradiente `#F9A04A` → `#D45F0C`) no lugar do azul-marinho, com etiquetas
+    brancas, pílulas no verde `#025C45` e as faixas das transições em verde e laranja; abertura, selo e bordão da
+    Cúria continuam iguais.
+  - Capa (`capa()`, `--thumb`, `--capa`): logo do Cúria Festa, "Vendas da festa / na maquininha", as etiquetas (Pix
+    dinâmico gratuito + Cresol, Crédito e débito, Caixa e relatórios), "Em parceria com Cresol" e a Clover com o
+    pedido na tela; 16:9 texto à esquerda e maquininha à direita, 9:16 empilhado.
+  - Arquivos: `base/festa_cresol/` (`moldura.png`, `tela.json`, `cresol.svg`; para `--imagens`, junte com
+    `base/festa_maq/prints_festa_maq/`) e `base/festa_cresol/narracao_festa_cresol/`. Entrega
+    `Apresentações\Horizontal\curia-festa-maquininha-cresol.mp4` e `Apresentações\Vertical\
+    curia-festa-maquininha-cresol-vertical.mp4`, cada um com o `-capa.jpg`.

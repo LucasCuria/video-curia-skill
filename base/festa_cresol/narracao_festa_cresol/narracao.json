@@ -1,0 +1,646 @@
+{
+ "voz": "pt-BR-FranciscaNeural",
+ "rate": "+0%",
+ "falas": [
+  {
+   "texto": "Cúria Online apresenta: Cúria Festa.",
+   "arquivo": "fala_1.mp3",
+   "duracao": 3.288,
+   "palavras": [
+    {
+     "palavra": "Cúria",
+     "ini": 0.1,
+     "fim": 0.375
+    },
+    {
+     "palavra": "Online",
+     "ini": 0.388,
+     "fim": 0.775
+    },
+    {
+     "palavra": "apresenta",
+     "ini": 0.787,
+     "fim": 1.45
+    },
+    {
+     "palavra": "Cúria",
+     "ini": 1.6,
+     "fim": 1.888
+    },
+    {
+     "palavra": "Festa",
+     "ini": 1.9,
+     "fim": 2.412
+    }
+   ]
+  },
+  {
+   "texto": "As vendas da sua festa paroquial, direto na maquininha.",
+   "arquivo": "fala_2.mp3",
+   "duracao": 4.2,
+   "palavras": [
+    {
+     "palavra": "As",
+     "ini": 0.1,
+     "fim": 0.312
+    },
+    {
+     "palavra": "vendas",
+     "ini": 0.325,
+     "fim": 0.675
+    },
+    {
+     "palavra": "da",
+     "ini": 0.688,
+     "fim": 0.8
+    },
+    {
+     "palavra": "sua",
+     "ini": 0.812,
+     "fim": 1.075
+    },
+    {
+     "palavra": "festa",
+     "ini": 1.087,
+     "fim": 1.425
+    },
+    {
+     "palavra": "paroquial",
+     "ini": 1.438,
+     "fim": 2.025
+    },
+    {
+     "palavra": "direto",
+     "ini": 2.188,
+     "fim": 2.625
+    },
+    {
+     "palavra": "na",
+     "ini": 2.638,
+     "fim": 2.738
+    },
+    {
+     "palavra": "maquininha",
+     "ini": 2.75,
+     "fim": 3.337
+    }
+   ]
+  },
+  {
+   "texto": "Os produtos aparecem com foto, preço e categoria: é só tocar para montar o pedido.",
+   "arquivo": "fala_3.mp3",
+   "duracao": 6.024,
+   "palavras": [
+    {
+     "palavra": "Os",
+     "ini": 0.1,
+     "fim": 0.238
+    },
+    {
+     "palavra": "produtos",
+     "ini": 0.25,
+     "fim": 0.7
+    },
+    {
+     "palavra": "aparecem",
+     "ini": 0.713,
+     "fim": 1.288
+    },
+    {
+     "palavra": "com",
+     "ini": 1.3,
+     "fim": 1.475
+    },
+    {
+     "palavra": "foto",
+     "ini": 1.488,
+     "fim": 1.925
+    },
+    {
+     "palavra": "preço",
+     "ini": 1.975,
+     "fim": 2.35
+    },
+    {
+     "palavra": "e",
+     "ini": 2.362,
+     "fim": 2.4
+    },
+    {
+     "palavra": "categoria",
+     "ini": 2.413,
+     "fim": 3.075
+    },
+    {
+     "palavra": "é",
+     "ini": 3.337,
+     "fim": 3.4
+    },
+    {
+     "palavra": "só",
+     "ini": 3.413,
+     "fim": 3.6
+    },
+    {
+     "palavra": "tocar",
+     "ini": 3.612,
+     "fim": 4.0
+    },
+    {
+     "palavra": "para",
+     "ini": 4.013,
+     "fim": 4.188
+    },
+    {
+     "palavra": "montar",
+     "ini": 4.2,
+     "fim": 4.538
+    },
+    {
+     "palavra": "o",
+     "ini": 4.55,
+     "fim": 4.587
+    },
+    {
+     "palavra": "pedido",
+     "ini": 4.6,
+     "fim": 5.15
+    }
+   ]
+  },
+  {
+   "texto": "Receba no crédito, no débito, no Pix dinâmico gratuito da Cressol, direto na conta e sem taxas, ou em dinheiro, com o troco calculado na hora.",
+   "arquivo": "fala_4.mp3",
+   "duracao": 8.952,
+   "palavras": [
+    {
+     "palavra": "Receba",
+     "ini": 0.1,
+     "fim": 0.512
+    },
+    {
+     "palavra": "no",
+     "ini": 0.525,
+     "fim": 0.638
+    },
+    {
+     "palavra": "crédito",
+     "ini": 0.65,
+     "fim": 1.113
+    },
+    {
+     "palavra": "no",
+     "ini": 1.137,
+     "fim": 1.25
+    },
+    {
+     "palavra": "débito",
+     "ini": 1.262,
+     "fim": 1.737
+    },
+    {
+     "palavra": "no",
+     "ini": 1.762,
+     "fim": 1.875
+    },
+    {
+     "palavra": "Pix",
+     "ini": 1.887,
+     "fim": 2.163
+    },
+    {
+     "palavra": "dinâmico",
+     "ini": 2.175,
+     "fim": 2.675
+    },
+    {
+     "palavra": "gratuito",
+     "ini": 2.688,
+     "fim": 3.2
+    },
+    {
+     "palavra": "da",
+     "ini": 3.212,
+     "fim": 3.325
+    },
+    {
+     "palavra": "Cressol",
+     "ini": 3.337,
+     "fim": 3.862
+    },
+    {
+     "palavra": "direto",
+     "ini": 3.938,
+     "fim": 4.35
+    },
+    {
+     "palavra": "na",
+     "ini": 4.362,
+     "fim": 4.5
+    },
+    {
+     "palavra": "conta",
+     "ini": 4.513,
+     "fim": 4.788
+    },
+    {
+     "palavra": "e",
+     "ini": 4.8,
+     "fim": 4.837
+    },
+    {
+     "palavra": "sem",
+     "ini": 4.85,
+     "fim": 5.062
+    },
+    {
+     "palavra": "taxas",
+     "ini": 5.075,
+     "fim": 5.55
+    },
+    {
+     "palavra": "ou",
+     "ini": 5.612,
+     "fim": 5.8
+    },
+    {
+     "palavra": "em",
+     "ini": 5.812,
+     "fim": 5.875
+    },
+    {
+     "palavra": "dinheiro",
+     "ini": 5.888,
+     "fim": 6.4
+    },
+    {
+     "palavra": "com",
+     "ini": 6.5,
+     "fim": 6.638
+    },
+    {
+     "palavra": "o",
+     "ini": 6.65,
+     "fim": 6.7
+    },
+    {
+     "palavra": "troco",
+     "ini": 6.713,
+     "fim": 7.025
+    },
+    {
+     "palavra": "calculado",
+     "ini": 7.037,
+     "fim": 7.612
+    },
+    {
+     "palavra": "na",
+     "ini": 7.625,
+     "fim": 7.763
+    },
+    {
+     "palavra": "hora",
+     "ini": 7.775,
+     "fim": 8.088
+    }
+   ]
+  },
+  {
+   "texto": "Confirme e imprima o comprovante e os tickets.",
+   "arquivo": "fala_5.mp3",
+   "duracao": 3.6,
+   "palavras": [
+    {
+     "palavra": "Confirme",
+     "ini": 0.1,
+     "fim": 0.675
+    },
+    {
+     "palavra": "e",
+     "ini": 0.688,
+     "fim": 0.725
+    },
+    {
+     "palavra": "imprima",
+     "ini": 0.738,
+     "fim": 1.15
+    },
+    {
+     "palavra": "o",
+     "ini": 1.163,
+     "fim": 1.2
+    },
+    {
+     "palavra": "comprovante",
+     "ini": 1.212,
+     "fim": 1.875
+    },
+    {
+     "palavra": "e",
+     "ini": 1.887,
+     "fim": 1.95
+    },
+    {
+     "palavra": "os",
+     "ini": 1.962,
+     "fim": 2.075
+    },
+    {
+     "palavra": "tickets",
+     "ini": 2.087,
+     "fim": 2.725
+    }
+   ]
+  },
+  {
+   "texto": "No caixa: abertura, sangria, aporte e fechamento.",
+   "arquivo": "fala_6.mp3",
+   "duracao": 4.344,
+   "palavras": [
+    {
+     "palavra": "No",
+     "ini": 0.1,
+     "fim": 0.263
+    },
+    {
+     "palavra": "caixa",
+     "ini": 0.275,
+     "fim": 0.787
+    },
+    {
+     "palavra": "abertura",
+     "ini": 0.887,
+     "fim": 1.487
+    },
+    {
+     "palavra": "sangria",
+     "ini": 1.525,
+     "fim": 2.138
+    },
+    {
+     "palavra": "aporte",
+     "ini": 2.163,
+     "fim": 2.675
+    },
+    {
+     "palavra": "e",
+     "ini": 2.688,
+     "fim": 2.725
+    },
+    {
+     "palavra": "fechamento",
+     "ini": 2.737,
+     "fim": 3.475
+    }
+   ]
+  },
+  {
+   "texto": "Consulte os recebimentos, reimprima tickets e acompanhe os relatórios com gráficos.",
+   "arquivo": "fala_7.mp3",
+   "duracao": 5.784,
+   "palavras": [
+    {
+     "palavra": "Consulte",
+     "ini": 0.1,
+     "fim": 0.588
+    },
+    {
+     "palavra": "os",
+     "ini": 0.6,
+     "fim": 0.662
+    },
+    {
+     "palavra": "recebimentos",
+     "ini": 0.675,
+     "fim": 1.488
+    },
+    {
+     "palavra": "reimprima",
+     "ini": 1.6,
+     "fim": 2.05
+    },
+    {
+     "palavra": "tickets",
+     "ini": 2.062,
+     "fim": 2.562
+    },
+    {
+     "palavra": "e",
+     "ini": 2.575,
+     "fim": 2.713
+    },
+    {
+     "palavra": "acompanhe",
+     "ini": 2.75,
+     "fim": 3.325
+    },
+    {
+     "palavra": "os",
+     "ini": 3.337,
+     "fim": 3.425
+    },
+    {
+     "palavra": "relatórios",
+     "ini": 3.438,
+     "fim": 4.062
+    },
+    {
+     "palavra": "com",
+     "ini": 4.075,
+     "fim": 4.25
+    },
+    {
+     "palavra": "gráficos",
+     "ini": 4.263,
+     "fim": 4.913
+    }
+   ]
+  },
+  {
+   "texto": "E tudo se integra ao Cúria Festa na web, com exportações, relatórios e muito mais.",
+   "arquivo": "fala_8.mp3",
+   "duracao": 5.784,
+   "palavras": [
+    {
+     "palavra": "E",
+     "ini": 0.1,
+     "fim": 0.213
+    },
+    {
+     "palavra": "tudo",
+     "ini": 0.225,
+     "fim": 0.475
+    },
+    {
+     "palavra": "se",
+     "ini": 0.487,
+     "fim": 0.588
+    },
+    {
+     "palavra": "integra",
+     "ini": 0.6,
+     "fim": 1.075
+    },
+    {
+     "palavra": "ao",
+     "ini": 1.087,
+     "fim": 1.188
+    },
+    {
+     "palavra": "Cúria",
+     "ini": 1.2,
+     "fim": 1.5
+    },
+    {
+     "palavra": "Festa",
+     "ini": 1.512,
+     "fim": 1.862
+    },
+    {
+     "palavra": "na",
+     "ini": 1.875,
+     "fim": 2.0
+    },
+    {
+     "palavra": "web",
+     "ini": 2.013,
+     "fim": 2.4
+    },
+    {
+     "palavra": "com",
+     "ini": 2.45,
+     "fim": 2.6
+    },
+    {
+     "palavra": "exportações",
+     "ini": 2.612,
+     "fim": 3.412
+    },
+    {
+     "palavra": "relatórios",
+     "ini": 3.438,
+     "fim": 4.0
+    },
+    {
+     "palavra": "e",
+     "ini": 4.013,
+     "fim": 4.125
+    },
+    {
+     "palavra": "muito",
+     "ini": 4.138,
+     "fim": 4.463
+    },
+    {
+     "palavra": "mais",
+     "ini": 4.475,
+     "fim": 4.912
+    }
+   ]
+  },
+  {
+   "texto": "Cúria Festa: mais agilidade e controle na festa da sua paróquia.",
+   "arquivo": "fala_9.mp3",
+   "duracao": 4.824,
+   "palavras": [
+    {
+     "palavra": "Cúria",
+     "ini": 0.1,
+     "fim": 0.375
+    },
+    {
+     "palavra": "Festa",
+     "ini": 0.388,
+     "fim": 0.838
+    },
+    {
+     "palavra": "mais",
+     "ini": 1.05,
+     "fim": 1.213
+    },
+    {
+     "palavra": "agilidade",
+     "ini": 1.225,
+     "fim": 1.975
+    },
+    {
+     "palavra": "e",
+     "ini": 1.988,
+     "fim": 2.038
+    },
+    {
+     "palavra": "controle",
+     "ini": 2.05,
+     "fim": 2.55
+    },
+    {
+     "palavra": "na",
+     "ini": 2.562,
+     "fim": 2.7
+    },
+    {
+     "palavra": "festa",
+     "ini": 2.712,
+     "fim": 3.05
+    },
+    {
+     "palavra": "da",
+     "ini": 3.062,
+     "fim": 3.163
+    },
+    {
+     "palavra": "sua",
+     "ini": 3.175,
+     "fim": 3.375
+    },
+    {
+     "palavra": "paróquia",
+     "ini": 3.388,
+     "fim": 3.95
+    }
+   ]
+  },
+  {
+   "texto": "Cúria Online: missão de servir a Igreja.",
+   "arquivo": "fala_10.mp3",
+   "duracao": 3.48,
+   "palavras": [
+    {
+     "palavra": "Cúria",
+     "ini": 0.1,
+     "fim": 0.375
+    },
+    {
+     "palavra": "Online",
+     "ini": 0.388,
+     "fim": 0.887
+    },
+    {
+     "palavra": "missão",
+     "ini": 1.087,
+     "fim": 1.475
+    },
+    {
+     "palavra": "de",
+     "ini": 1.488,
+     "fim": 1.575
+    },
+    {
+     "palavra": "servir",
+     "ini": 1.587,
+     "fim": 1.987
+    },
+    {
+     "palavra": "a",
+     "ini": 2.0,
+     "fim": 2.062
+    },
+    {
+     "palavra": "Igreja",
+     "ini": 2.075,
+     "fim": 2.6
+    }
+   ]
+  }
+ ]
+}
