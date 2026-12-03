@@ -306,9 +306,9 @@
    ]
   },
   {
-   "texto": "E a paróquia recebe pelo Pix dinâmico, que é gratuito: sem taxa por Pix recebido.",
+   "texto": "E a paróquia recebe pelo Pix dinâmico, que é gratuito com a Cresol: sem taxa por Pix recebido.",
    "arquivo": "fala_5.mp3",
-   "duracao": 5.736,
+   "duracao": 6.456,
    "palavras": [
     {
      "palavra": "E",
@@ -323,67 +323,82 @@
     {
      "palavra": "paróquia",
      "ini": 0.268,
-     "fim": 0.717
+     "fim": 0.705
     },
     {
      "palavra": "recebe",
-     "ini": 0.73,
-     "fim": 1.179
+     "ini": 0.717,
+     "fim": 1.166
     },
     {
      "palavra": "pelo",
-     "ini": 1.191,
-     "fim": 1.409
+     "ini": 1.179,
+     "fim": 1.397
     },
     {
      "palavra": "Pix",
-     "ini": 1.421,
-     "fim": 1.676
+     "ini": 1.409,
+     "fim": 1.664
     },
     {
      "palavra": "dinâmico",
-     "ini": 1.688,
+     "ini": 1.676,
      "fim": 2.259
     },
     {
      "palavra": "que",
-     "ini": 2.283,
-     "fim": 2.38
+     "ini": 2.344,
+     "fim": 2.441
     },
     {
      "palavra": "é",
-     "ini": 2.392,
-     "fim": 2.453
+     "ini": 2.453,
+     "fim": 2.526
     },
     {
      "palavra": "gratuito",
-     "ini": 2.465,
-     "fim": 3.084
+     "ini": 2.538,
+     "fim": 3.072
+    },
+    {
+     "palavra": "com",
+     "ini": 3.084,
+     "fim": 3.205
+    },
+    {
+     "palavra": "a",
+     "ini": 3.217,
+     "fim": 3.266
+    },
+    {
+     "palavra": "Cresol",
+     "ini": 3.278,
+     "fim": 3.764
     },
     {
      "palavra": "sem",
-     "ini": 3.302,
-     "fim": 3.509
+     "ini": 4.018,
+     "fim": 4.237
     },
     {
      "palavra": "taxa",
-     "ini": 3.521,
-     "fim": 3.824
+     "ini": 4.249,
+     "fim": 4.565
     },
     {
      "palavra": "por",
-     "ini": 3.836,
-     "fim": 3.994
+     "ini": 4.577,
+     "fim": 4.734
     },
     {
      "palavra": "Pix",
-     "ini": 4.031,
-     "fim": 4.273
+     "ini": 4.771,
+     "fim": 5.014
     },
     {
      "palavra": "recebido",
-     "ini": 4.285,
-     "fim": 4.88
+     "ini": 5.026,
+     "fim": 5.62
     }
    ]
   },

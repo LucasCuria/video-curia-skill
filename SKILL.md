@@ -27,9 +27,15 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
   cobrança Pix gerada pelo banco parceiro (a **Cresol**) na conta em que a paróquia recebe o dinheiro dos fiéis. Na
   maioria dos bancos a instituição paga uma taxa por Pix recebido (uns R$ 0,10 cada); com a Cúria não há taxa. Sempre
   que o vídeo mostrar Pix, **diga que é gratuito**, numa menção só: a fala aprovada no Cúria Eventos é "E a paróquia
-  recebe pelo Pix dinâmico, que é gratuito: sem taxa por Pix recebido." (o usuário gostou do "sem taxa"). Na tela,
-  leve: etiqueta "Gratuito", selo pequeno "GRÁTIS"; taxa riscada e R$ 0,00 "forçou muito". Não compare com outros
-  bancos e não cite o nome do banco no vídeo, salvo pedido.
+  recebe pelo Pix dinâmico, que é gratuito com a Cresol: sem taxa por Pix recebido." (o usuário gostou do "sem
+  taxa"). Na tela, leve: etiqueta "Gratuito", selo pequeno "GRÁTIS"; taxa riscada e R$ 0,00 "forçou muito". Não
+  compare com outros bancos.
+  **Cresol junto do Pix dinâmico gratuito** (pedido do usuário em 03/12/2026, vale para todos os vídeos): sempre que
+  falar do Pix dinâmico gratuito, a voz diz "Cresol" logo depois do "gratuito" ("...que é gratuito com a Cresol") e a
+  tela escreve "Cresol" e mostra a logo (`base/marca/cresol.png`, 500x342, vertical com o slogan), mas **sem
+  exagero, para não perder o sentido**: no Cúria Eventos é a etiqueta "Pix dinâmico Cresol" e um rodapé no cartão da
+  paróquia ("Pix dinâmico" + logo com 80 px de altura) que pulsa de leve quando a voz diz "Cresol". Nada de logo
+  gigante, tela só da Cresol ou vinheta do banco.
   **Quem paga usa um Pix comum**: o fiel/participante "paga no Pix", nunca "paga pelo Pix dinâmico" (o usuário corrigiu).
   O Pix dinâmico é do lado da **paróquia**, que recebe por ele: "a paróquia recebe pelo Pix dinâmico, que é gratuito".
 - **Cúria Eventos**: a integração com o **Cúria Festa é opcional** (nunca "já vem integrado"); com o Cúria Online é
@@ -217,16 +223,16 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   maquininha diz, na fala 7).
 
 ## Cúria Eventos (site de inscrições de eventos e retiros)
-- 1ª versão (03/12/2026, `eventos_video.py`, 16:9, ~53 s) do roteiro v6 aprovado ("ta ok"), em
+- 1ª versão (03/12/2026, `eventos_video.py`, 16:9, ~54 s; a fala 5 ganhou "com a Cresol" no mesmo dia) do roteiro v6 aprovado ("ta ok"), em
   `C:\Curia Online\edits\#\2026\Curia Eventos\roteiro-curia-eventos-apresentacao.md`. Narração `--video eventos`
-  (rate +0%). Duas falas foram escritas diferente do roteiro só pela pronúncia: "...a paróquia cria tudo no Cúria
+  (rate +3%; `--so 5` regera só a fala 5). Duas falas foram escritas diferente do roteiro só pela pronúncia: "...a paróquia cria tudo no Cúria
   Eventos, em poucos passos." e "Cúria Eventos. Inscrição, pagamento e presença num só lugar." (avisar o usuário).
 - Cenas: marca Cúria Online e o logo do Eventos se montando (a cruz cai, "curia" entra, as letras de EVENTOS saltam, o
   subtítulo sobe); Novo Evento no notebook (os tipos acendem com a fala, o título é digitado, os 6 passos se
   completam); editor da página pública (Elegante → Convite, cores, foto, texto, prévia no celular); modal "QR Code da
   página pública" e o iPhone lendo o QR com a câmera → página Convite → formulário → pagamento só PIX → QR do Pix →
   "Inscrição Confirmada!"; o valor voa até o cartão da paróquia ("+ R$ 185,00 recebido" e selo pequeno GRÁTIS;
-  etiquetas "Pix dinâmico" e "Gratuito"); o celular rola até o QR de entrada, a ficha em PDF sai dele e o QR voa até
+  etiquetas "Pix dinâmico Cresol" e "Gratuito"; o cartão cresce com o rodapé "Pix dinâmico" + logo da Cresol); o celular rola até o QR de entrada, a ficha em PDF sai dele e o QR voa até
   o Validador ("Check-in realizado"); painel contando e os relatórios em leque com PDF e Excel acendendo; integração
   (Cúria Online direto; Cúria Festa com a pílula "Opcional" e os produtos da festa); encerramento claro e bordão.
 - Página pública de exemplo: a do acampamento, anonimizada mas **mantendo acampamento** (pedido do usuário), com a arte
@@ -236,7 +242,7 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   exemplo.com.br, conferidos com o leitor.
 - Arquivos prontos: `base/eventos/telas/` (web_*.png e telas.json de `eventos_telas.py`; ev_*.png e ev_logo.json, o
   logo em partes, 2400x741, k=3) e `base/eventos/narracao/`. Para `--imagens`, junte numa pasta `base/marca/*`,
-  `base/15.png`, `base/32.png` e `base/eventos/telas/*`. Entrega em
+  `base/15.png`, `base/32.png` e `base/eventos/telas/*` (a logo da Cresol vem de `base/marca/cresol.png`). Entrega em
   `Apresentações\Horizontal\curia-eventos-apresentacao.mp4` (com `-capa.jpg`).
 
 ## Conferência antes de entregar

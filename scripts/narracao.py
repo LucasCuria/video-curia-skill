@@ -295,12 +295,13 @@ PAUSAS = {"escala3": (0.35, 0.45)}
 # ingresso em QR Code e check-in; o Cúria Festa é opcional. Roteiro aprovado pelo usuário (v6). Pronúncia: com
 # "no Cúria Eventos, a paróquia..." e "Cúria Eventos: inscrição..." a voz cola "Cúria Eventos" ("Cureventos", "Cura
 # eventos" na transcrição); com a ordem e o ponto abaixo ela fala certo.
+# Fala 5: o usuário pediu "Cresol" logo depois de "gratuito" (03/12/2026); na tela, rodapé discreto com a logo.
 FALAS_EVENTOS = [
     "Cúria Online apresenta: Cúria Eventos.",
     "Retiro, encontro, peregrinação ou rifa: a paróquia cria tudo no Cúria Eventos, em poucos passos.",
     "E monta a página pública do jeito que quiser: modelos, cores, fotos e textos.",
     "O participante abre a página pelo link ou pelo QR Code, se inscreve e paga no Pix, com aprovação na hora.",
-    "E a paróquia recebe pelo Pix dinâmico, que é gratuito: sem taxa por Pix recebido.",
+    "E a paróquia recebe pelo Pix dinâmico, que é gratuito com a Cresol: sem taxa por Pix recebido.",
     "A confirmação já traz o ingresso com QR Code, e na entrada a equipe faz o check-in.",
     "No painel, você acompanha inscritos, recebimentos e presença, com relatórios em PDF e Excel.",
     "Tudo integrado ao Cúria Online e, se quiser, ao Cúria Festa.",

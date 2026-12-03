@@ -3,8 +3,8 @@
 Online (roteiro v6, aprovado pelo usuário).
 
 Foco (pedido do usuário): a inscrição pela página pública, paga só no Pix (o participante "paga no Pix"; a paróquia
-recebe pelo Pix dinâmico, que é gratuito: sem taxa por Pix recebido; na tela só "+ R$ 185,00 recebido" e um selo
-pequeno GRÁTIS, sem taxa riscada nem comparação, e o banco nunca aparece) e o ingresso com QR Code lido na entrada
+recebe pelo Pix dinâmico, que é gratuito com a Cresol: sem taxa por Pix recebido; na tela "+ R$ 185,00 recebido", um
+selo pequeno GRÁTIS e um rodapé discreto com a logo da Cresol, sem taxa riscada nem comparação) e o ingresso com QR Code lido na entrada
 (Validador de QR Code). A página pública chega pelo link ou pelo QR Code. O Cúria Festa é opcional (nunca "já vem
 integrado").
 
@@ -27,10 +27,11 @@ Uso:
   python eventos_video.py --imagens IMG --vo narracao_eventos --stills 3,12.5 --dir PASTA
   python eventos_video.py --imagens IMG --vo narracao_eventos --thumb capa.png
 IMG: web_novo/editor/validador/painel/relatorios.png e telas.json (eventos_telas.py), ev_*.png e ev_logo.json (logo do
-Cúria Eventos em partes), cl_*.png, cl.json e curia_h.png (marca Cúria Online), 15.png (logo do Cúria Festa) e 32.png
+Cúria Eventos em partes), cl_*.png, cl.json e curia_h.png (marca Cúria Online), 15.png (logo do Cúria Festa), cresol.png (logo da Cresol) e 32.png
 (notebook).
 """
 import argparse
+import io
 import json
 import math
 import os
@@ -123,6 +124,9 @@ P_MEIO = (900, 545, 0.47, 0.0)
 P_FLUXO = (1240, 540, 0.5, 0.0)   # inscrição no celular, sozinho, mais ao centro
 P_SAI = (900, 1790, 0.47, 0.1)
 PAR = (1180, 300, 600, 360)       # cartão da paróquia: x, y, largura, altura
+PAR_RODAPE = 112                  # o cartão cresce para baixo com o rodapé "Pix dinâmico" + logo da Cresol
+CRESOL_H = 80                     # altura da logo da Cresol no rodapé (discreta)
+CRESOL_ALVO = (PAR[0] + PAR[2] - 36 - 58, PAR[1] + PAR[3] + PAR_RODAPE // 2 - 4)
 FICHA_POS = (1450, 505, 0.30)     # ficha em PDF ao lado do celular: centro e escala
 INT_C, INT_L, INT_R = (960, 560), (360, 560), (1560, 520)     # integração: Eventos, Cúria Online e Cúria Festa
 URL_R = (180, 1180, 620, 1256)    # pílula do link na câmera do celular
@@ -201,6 +205,12 @@ def load_assets(img_dir, vo_dir):
     A["ev"] = {p: zv.surf_a8(np.asarray(Image.open(os.path.join(img_dir, f"ev_{p}.png")).convert("L")).copy())
                for p in ev.EV_PARTES}
     ev.prepara(A)
+    im = Image.open(os.path.join(img_dir, "cresol.png")).convert("RGBA")       # logo da Cresol (Pix dinâmico)
+    im = im.resize((round(im.width * 2 * CRESOL_H / im.height), 2 * CRESOL_H), Image.LANCZOS)
+    buf = io.BytesIO()
+    im.save(buf, "PNG")
+    buf.seek(0)
+    A["cresol"] = cairo.ImageSurface.create_from_png(buf)
 
     GRAD_N = cairo.RadialGradient(W * 0.5, H * 0.34, 60, W * 0.5, H * 0.34, 1400)
     GRAD_N.add_color_stop_rgb(0, *P["z_hi"])
@@ -362,6 +372,7 @@ def build_timeline():
     K["chega"] = K["voa_pix"] + 0.55
     K["dinamico"] = WT(4, "pix") - 0.05
     K["gratis"] = WT(4, "gratuito") - 0.05
+    K["cresol"] = WT(4, "cresol") - 0.05       # a voz diz "Cresol": a logo do rodapé pulsa de leve
     K["card_out"] = E[3] + 0.12
     # 5. ingresso com QR Code, ficha em PDF e o check-in no validador
     q = ev.CONF["qr"]
@@ -515,7 +526,7 @@ def build_timeline():
                 (WT(3, "aprovação") - 0.05, "check", "Aprovação na hora", "z_green2", ("f", ev.R_STATUS_PIX))]),
         dict(tag="PARA A PARÓQUIA", g=("z_orange", "z_orange2"), head=["Direto para", "a paróquia"],
              t0=T[3] + 0.05, t1=E[3] + 0.45, chips=[
-                (K["dinamico"], "pix", "Pix dinâmico", "z_teal", ("v", (PAR[0] + 210, PAR[1] + 240))),
+                (K["dinamico"], "pix", "Pix dinâmico Cresol", "z_teal", ("v", CRESOL_ALVO)),
                 (K["gratis"], "check", "Gratuito", "z_green2", ("v", (PAR[0] + PAR[2] - 78, PAR[1] + 4)))]),
         dict(tag="INGRESSO", g=("z_blue", "z_blue2"), head=["Ingresso com", "QR Code"],
              t0=T[4] + 0.05, t1=E[4] + 0.45, chips=[
@@ -1329,7 +1340,8 @@ def iphone(c, t, pose, conteudo_fn=None):
 
 # ───────────────────────────── peças soltas: paróquia, valor, ficha, QR e leque ─────────────────────────────
 def paroquia(c, t):
-    """Cartão da paróquia: o valor do Pix chega ("+ R$ 185,00 recebido") e um selo pequeno GRÁTIS."""
+    """Cartão da paróquia: o valor do Pix chega ("+ R$ 185,00 recebido"), o rodapé "Pix dinâmico" com a logo da
+    Cresol (discreto, quando a fala diz "Pix dinâmico") e um selo pequeno GRÁTIS."""
     t0, t1 = K["card_in"], K["card_out"]
     if t < t0 or t > t1 + 0.35:
         return
@@ -1345,10 +1357,35 @@ def paroquia(c, t):
     c.scale(k, k)
     c.translate(-w / 2, -h / 2)
     c.push_group()
-    shadow(c, 0, 0, w, h, 34, 30, 0.35, 16)
-    rrect(c, 0, 0, w, h, 34)
+    ext = io3(prog(t, K["dinamico"], K["dinamico"] + 0.45))
+    hh = h + PAR_RODAPE * ext
+    shadow(c, 0, 0, w, hh, 34, 30, 0.35, 16)
+    rrect(c, 0, 0, w, hh, 34)
     c.set_source_rgb(1, 1, 1)
     c.fill()
+    if ext > 0:                                 # rodapé: "Pix dinâmico" + logo da Cresol, sem exagero
+        fa = prog(t, K["dinamico"] + 0.12, K["dinamico"] + 0.5)
+        dy = 14 * (1 - out3(fa))
+        c.save()
+        rrect(c, 0, 0, w, hh, 34)
+        c.clip()
+        c.rectangle(36, h - 8, w - 72, 2)
+        ev.cor(c, "line")
+        c.fill()
+        cy = h + PAR_RODAPE / 2 - 4 + dy
+        font(c, 26)
+        text(c, "Pix dinâmico", 44, cy + 9, "z_sub", fa)
+        lg = A["cresol"]
+        k2 = CRESOL_H / lg.get_height()
+        pu = 1 + 0.1 * bump(prog(t, K["cresol"], K["cresol"] + 0.5))
+        lw_ = lg.get_width() * k2
+        c.translate(w - 36 - lw_ / 2, cy)
+        c.scale(k2 * pu, k2 * pu)
+        c.translate(-lg.get_width() / 2, -lg.get_height() / 2)
+        c.set_source_surface(lg, 0, 0)
+        c.get_source().set_filter(cairo.FILTER_GOOD)
+        c.paint_with_alpha(fa)
+        c.restore()
     c.arc(86, 92, 50, 0, TAU)
     col(c, "z_ink")
     c.fill()
