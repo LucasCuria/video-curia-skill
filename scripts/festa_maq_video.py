@@ -241,8 +241,10 @@ def load_assets(img_dir, vo_dir):
     GRAD_N.add_color_stop_rgb(0, *P["x_hi"])
     GRAD_N.add_color_stop_rgb(1, *P["x_lo"])
     GRAD_L = cairo.RadialGradient(W * 0.42, H * 0.42, 60, W * 0.42, H * 0.42, 1300)
-    GRAD_L.add_color_stop_rgb(0, *P["x_lhi"])
-    GRAD_L.add_color_stop_rgb(1, *P["x_llo"])
+    # Cresol: as partes claras (abertura, apresentação, encerramento, bordão, capa) ficam num laranja claro, suave
+    # ("deixa o fundo laranja o vídeo todo, sem forçar muito"), para o texto escuro e as logos continuarem legíveis
+    GRAD_L.add_color_stop_rgb(0, *(_hex("#FFF1E3") if CRESOL else P["x_lhi"]))
+    GRAD_L.add_color_stop_rgb(1, *(_hex("#F9BE86") if CRESOL else P["x_llo"]))
     DOT_MASK = cairo.RadialGradient(W / 2, H / 2, 150, W / 2, H / 2, 1150)
     DOT_MASK.add_color_stop_rgba(0, 0, 0, 0, 0.15)
     DOT_MASK.add_color_stop_rgba(1, 0, 0, 0, 1)
@@ -978,7 +980,8 @@ def bg(c, t, pose):
         c.paint()
         (ox, oy), (nx, ny) = ((820, 520), (200, 1500)) if VERT else ((1500, 330), (240, 960))
         glow(c, ox + 70 * math.sin(t * 0.21), oy + 50 * math.cos(t * 0.17), 860, "x_orange", 0.16)
-        glow(c, nx + 60 * math.cos(t * 0.19), ny + 40 * math.sin(t * 0.23), 680, "x_navy2", 0.10)
+        glow(c, nx + 60 * math.cos(t * 0.19), ny + 40 * math.sin(t * 0.23), 680, *(("white", 0.22) if CRESOL else
+                                                                                   ("x_navy2", 0.10)))
         c.set_source_surface(DOTS_L, -cv.DOT_SP + off, -cv.DOT_SP + off * 0.5)
         c.mask(DOT_MASK)
 
@@ -1500,10 +1503,10 @@ def capa(c):
     c.paint()
     if VERT:
         glow(c, 860, 520, 900, "x_orange", 0.22)
-        glow(c, 200, 1500, 700, "x_navy2", 0.10)
+        glow(c, 200, 1500, 700, *(("white", 0.22) if CRESOL else ("x_navy2", 0.10)))
     else:
         glow(c, 1450, 300, 900, "x_orange", 0.22)
-        glow(c, 240, 960, 680, "x_navy2", 0.10)
+        glow(c, 240, 960, 680, *(("white", 0.22) if CRESOL else ("x_navy2", 0.10)))
     c.set_source_surface(DOTS_L, -cv.DOT_SP, -cv.DOT_SP)
     c.mask(DOT_MASK)
     if VERT:

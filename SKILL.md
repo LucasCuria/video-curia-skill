@@ -285,23 +285,30 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   notebook. Confira com `--checa-selo` (o selo fica em cima à direita).
   **4ª versão, Cresol** (03/12/2026, horizontal e vertical, ~51 s): pedido do usuário: "sempre que for falar PIX
   vincule isso à Cresol" e trocar a maquininha da Stone pela **Clover da Cresol**, com toques de laranja "sem exagerar".
-  - Narração `--video maquininha4 --rate +0%` (só a 5ª fala muda: "...dinheiro ou Pix dinâmico gratuito Cressol,
-    direto na conta e sem taxas..."; o "s" de "Cressol" foi conferido com `fricativa.py`: 140 ms, surdo). Pronta em
-    `base/maquininha_cresol/narracao_maq4/`.
+  - Narração `--video maquininha5 --rate +0%`: só a 5ª fala muda, e o usuário ditou o texto: "...dinheiro ou Pix
+    dinâmico, que é gratuito em parceria com a Cressol, e envie o comprovante pelo WhatsApp". O usuário tirou o
+    "direto na conta e sem taxas" da `maquininha4`. O "s" de "Cressol" foi conferido com `fricativa.py` (130 ms,
+    surdo). A narração pronta está em `base/maquininha_cresol/narracao_maq5/`.
   - Moldura: a **mesma Clover 3D do Cúria Festa** (`base/festa_cresol/moldura.png` e `tela.json`, de
     `clover_moldura.py`). O usuário recusou a que eu fiz à parte ("não está 3D", "clover são folhas, não quadrados",
     o símbolo da Cresol saindo do fundo) e mandou usar essa. O `load_assets` lê do `tela.json` o `centro`, a caixa da
     tela e o `papel` (a segunda via sai pela impressora de cima, como na Clover de verdade). As poses da Stone servem.
-  - Tela: etiquetas "Pix dinâmico gratuito Cresol" (na palavra "Pix") e "Direto na conta, sem taxas" (em "conta");
-    um 4º cartão com a logo da Cresol abaixo do QR (`tile_cresol`); no fim, a etiqueta "Pix Cresol e cartões". O
+  - Tela:
+    - a etiqueta "Pix dinâmico gratuito" entra na palavra "Pix";
+    - um 4º cartão, com a logo da Cresol, fica abaixo do QR (`tile_cresol`) e entra em "Cressol";
+    - no fim, a etiqueta "Pix [logo da Cresol] e cartões": onde estava escrito "Cresol" entra a **logo**, a pedido do
+      usuário. Para isso, ponha `{cresol}` (`CRESOL_TAG`) no texto de qualquer `chip`: `lab_w`/`lab_draw` desenham a
+      logo com 1,5x a altura da fonte.
+
+    O
     laranja da Cresol (`m_cresol` `#F4831F`) entra no lugar do verde nos brilhos, arcos e faixas; o resto continua igual.
   - Logo da Cresol em partes (`cresol_marca.png`, `cresol_nome.png` e `cresol.json`) em `base/maquininha_cresol/`.
     Para `--imagens`, junte `base/maquininha/*`, as máscaras de `base/marca/`, `base/maquininha_cresol/*.png|json` e,
     por cima, a moldura e o `tela.json` de `base/festa_cresol/`.
   - Capa (`capa()`, `--thumb`, `--capa`): fundo claro **sem painel atrás da maquininha** (o usuário estranhou o painel
     azul: "pq esse fundo azul atrás da máquina?"). Tem a logo do Curia Pay, a pílula laranja "MAQUININHA DA PARÓQUIA",
-    "A maquininha / inteligente", "para a gestão da sua paróquia", a etiqueta "Pix dinâmico gratuito Cresol" e, no 16:9,
-    "Em parceria com" + Cresol. A Clover fica na tela inicial com brilho e arcos laranja, que somem antes dos textos.
+    "A maquininha / inteligente", "para a gestão da sua paróquia" e a etiqueta "Pix dinâmico
+    gratuito". No 16:9 vem embaixo "Em parceria com" + a logo da Cresol; no 9:16, a etiqueta leva a logo dentro. A Clover fica na tela inicial com brilho e arcos laranja, que somem antes dos textos.
     No 9:16 tudo fica empilhado, com o cartão da Cresol no canto.
 - `fiel_video.py` e `fiel_telas.py`: Fiel Online, com iPhone, igreja, QR Code, app de banco genérico e a marca
   Cúria Online. A narração é `--video fiel2`: as falas 3 a 11 são as 2 a 10 da `fiel` (regerar as 12 com `--rate +0%`
@@ -407,7 +414,10 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   - Vertical: com 5 etiquetas numa seção, o passo entre elas é 88 px (94 com até 4); com 72 elas ficavam coladas
     (o usuário reclamou).
   - Cores: o miolo é laranja da Cresol (gradiente `#F9A04A` → `#D45F0C`) no lugar do azul-marinho, com etiquetas
-    brancas, pílulas no verde `#025C45` e as faixas das transições em verde e laranja; abertura, selo e bordão da
+    brancas, pílulas no verde `#025C45` e as faixas das transições em verde e laranja. As partes que eram claras
+    (abertura, apresentação, encerramento, bordão e capa) ficam num **laranja claro e suave** (gradiente `#FFF1E3`
+    → `#F9BE86`, brilho branco no lugar do azul), a pedido do usuário: "deixa o fundo laranja o vídeo todo, sem
+    forçar muito". O texto escuro e as logos continuam legíveis. Abertura, selo e bordão da
     Cúria continuam iguais.
   - Capa (`capa()`, `--thumb`, `--capa`): logo do Cúria Festa, "Vendas da festa / na maquininha", as etiquetas (Pix
     dinâmico gratuito + Cresol, Crédito e débito, Caixa e relatórios), "Em parceria com Cresol" e a Clover com o
