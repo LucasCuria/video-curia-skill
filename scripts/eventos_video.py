@@ -211,6 +211,13 @@ def load_assets(img_dir, vo_dir):
     im.save(buf, "PNG")
     buf.seek(0)
     A["cresol"] = cairo.ImageSurface.create_from_png(buf)
+    sim = Image.open(os.path.join(img_dir, "cresol.png")).convert("RGBA")
+    sim = sim.crop(sim.crop((0, 0, sim.width, 190)).getbbox())                 # só o símbolo (o anel), sem o nome
+    sim = sim.resize((round(sim.width * 120 / sim.height), 120), Image.LANCZOS)
+    buf = io.BytesIO()
+    sim.save(buf, "PNG")
+    buf.seek(0)
+    A["cresol_sim"] = cairo.ImageSurface.create_from_png(buf)
 
     GRAD_N = cairo.RadialGradient(W * 0.5, H * 0.34, 60, W * 0.5, H * 0.34, 1400)
     GRAD_N.add_color_stop_rgb(0, *P["z_hi"])
@@ -372,7 +379,7 @@ def build_timeline():
     K["chega"] = K["voa_pix"] + 0.55
     K["dinamico"] = WT(4, "pix") - 0.05
     K["gratis"] = WT(4, "gratuito") - 0.05
-    K["cresol"] = WT(4, "cresol") - 0.05       # a voz diz "Cresol": a logo do rodapé pulsa de leve
+    K["cresol"] = WT(4, "cressol") - 0.05       # a voz diz "Cresol": a logo do rodapé pulsa de leve
     K["card_out"] = E[3] + 0.12
     # 5. ingresso com QR Code, ficha em PDF e o check-in no validador
     q = ev.CONF["qr"]
@@ -1964,7 +1971,7 @@ def outro(c, t):
         c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.stroke()
     chips = [(M[7] + w_[2]["ini"] + 0.1, "layout", "Página pública", "z_violet"),
-             (M[7] + w_[3]["ini"] + 0.1, "pix", "Pix gratuito", "z_teal"),
+             (M[7] + w_[3]["ini"] + 0.1, "cresol", "Pix gratuito Cresol", "z_teal"),
              (M[7] + w_[5]["ini"] + 0.1, "qr", "Check-in por QR Code", "z_blue")]
     font(c, 27, bold=True)
     hh = 66
@@ -1972,10 +1979,53 @@ def outro(c, t):
     gap = 28
     x = W / 2 - (sum(ws) + gap * (len(ws) - 1)) / 2
     for (tc, ic_, lab, cc), wc in zip(chips, ws):
-        zv.chip(c, x, 780, lab, ic_, cc, t, tc, size=27, light=True, h=hh)
+        if ic_ == "cresol":
+            chip_cresol(c, x, 780, lab, t, tc, size=27, h=hh)
+        else:
+            zv.chip(c, x, 780, lab, ic_, cc, t, tc, size=27, light=True, h=hh)
         x += wc + gap
     c.pop_group_to_source()
     c.paint_with_alpha(1 - sai)
+
+
+CRESOL_VERDE = (3 / 255, 100 / 255, 81 / 255)      # o verde da logo da Cresol
+
+
+def chip_cresol(c, x, y, label, t, t0, size=27, h=66):
+    """Etiqueta clara igual à zv.chip, mas com o símbolo da Cresol no lugar do ícone e "Cresol" no verde da marca."""
+    p = prog(t, t0, t0 + 0.42)
+    if p <= MIN_P:
+        return
+    font(c, size, bold=True)
+    w = adv(c, label) + h + 34
+    e = oback(p, 1.7)
+    c.save()
+    c.translate(x + 30 * (1 - out3(p)), y)
+    c.scale(max(e, 0.01), max(e, 0.01))
+    c.push_group()
+    shadow(c, 0, -h / 2, w, h, h / 2, 16, 0.2, 8)
+    rrect(c, 0, -h / 2, w, h, h / 2)
+    col(c, "white")
+    c.fill_preserve()
+    col(c, "z_lline")
+    c.set_line_width(1.5)
+    c.stroke()
+    sim = A["cresol_sim"]
+    d = h - 16
+    k = d / sim.get_height()
+    c.save()
+    c.translate(h / 2 + 1 - sim.get_width() * k / 2, -d / 2)
+    c.scale(k, k)
+    c.set_source_surface(sim, 0, 0)
+    c.get_source().set_filter(cairo.FILTER_GOOD)
+    c.paint()
+    c.restore()
+    base, marca = label.rsplit(" ", 1)
+    text(c, base + " ", h + 2, size * 0.36, "z_ink")
+    text(c, marca, h + 2 + adv(c, base + " "), size * 0.36, CRESOL_VERDE)
+    c.pop_group_to_source()
+    c.paint_with_alpha(min(1.0, p * 2.5))
+    c.restore()
 
 
 # ───────────────────────────── fundo ─────────────────────────────

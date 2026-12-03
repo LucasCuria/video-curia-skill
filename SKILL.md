@@ -32,9 +32,12 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
   compare com outros bancos.
   **Cresol junto do Pix dinâmico gratuito** (pedido do usuário em 03/12/2026, vale para todos os vídeos): sempre que
   falar do Pix dinâmico gratuito, a voz diz "Cresol" logo depois do "gratuito" ("...que é gratuito com a Cresol") e a
-  tela escreve "Cresol" e mostra a logo (`base/marca/cresol.png`, 500x342, vertical com o slogan), mas **sem
+  tela escreve "Cresol" e mostra a logo. **Pronúncia: "Cressol"** (som de dois ss); escrito "Cresol" a voz fala
+  "Crezol", então no texto da narração escreva **"Cressol"** (só na narração; na tela é sempre "Cresol"). Confira o
+  "s" medindo a fricativa: sem vibração grave (surdo) e ~130 ms; o "z" tem grave forte e ~60 ms (`base/marca/cresol.png`, 500x342, vertical com o slogan), mas **sem
   exagero, para não perder o sentido**: no Cúria Eventos é a etiqueta "Pix dinâmico Cresol" e um rodapé no cartão da
-  paróquia ("Pix dinâmico" + logo com 80 px de altura) que pulsa de leve quando a voz diz "Cresol". Nada de logo
+  paróquia ("Pix dinâmico" + logo com 80 px de altura) que pulsa de leve quando a voz diz "Cresol", e no fechamento
+  a etiqueta "Pix gratuito Cresol" (símbolo da Cresol no lugar do ícone, "Cresol" no verde da marca). Nada de logo
   gigante, tela só da Cresol ou vinheta do banco.
   **Quem paga usa um Pix comum**: o fiel/participante "paga no Pix", nunca "paga pelo Pix dinâmico" (o usuário corrigiu).
   O Pix dinâmico é do lado da **paróquia**, que recebe por ele: "a paróquia recebe pelo Pix dinâmico, que é gratuito".

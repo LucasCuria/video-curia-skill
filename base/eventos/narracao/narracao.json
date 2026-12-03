@@ -306,9 +306,9 @@
    ]
   },
   {
-   "texto": "E a paróquia recebe pelo Pix dinâmico, que é gratuito com a Cresol: sem taxa por Pix recebido.",
+   "texto": "E a paróquia recebe pelo Pix dinâmico, que é gratuito com a Cressol: sem taxa por Pix recebido.",
    "arquivo": "fala_5.mp3",
-   "duracao": 6.456,
+   "duracao": 6.36,
    "palavras": [
     {
      "palavra": "E",
@@ -323,82 +323,82 @@
     {
      "palavra": "paróquia",
      "ini": 0.268,
-     "fim": 0.705
+     "fim": 0.693
     },
     {
      "palavra": "recebe",
-     "ini": 0.717,
-     "fim": 1.166
+     "ini": 0.705,
+     "fim": 1.154
     },
     {
      "palavra": "pelo",
-     "ini": 1.179,
-     "fim": 1.397
+     "ini": 1.167,
+     "fim": 1.385
     },
     {
      "palavra": "Pix",
-     "ini": 1.409,
-     "fim": 1.664
+     "ini": 1.397,
+     "fim": 1.652
     },
     {
      "palavra": "dinâmico",
-     "ini": 1.676,
-     "fim": 2.259
+     "ini": 1.664,
+     "fim": 2.222
     },
     {
      "palavra": "que",
-     "ini": 2.344,
-     "fim": 2.441
+     "ini": 2.307,
+     "fim": 2.404
     },
     {
      "palavra": "é",
-     "ini": 2.453,
-     "fim": 2.526
+     "ini": 2.417,
+     "fim": 2.477
     },
     {
      "palavra": "gratuito",
-     "ini": 2.538,
-     "fim": 3.072
+     "ini": 2.489,
+     "fim": 3.023
     },
     {
      "palavra": "com",
-     "ini": 3.084,
-     "fim": 3.205
+     "ini": 3.035,
+     "fim": 3.157
     },
     {
      "palavra": "a",
-     "ini": 3.217,
-     "fim": 3.266
+     "ini": 3.169,
+     "fim": 3.217
     },
     {
-     "palavra": "Cresol",
-     "ini": 3.278,
-     "fim": 3.764
+     "palavra": "Cressol",
+     "ini": 3.23,
+     "fim": 3.715
     },
     {
      "palavra": "sem",
-     "ini": 4.018,
-     "fim": 4.237
+     "ini": 3.921,
+     "fim": 4.14
     },
     {
      "palavra": "taxa",
-     "ini": 4.249,
-     "fim": 4.565
+     "ini": 4.152,
+     "fim": 4.455
     },
     {
      "palavra": "por",
-     "ini": 4.577,
-     "fim": 4.734
+     "ini": 4.467,
+     "fim": 4.625
     },
     {
      "palavra": "Pix",
-     "ini": 4.771,
-     "fim": 5.014
+     "ini": 4.662,
+     "fim": 4.904
     },
     {
      "palavra": "recebido",
-     "ini": 5.026,
-     "fim": 5.62
+     "ini": 4.917,
+     "fim": 5.511
     }
    ]
   },
