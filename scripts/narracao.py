@@ -184,6 +184,11 @@ FALAS_FIEL2 = (["Cúria Online apresenta: Fiel Online.", "Contribuir com a sua p
 # só a 4ª fala muda; copie narracao_fiel2 e gere com --so 4
 FALAS_FIEL3 = FALAS_FIEL2[:3] + ["A página de contribuição abre na hora: é só escolher o tipo."] + FALAS_FIEL2[4:]
 
+# parceria com a Cresol (pedido de 04/12/2026): a 7ª fala ganha a frase do Pix dinâmico gratuito, dita enquanto a tela do
+# banco mostra o Pix pago ("Cressol" para a voz falar o "s" surdo). Copie narracao_fiel2 e gere com --so 7
+FALAS_FIEL4 = FALAS_FIEL2[:6] + [[FALAS_FIEL2[6], "E a paróquia recebe direto na conta pelo Pix dinâmico, que é "
+                                                  "gratuito em parceria com a Cressol."]] + FALAS_FIEL2[7:]
+
 # apresentação do app do Cúria Festa na maquininha (o vídeo do celular dentro da moldura), como produto do Cúria Online:
 # abertura "Cúria Online apresenta" e o bordão no fim. As formas de pagamento seguem a ordem do vídeo gravado; "no Pix ou
 # em dinheiro" (com o "no" e o "em"): "Pix ou dinheiro" sai como "pixel dinheiro"
@@ -298,7 +303,7 @@ PAUSA_PERGUNTA, PAUSA_FRASE = 0.55, 0.7
 # 4ª versão do vídeo ("achei muito pausado e meio lento"): o mesmo texto, voz a +7% e pausas menores (equilíbrio
 # entre a 1ª, rápida demais, e a 3ª): narracao.py --video escala3 --rate +7%
 FALAS_ESCALA3 = FALAS_ESCALA2
-PAUSAS = {"escala3": (0.35, 0.45)}
+PAUSAS = {"escala3": (0.35, 0.45), "fiel4": (0.55, 0.25)}
 
 # Cúria Eventos (dez/2026): inscrições pela página pública, pagas no Pix; a paróquia recebe pelo Pix dinâmico gratuito;
 # ingresso em QR Code e check-in; o Cúria Festa é opcional. Roteiro aprovado pelo usuário (v6). Pronúncia: com
@@ -323,7 +328,7 @@ FALAS_EVENTOS = [
 FALAS = {"eventos": FALAS_EVENTOS, "escala": FALAS_ESCALA, "escala2": FALAS_ESCALA2, "escala3": FALAS_ESCALA3, "online": FALAS_ONLINE, "festa": FALAS_FESTA, "relatorios": FALAS_RELATORIOS, "estoque": FALAS_ESTOQUE,
          "online2": FALAS_ONLINE2, "online3": FALAS_ONLINE3, "online4": FALAS_ONLINE4, "online5": FALAS_ONLINE5,
          "online6": FALAS_ONLINE6, "exportacao": FALAS_EXPORTACAO, "exportacao2": FALAS_EXPORTACAO2, "pay": FALAS_PAY, "maquininha": FALAS_MAQUININHA, "maquininha2": FALAS_MAQUININHA2, "maquininha3": FALAS_MAQUININHA3,
-         "fiel": FALAS_FIEL, "fiel2": FALAS_FIEL2, "fiel3": FALAS_FIEL3, "festa_maq": FALAS_FESTA_MAQ, "festa_cresol": FALAS_FESTA_CRESOL, "zap": FALAS_ZAP}
+         "fiel": FALAS_FIEL, "fiel2": FALAS_FIEL2, "fiel3": FALAS_FIEL3, "fiel4": FALAS_FIEL4, "festa_maq": FALAS_FESTA_MAQ, "festa_cresol": FALAS_FESTA_CRESOL, "zap": FALAS_ZAP}
 
 
 async def sintetizar(texto, mp3, rate):

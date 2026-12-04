@@ -26,6 +26,9 @@ Versão em que o QR Code abre direto a página de contribuição (só a 4ª fala
 Versão vertical (1080x1920, Reels): texto em cima, o celular embaixo no meio (sem os zooms), a igreja ocupando a
 altura toda e o selo em cima à direita; a mesma narração e a mesma trilha:
   python fiel_video.py --imagens prints_fiel --vo narracao_fiel2 --vertical
+Parceria com a Cresol (narração fiel4: a fala 7 termina com o Pix dinâmico gratuito "em parceria com a Cressol"; a
+etiqueta da Cresol, "Em parceria com" no começo e no fim) e capa (--capa: o 1º quadro; --thumb ARQ.png: só a capa):
+  python fiel_video.py --imagens base/fiel/prints_fiel --vo base/fiel/narracao_fiel4 --capa [--vertical]
 """
 import argparse
 import json
@@ -50,8 +53,12 @@ from curia_video import (PI, TAU, W, H, FPS, clamp, prog, lerp, out3, in3, io3, 
 from festa_video import MIN_P, LK, keyed, sweep, build_logo_parts
 from pay_video import icon as icon_base, lowpass, true_peak
 import curia_marca as cm
+import cresol_logo as crl          # logo da Cresol em vetor (parceria do Pix dinâmico gratuito)
 
 VERT = H > W
+CRESOL = False                     # a narração (fiel4) fala da Cresol: ligado em load_assets
+CRESOL_SVG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "base", "marca", "cresol.svg")
+CAPA = False                       # --capa: o 1º quadro do vídeo é a capa (a miniatura que WhatsApp e redes mostram)
 cv.FAM = "Montserrat"          # a Gotham não está instalada; a Montserrat é a mais parecida (o 1º render usou a Gotham)
 
 P.update({k: _hex(v) for k, v in dict(
@@ -197,6 +204,15 @@ def load_assets(img_dir, base_dir, vo_dir, direto=False):
         todas = json.load(f)["falas"]
     assert len(todas) == 12 and len(GAPS) == 9, "a narração tem de ter as 12 falas de narracao.py --video fiel2"
     FALAS[:] = todas[1:11]
+    global CRESOL
+    # narração fiel4: a 7ª fala termina com "E a paróquia recebe direto na conta pelo Pix dinâmico, que é gratuito em
+    # parceria com a Cressol" (enquanto o banco mostra o Pix pago); então entram a etiqueta da Cresol e a parceria no
+    # começo, no fim e na capa
+    CRESOL = any(norm(w["palavra"]) == "cressol" for w in FALAS[5]["palavras"])
+    gaps = list(GAPS)
+    if CRESOL:
+        gaps[5] = 0.6        # o Pix pago já aparece na pausa da fala 7 (antes eram 1,4 s depois dela)
+        crl.carrega(CRESOL_SVG)
 
     def marca(d, fala, t0):
         w = fala["palavras"]
@@ -211,12 +227,13 @@ def load_assets(img_dir, base_dir, vo_dir, direto=False):
         T.append(t)
         M.append(m)
         E.append(m + w[-1]["fim"])
-        if i < len(GAPS):
-            t = E[-1] + GAPS[i]
+        if i < len(gaps):
+            t = E[-1] + gaps[i]
     marca(FIM, todas[11], E[-1] + GAP_F)
     DUR = math.ceil((FIM["E"] + TAIL) * FPS) / FPS
     NF = int(round(DUR * FPS))
-    assert DUR <= 60, f"vídeo passaria de 1 minuto ({DUR:.2f}s)"
+    # ~1 min; com a frase da Cresol (pedida pelo usuário) fica uns 4 s mais longo
+    assert DUR <= (66 if CRESOL else 60), f"vídeo longo demais ({DUR:.2f}s)"
     assert [norm(w["palavra"]) for w in ABRE["fala"]["palavras"]] == ["cúria", "online", "apresenta", "fiel", "online"]
     assert [norm(w["palavra"]) for w in FALAS[0]["palavras"]] == [
         "contribuir", "com", "a", "sua", "paróquia", "ficou", "muito", "mais", "fácil"]
@@ -321,6 +338,10 @@ def build_timeline():
     K["to_banco"] = WT(6, "cole") - 0.3
     K["tap_colar"] = WT(6, "aplicativo") - 0.1
     K["tap_pagar"] = E[5] + 0.25
+    if CRESOL:   # a fala 7 continua depois do "banco": paga na pausa e a frase da Cresol vem com o Pix pago na tela
+        K["tap_pagar"] = WT(6, "banco") + 0.69
+        K["pix_din"] = WT(6, "pix") - 0.1
+        K["cresol"] = WT(6, "cressol") - 0.05
     K["sucesso"] = K["tap_pagar"] + 0.18
     K["dir2"] = T[6] - 0.3
     K["back_tipos"] = T[6] - 0.25
@@ -453,7 +474,8 @@ def build_timeline():
                 (K["qr_hl"], "qr", "Escaneie o QR Code", "o_gold", PX_QR),
                 (K["tap_copiar"], "copy", "Ou copie o código", "o_blue", PX_COPIAR),
                 (K["tap_colar"], "paste", "Cole no app do banco", "o_teal", BK_CAMPO),
-                (K["sucesso"] + 0.25, "check", "Pix pago", "o_green", BK_OK)]),
+                (K["sucesso"] + 0.25, "check", "Pix pago", "o_green", BK_OK)]
+             + ([(K["pix_din"], "coin", "Pix dinâmico gratuito{cresol}", "o_gold", BK_OK)] if CRESOL else [])),
         dict(side="L", tag="DÍZIMO", g=("o_blue", "o_blue2"), head=["Identificado", "pelo CPF"],
              t0=K["dir2"] + 0.5, t1=K["sw2"] - 0.45, chips=[
                 (WT(7, "identifica") - 0.05, "id", "CPF", "o_gold", CPF_CAMPO),
@@ -1516,8 +1538,13 @@ def chip(c, x, y, label, ic, icol, t, t0, size=29, src=None, light=False, h=72):
     p = prog(t, t0, t0 + dur)
     if p <= MIN_P:
         return
+    logo = label.endswith(CRESOL_TAG)          # "...{cresol}": a logo da Cresol depois do texto
+    if logo:
+        label = label[:-len(CRESOL_TAG)]
     font(c, size, bold=True)
     w = adv(c, label) + h + 34
+    if logo:
+        w += cresol_tag_w(h, light) + 20
     c.save()
     if src:
         e = io3(p)
@@ -1548,8 +1575,57 @@ def chip(c, x, y, label, ic, icol, t, t0, size=29, src=None, light=False, h=72):
     icon(c, ic, 0, 0)
     c.restore()
     text(c, label, h + 2, size * 0.36, "o_ink" if light else "o_text")
+    if logo:
+        font(c, size, bold=True)
+        cresol_tag(c, h + 2 + adv(c, label) + 20, h, t, light)
     c.pop_group_to_source()
     c.paint_with_alpha(alpha)
+    c.restore()
+
+
+CRESOL_TAG = "{cresol}"
+
+
+def cresol_tag_w(h, light=False):
+    lh = (h - 20) * (0.62 if light else 0.58)
+    return crl.LARG_H * lh + (6 if light else 30)
+
+
+def cresol_tag(c, x, h, t, light=False):
+    """A logo da Cresol dentro da etiqueta, a partir de x (no meio da altura): num cartãozinho branco nas etiquetas
+    escuras, direto na etiqueta branca. Pulsa de leve quando a voz diz "Cresol"."""
+    th = h - 20
+    lh = th * (0.62 if light else 0.58)
+    tw = cresol_tag_w(h, light)
+    pu = 1 + 0.08 * bump(prog(t, K["cresol"], K["cresol"] + 0.5)) if "cresol" in K else 1.0
+    c.save()
+    c.translate(x + tw / 2, 0)
+    c.scale(pu, pu)
+    if not light:
+        rrect(c, -tw / 2, -th / 2, tw, th, th / 2)
+        c.set_source_rgb(1, 1, 1)
+        c.fill()
+    crl.horizontal(c, -crl.LARG_H * lh / 2, -lh / 2, lh, "cor")
+    c.restore()
+
+
+def parceria(c, cx, y, t, t0, size=30, lh=54, x0=None):
+    """"Em parceria com" + a logo da Cresol (em cores, no fundo claro), centrado em cx (ou a partir de x0); y = linha
+    de base do texto."""
+    p = prog(t, t0, t0 + 0.5)
+    if p <= MIN_P or not CRESOL:
+        return
+    font(c, size)
+    wt = adv(c, "Em parceria com")
+    wl = crl.LARG_H * lh
+    x = cx - (wt + 20 + wl) / 2 if x0 is None else x0
+    c.save()
+    c.translate(0, 16 * (1 - out3(p)))
+    c.push_group()
+    text(c, "Em parceria com", x, y, "o_sub")
+    crl.horizontal(c, x + wt + 20, y - size * 0.36 - lh / 2, lh, "cor")
+    c.pop_group_to_source()
+    c.paint_with_alpha(min(1.0, p * 2))
     c.restore()
 
 
@@ -1819,6 +1895,7 @@ def intro(c, t):
             c.scale(2.2, 2.2)
             icon(c, ic, 0, 0)
             c.restore()
+    parceria(c, W / 2, 1000, t, f0 + 0.9)       # "Em parceria com" + Cresol, embaixo, enquanto a frase entra
     c.restore()
 
 
@@ -1861,7 +1938,8 @@ def outro(c, t):
     if sai >= 1:
         return
     c.push_group()
-    c.translate(-90 * io3(sai), 0)
+    # vertical: o bloco sobe 50 px para a parceria caber em cima do celular (topo em ~808)
+    c.translate(-90 * io3(sai), -50 if (VERT and CRESOL) else 0)
     t0 = K["sw2"]
     s = 1.25
     lx, ly = COL_X - LW * s / 2, 190
@@ -1879,11 +1957,53 @@ def outro(c, t):
     for (wd, ic, lab, cc), w in zip(RECAP, ws):
         chip(c, x, 690, lab, ic, cc, t, WT(10, wd) - 0.05, light=True)
         x += w + gap
+    parceria(c, COL_X, 800, t, WT(10, "contribua") + 0.25)    # embaixo das etiquetas
     c.pop_group_to_source()
     c.paint_with_alpha(1 - sai)
 
 
+def capa(c):
+    """Capa (no fundo claro do vídeo, sem o laranja da Cresol): logo do Fiel Online, pílula "DÍZIMO E OFERTA",
+    "Contribuir ficou mais fácil", a frase de apoio, a etiqueta "Pix dinâmico gratuito", "Em parceria com" + Cresol e
+    o celular com a página da paróquia direto no fundo, com o brilho dourado e os anéis. 16:9: texto à esquerda e o
+    celular à direita; 9:16: empilhado, o celular embaixo."""
+    T_ = 1000.0
+    t_tela = K["fim"] - 0.05          # a página da paróquia limpa, sem destaque nem toque
+    fundo_claro(c, 0.0)
+    if VERT:
+        fiel_logo(c, W / 2 - LW * 1.2 / 2, 150, 1.2)
+        pill(c, W / 2, 372, "DÍZIMO E OFERTA", "o_gold", "o_gold2", T_, 0, size=30, align="c")
+        font(c, 96, bold=True)
+        text(c, "Contribuir ficou", W / 2, 540, "o_ink", align="c")
+        text(c, "mais fácil", W / 2, 650, "o_gold2", align="c")
+        font(c, 40)
+        text(c, "QR Code no banco e Pix na hora", W / 2, 730, "o_sub", align="c")
+        font(c, 32, bold=True)
+        wc = adv(c, "Pix dinâmico gratuito") + 84 + 34
+        chip(c, W / 2 - wc / 2, 826, "Pix dinâmico gratuito", "coin", "o_gold", T_, 0, size=32, light=True, h=84)
+        parceria(c, W / 2, 940, T_, 0, size=32, lh=58)
+        pose = (W / 2, 1450, 0.5, 0.0)
+    else:
+        fiel_logo(c, 104, 92, 1.25)
+        pill(c, 110, 318, "DÍZIMO E OFERTA", "o_gold", "o_gold2", T_, 0, size=28)
+        font(c, 108, bold=True)
+        text(c, "Contribuir ficou", 102, 500, "o_ink")
+        text(c, "mais fácil", 102, 620, "o_gold2")
+        font(c, 42)
+        text(c, "QR Code no banco da igreja e Pix na hora", 108, 704, "o_sub")
+        chip(c, 108, 806, "Pix dinâmico gratuito", "coin", "o_gold", T_, 0, size=32, light=True, h=84)
+        parceria(c, 0, 935, T_, 0, size=32, lh=58, x0=112)
+        pose = (1440, 548, 0.5, 0.0)
+    glow(c, pose[0], pose[1] - 40, 620, "o_gold", 0.22)
+    aneis(c, 0.0, pose, P["o_gold"], 0.5)
+    iphone(c, t_tela, pose)
+    cm.selo(c, T_, 1.0, [])
+
+
 def frame(c, t):
+    if CAPA and t < 0.5 / FPS:
+        capa(c)
+        return
     c.new_path()
     pose = phone_pose(t)
     fundo(c, t, pose)
@@ -2122,6 +2242,9 @@ def synth_audio(vo_dir, out_wav):
     add(sfx, blip(88, 0.05), K["tap_colar"] + 0.12, 0.05, -0.3)           # código colado
     for i, m in enumerate((72, 79, 84, 88)):                               # Pix enviado
         add(sfx, bell(m, 2.2), K["sucesso"] + 0.1 + i * 0.06, 0.07, -0.3 + 0.2 * i)
+    if CRESOL:                                                             # a logo da Cresol pulsa
+        add(sfx, bell(86, 1.6), K["cresol"] + 0.08, 0.05, 0.25)
+        add(sfx, bell(93, 1.2), K["cresol"] + 0.14, 0.025, 0.35)
     for s in SECTIONS:
         for tc, *_ in s["chips"]:
             add(sfx, blip(pr.choice([81, 83, 86]), 0.05), tc + 0.05, 0.025, 0.2)
@@ -2187,7 +2310,9 @@ def synth_audio(vo_dir, out_wav):
 
 
 # ───────────────────────────── saída ─────────────────────────────
-def _init(img_dir, base_dir, vo_dir, direto=False):
+def _init(img_dir, base_dir, vo_dir, direto=False, capa_=False):
+    global CAPA
+    CAPA = capa_
     load_assets(img_dir, base_dir, vo_dir, direto)
 
 
@@ -2236,10 +2361,20 @@ def main():
     ap.add_argument("--audio", default="", help="só gera a trilha neste .wav")
     ap.add_argument("--vertical", action="store_true", help="1080x1920 (lido antes dos imports)")
     ap.add_argument("--trilha", default="", help="usa esta trilha (.wav) em vez de gerar de novo")
+    ap.add_argument("--capa", action="store_true", help="o 1º quadro do vídeo é a capa")
+    ap.add_argument("--thumb", default="", help="só grava a capa neste PNG")
     args = ap.parse_args()
+    global CAPA
+    CAPA = args.capa
     args.out = args.out or os.path.join(os.path.expanduser("~"), "Downloads", "fiel-online-tutorial%s%s.mp4"
                                         % ("-direto" if args.direto else "", "-vertical" if VERT else ""))
     load_assets(args.imagens, None, args.vo, args.direto)
+    if args.thumb:
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+        capa(cairo.Context(surf))
+        surf.write_to_png(args.thumb)
+        print("capa:", args.thumb)
+        return
     if args.audio:
         l0, l1, pk = synth_audio(args.vo, args.audio)
         print(f"áudio: {l0:.1f} → {l1:.1f} LUFS, pico {pk:.3f}")
@@ -2268,7 +2403,7 @@ def main():
     nw = max(1, args.workers)
     bounds = [round(NF * i / nw) for i in range(nw + 1)]
     jobs = [(i, bounds[i], bounds[i + 1], os.path.join(tmp, f"parte_{i}.mp4")) for i in range(nw)]
-    with Pool(nw, initializer=_init, initargs=(args.imagens, None, args.vo, args.direto)) as pool:
+    with Pool(nw, initializer=_init, initargs=(args.imagens, None, args.vo, args.direto, args.capa)) as pool:
         codes = pool.map(_chunk, jobs)
     if any(codes):
         sys.exit("falha ao renderizar partes:\n" + "\n".join(str(x) for x in codes if x))

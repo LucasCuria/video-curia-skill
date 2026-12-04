@@ -360,6 +360,16 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   ampliada `CH_S` com a placa no meio, atrás do celular; a câmera do celular usa as poses do 16:9, `POSE16`; texto em
   cima, etiquetas a cada 72 px e os passos do cadastro numa linha própria) e `--trilha` para reaproveitar a trilha do
   16:9. Entrega em `Apresentações\Vertical\fiel-online-tutorial-vertical.mp4`.
+  **Parceria Cresol (04/12/2026, sem o fundo laranja: "não fazer com fundo laranja ainda")**: narração
+  `--video fiel4` em `base/fiel/narracao_fiel4` (a fala 7 ganhou "E a paróquia recebe direto na conta pelo Pix
+  dinâmico, que é gratuito em parceria com a Cressol", dita com o Pix pago na tela; o `fiel_video.py` liga tudo da
+  Cresol sozinho quando a fala 7 tem "Cressol"; o vídeo foi de 58,5 para ~64 s). Na tela: a etiqueta "Pix dinâmico
+  gratuito" + a logo num cartãozinho branco (`{cresol}` no fim do rótulo; pulsa quando a voz diz "Cresol"), e
+  "Em parceria com" + a logo em cores (`parceria()`) embaixo da abertura do Fiel Online e embaixo das etiquetas do
+  encerramento. **Tela de aprovação**: o usuário pediu para trocar "Dízimo indisponível" ("prejudica nossa marca")
+  por algo como "Aguardando confirmação": `fiel_aprovacao.py` refaz `aprovacao.png` a partir de
+  `aprovacao_original.png` (relógio azul no lugar do triângulo, título em Montserrat SemiBold; o texto de baixo fica).
+  Capa: `capa()`, `--thumb` e `--capa` (fundo claro, "Contribuir ficou mais fácil", celular com a página da paróquia).
 - `curia_marca.py`: a marca Cúria Online (logo vertical nova, abertura, selo e bordão; monta as máscaras).
 - `escala_video.py`: **informativo do Cúria Online sem produto** (30/11/2026): o fim da escala 6x1 (EC nº 141/2026)
   na paróquia, a partir do Word de perguntas e respostas do usuário (18 perguntas agrupadas em 10 cenas, ~1min48).
