@@ -30,6 +30,9 @@ Uso:
   python zap_video.py --imagens prints_zap --vo narracao_zap --stills 3,12.5 --dir PASTA
   python zap_video.py ... --thumb capa.png   só a capa (miniatura)
   python zap_video.py ... --capa             o 1º quadro do vídeo é a capa
+  python zap_video.py ... --cresol           versão Cresol (seção "Estilo Cresol" do SKILL.md): laranja da Cresol do
+                                             logo do Zap até o encerramento da Cúria, logo do Zap e textos em branco,
+                                             pílulas verdes, etiquetas brancas, "Em parceria com" + Cresol em branco
   python zap_video.py ... --vertical      versão vertical (1080x1920, Reels): texto em cima, celular embaixo no meio e
                                           o selo no canto de cima (mesma narração e mesma trilha)
 """
@@ -70,7 +73,9 @@ P.update({k: _hex(v) for k, v in dict(
     z_blue2="#24609E", z_violet="#7C5CC4", z_violet2="#5B3FA6", z_red="#E5493A", z_gold="#F5B23D",
     z_lhi="#FFFFFF", z_llo="#E3E9F4", z_lline="#DCE3EF", z_metal="#D3D7DD", z_metal2="#8F959F",
     g_body="#C4C9D1", g_body2="#9EA6B2", g_screen="#EDF0F4", g_bar="#B7BEC9", g_line="#D5DAE1", g_text="#8E97A5",
+    m_hi="#F9A04A", m_lo="#D45F0C", m_clara="#FFF1E2", m_cresol="#F4831F", m_cresolg="#035D45", m_cresolg2="#03795A",
 ).items()})
+CREME = (1.0, 0.95, 0.86)      # brilho e anéis claros sobre o laranja da Cresol
 
 LEAD_A = 1.85                 # "Cúria Online apresenta": a onda revela "CURIA" quando ele é dito
 GAP_A = 0.35                  # da abertura à 1ª fala
@@ -213,8 +218,8 @@ def load_assets(img_dir, vo_dir):
         ZS[n] = surf_a8(a)
 
     GRAD_N = cairo.RadialGradient(W * 0.5, H * 0.34, 60, W * 0.5, H * 0.34, 1400)
-    GRAD_N.add_color_stop_rgb(0, *P["z_hi"])
-    GRAD_N.add_color_stop_rgb(1, *P["z_lo"])
+    GRAD_N.add_color_stop_rgb(0, *P["m_hi" if CRESOL else "z_hi"])
+    GRAD_N.add_color_stop_rgb(1, *P["m_lo" if CRESOL else "z_lo"])
     GRAD_L = cairo.RadialGradient(W * 0.42, H * 0.42, 60, W * 0.42, H * 0.42, 1300)
     GRAD_L.add_color_stop_rgb(0, *P["z_lhi"])
     GRAD_L.add_color_stop_rgb(1, *P["z_llo"])
@@ -259,6 +264,29 @@ def load_assets(img_dir, vo_dir):
 
 CHICLETE = ["só", "o", "cúria", "zap", "dá", "a", "identidade", "visual", "da", "sua", "paróquia"]
 CAPA = False      # --capa: o 1º quadro do vídeo é a capa (a miniatura que WhatsApp e redes mostram)
+# --cresol: ligado só pelo main/_init deste script (eventos_video e escala_video importam este módulo e têm o seu
+# próprio --cresol; aqui ele não pode ser lido do sys.argv na importação)
+CRESOL = False
+LAR_D = 0.7       # duração dos círculos que abrem o laranja (no logo do Zap) e, no fim, o claro (no logo da Cúria)
+
+
+def liga_cresol():
+    global CRESOL, ZNAVY, ZOURO, ZESTRELA
+    CRESOL = True
+    ZNAVY = ZOURO = (1.0, 1.0, 1.0)     # no laranja, o logo do Cúria Zap sai todo branco
+    ZESTRELA = P["m_cresol"]            # e a estrela em laranja, como um recorte (toda branca, o símbolo vira uma bola)
+
+
+def tinta():        # texto principal: marinho no claro, branco no laranja
+    return "white" if CRESOL else "z_ink"
+
+
+def tinta2():       # destaque: laranja no claro, creme no laranja
+    return "m_clara" if CRESOL else "z_orange2"
+
+
+def traco():        # traço embaixo das frases
+    return "m_clara" if CRESOL else "z_orange"
 
 
 # ───────────────────────────── geometria ─────────────────────────────
@@ -743,6 +771,7 @@ def iphone(c, t, pose):
 
 # ───────────────────────────── logo do Cúria Zap ─────────────────────────────
 ZNAVY, ZOURO = cm.NAVY, cm.LARANJA
+ZESTRELA = (1.0, 1.0, 1.0)
 
 
 def zmask(c, nome, rgb, a=1.0):
@@ -772,7 +801,7 @@ def zap_logo(c, x, y, s, t, t0, a=1.0, pontos=True):
         al = min(1.0, ps * 2.5)
         zmask(c, "anel_ouro", ZOURO, al)
         zmask(c, "anel_navy", ZNAVY, al)
-        zmask(c, "estrela", (1, 1, 1), al)
+        zmask(c, "estrela", ZESTRELA, al)
         zmask(c, "navy", ZNAVY, al)
         zmask(c, "ouro", ZOURO, al)
         c.restore()
@@ -848,10 +877,12 @@ def integracao(c, t, pose):
     # título
     c.push_group()
     if VERT:
-        pill(c, TX_V, TOPO_TX, "INTEGRAÇÃO", "z_blue", "z_blue2", t, t0, size=24)
+        pill(c, TX_V, TOPO_TX, "INTEGRAÇÃO", *(("m_cresolg", "m_cresolg2") if CRESOL else ("z_blue", "z_blue2")), t, t0,
+             size=24)
         head_lines(c, ["Integrado ao", "Cúria Online"], TX_V, TOPO_TX + 49 + 34 + 56, 70, 82, "white", t, t0 + 0.1)
     else:
-        pill(c, 760, 70, "INTEGRAÇÃO", "z_blue", "z_blue2", t, t0, size=22)
+        pill(c, 760, 70, "INTEGRAÇÃO", *(("m_cresolg", "m_cresolg2") if CRESOL else ("z_blue", "z_blue2")), t, t0,
+             size=22)
         head_lines(c, ["Integrado ao Cúria Online"], 760, 176, 56, 66, "white", t, t0 + 0.1)
     c.pop_group_to_source()
     c.paint_with_alpha(a)
@@ -888,12 +919,12 @@ def integracao(c, t, pose):
             u = (t * 0.75 * rapido + j / 3) % 1
             x, y = pt(u * um)
             c.arc(x, y, 9, 0, TAU)
-            col(c, "z_green", la * math.sin(PI * u))
+            col(c, "m_cresolg" if CRESOL else "z_green", la * math.sin(PI * u))
             c.fill()
             u = 1 - (t * 0.75 * rapido + j / 3 + 0.17) % 1
             x, y = pt(u * um)
             c.arc(x, y, 7, 0, TAU)
-            col(c, "z_orange", la * math.sin(PI * u))
+            col(c, "white" if CRESOL else "z_orange", la * math.sin(PI * u))
             c.fill()
         # selo de sincronização no meio
         bx, by = pt(0.5)
@@ -945,7 +976,7 @@ def integracao(c, t, pose):
     c.push_group()
     for k, (tc, ic, lab, cc) in enumerate(itens):
         src = flat_to_video(phone_pose(tc), FW * 0.5, FH * 0.5)
-        chip(c, ccx + cw / 2 + 40, ccy - 100 + k * 100, lab, ic, cc, t, tc, size=27, src=src, h=68)
+        chip(c, ccx + cw / 2 + 40, ccy - 100 + k * 100, lab, ic, cc, t, tc, size=27, src=src, h=68, light=CRESOL)
     c.pop_group_to_source()
     c.paint_with_alpha(a)
 
@@ -963,9 +994,52 @@ def glow_rgb(c, x, y, r, rgb_, a):
     c.paint()
 
 
+def lar_ini():
+    return K["zap_in"] - 0.25
+
+
+def escuro_now(t):
+    """Fundo escuro (marinho) ou, na versão Cresol, laranja: do logo do Zap até o encerramento da Cúria."""
+    return lar_ini() <= t < K["fim"] if CRESOL else navy_now(t)
+
+
 def bg(c, t, pose):
+    if not CRESOL:
+        bg_cor(c, t, pose, navy_now(t))
+        return
+    t0, t1 = lar_ini(), K["fim"]
+    R = math.hypot(W, H) * 1.05
+    zw, zh = ZGEO["tamanho"]
+    _, h = cm.GEO["tamanho"]
+    if t0 <= t < t0 + LAR_D:       # o laranja se abre em círculo a partir do logo do Zap
+        bg_cor(c, t, pose, False)
+        c.save()
+        c.arc(W / 2, ZL_Y + zh * ZL_S * 0.45, max(1.0, R * io3(prog(t, t0, t0 + LAR_D))), 0, TAU)
+        c.clip()
+        bg_cor(c, t, pose, True)
+        c.restore()
+    elif t1 <= t < t1 + LAR_D:     # e o claro volta em círculo a partir do logo da Cúria
+        bg_cor(c, t, pose, True)
+        c.save()
+        c.arc(W / 2, CL_FIM_TOPO + h * CL_FIM_S / 2, max(1.0, R * io3(prog(t, t1, t1 + LAR_D))), 0, TAU)
+        c.clip()
+        bg_cor(c, t, pose, False)
+        c.restore()
+    else:
+        bg_cor(c, t, pose, t0 <= t < t1)
+
+
+def bg_cor(c, t, pose, escuro):
     off = (t * 14) % cv.DOT_SP
-    if navy_now(t):
+    if escuro and CRESOL:
+        c.set_source(GRAD_N)
+        c.paint()
+        gx, gy = (W * 0.2, H * 0.3) if VERT else (300, 950)
+        glow(c, gx + 60 * math.cos(t * 0.19), gy + 40 * math.sin(t * 0.23), 700, "white", 0.08)
+        glow_rgb(c, pose[0], pose[1] - 60, 780, P["m_hi"], 0.45)
+        c.set_source_surface(DOTS_N, -cv.DOT_SP + off, -cv.DOT_SP + off * 0.5)
+        c.mask(DOT_MASK)
+    elif escuro:
         c.set_source(GRAD_N)
         c.paint()
         gx, gy = (W * 0.2, H * 0.3) if VERT else (300, 950)
@@ -988,7 +1062,7 @@ def rings(c, t, pose):
     x, y, s, _ = pose
     if y > H + 500:
         return
-    rgb_ = keyed(t, GLOWS) if navy_now(t) else P["z_orange"]
+    rgb_ = CREME if CRESOL else (keyed(t, GLOWS) if navy_now(t) else P["z_orange"])
     al = 0.42 if navy_now(t) else 0.5 * (1 - prog(t, K["fim"], K["fim"] + 0.45))
     if al <= MIN_P:
         return
@@ -1191,8 +1265,9 @@ def chip_parceria(c, x, y, t, t0, h=72, size=27, light=False):
     c.restore()
 
 
-def parceria(c, x, y, t, t0, size=32, lh=62, a=1.0, align="c"):
-    """"Em parceria com" + a logo da Cresol (como no Cúria Festa); y = meio da linha; align "c" (x = centro) ou "l"."""
+def parceria(c, x, y, t, t0, size=32, lh=62, a=1.0, align="c", escuro=False):
+    """"Em parceria com" + a logo da Cresol (como no Cúria Festa); y = meio da linha; align "c" (x = centro) ou "l".
+    escuro: sobre o laranja da Cresol (texto creme e logo branca)."""
     p = prog(t, t0, t0 + 0.5)
     if p <= MIN_P or a <= MIN_P:
         return
@@ -1202,8 +1277,8 @@ def parceria(c, x, y, t, t0, size=32, lh=62, a=1.0, align="c"):
     x0 = x - (tw + 20 + lw) / 2 if align == "c" else x
     c.save()
     c.translate(0, 16 * (1 - out3(p)))
-    text(c, "Em parceria com", x0, y + size * 0.36, "z_sub", out3(p) * a)
-    crl.horizontal(c, x0 + tw + 20, y - lh / 2, lh, "cor", out3(p) * a)
+    text(c, "Em parceria com", x0, y + size * 0.36, "m_clara" if escuro else "z_sub", out3(p) * a)
+    crl.horizontal(c, x0 + tw + 20, y - lh / 2, lh, "branco" if escuro else "cor", out3(p) * a)
     c.restore()
 
 
@@ -1244,14 +1319,17 @@ def sections(c, t):
             assert top + block <= V_TOPO - 30, f"o texto ({s['tag']}) chega no celular: {top + block:.0f}"
         c.push_group()
         c.translate((-60 if s["side"] == "L" or VERT else 60) * prog(t, t1 - 0.25, t1), 0)
-        pill(c, tx, top, s["tag"], s["g"][0], s["g"][1], t, t0, size=24)
+        g_ = ("m_cresolg", "m_cresolg2") if CRESOL else s["g"]
+        pill(c, tx, top, s["tag"], g_[0], g_[1], t, t0, size=24)
         head_lines(c, s["head"], tx, top + 49 + 34 + size * 0.8, size, size * 1.18, "white", t, t0 + 0.1)
         y = top + 49 + 34 + alt + 46 + 36
         for k, (tc, ic, label, icol, r) in enumerate(s["chips"]):
             if ic == "parceria":
-                chip_parceria(c, tx, y + k * slot, t, tc)
+                chip_parceria(c, tx, y + k * slot, t, tc, light=CRESOL)
+            elif CRESOL and ic == "cresol":     # a logo já vem na etiqueta "Em parceria com": não repetir o símbolo
+                chip(c, tx, y + k * slot, label, "pix", "m_cresolg", t, tc, src=chip_src(r, tc), light=True)
             else:
-                chip(c, tx, y + k * slot, label, ic, icol, t, tc, src=chip_src(r, tc))
+                chip(c, tx, y + k * slot, label, ic, icol, t, tc, src=chip_src(r, tc), light=CRESOL)
         c.pop_group_to_source()
         c.paint_with_alpha(a)
 
@@ -1403,14 +1481,14 @@ def intro(c, t):
     zap_logo(c, x, y, s, t, f0)
     zap_brilho(c, x, y, s, prog(t, f0 + 1.3, f0 + 2.0))
     frase_chiclete(c, t)
-    parceria(c, W / 2, PAR_Y, t, K["par_ini"], size=PAR_S, lh=PAR_LH)
+    parceria(c, W / 2, PAR_Y, t, K["par_ini"], size=PAR_S, lh=PAR_LH, escuro=CRESOL)
 
 
 def frase_chiclete(c, t):
     """"Só o Cúria Zap dá a identidade visual da sua paróquia", palavra por palavra, com um traço laranja no fim."""
     w_ = FALAS[0]["palavras"]
     rot = ["Só", "o", "Cúria", "Zap", "dá", "a", "identidade", "visual", "da", "sua", "paróquia"]
-    it = [(s_, M[0] + w_[j]["ini"], "z_ink" if j < 6 else "z_orange2", True) for j, s_ in enumerate(rot)]
+    it = [(s_, M[0] + w_[j]["ini"], tinta() if j < 6 else tinta2(), True) for j, s_ in enumerate(rot)]
     linhas = (it[:6], it[6:]) if not VERT else (it[:6], it[6:8], it[8:])
     for ln, y in zip(linhas, FR_Y):
         synced_words(c, ln, W / 2, y, FR_SIZE, t)
@@ -1419,7 +1497,7 @@ def frase_chiclete(c, t):
         L = 300 * out3(q)
         c.move_to(W / 2 - L, FR_Y[-1] + 48)
         c.line_to(W / 2 + L, FR_Y[-1] + 48)
-        col(c, "z_orange", 0.9)
+        col(c, traco(), 0.9)
         c.set_line_width(4)
         c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.stroke()
@@ -1441,11 +1519,10 @@ def outro(c, t):
     lx, ly = COL_X - zw * s / 2, FIM_LY
     zap_logo(c, lx, ly, s, t, K["sw2"] + 0.05, pontos=True)
     zap_brilho(c, lx, ly, s, prog(t, M[5] + w_[3]["ini"], M[5] + w_[3]["ini"] + 0.8))
-    it = [(s_, M[5] + w_[j]["ini"], "z_ink", True) for j, s_ in enumerate(
+    it = [(s_, M[5] + w_[j]["ini"], tinta(), True) for j, s_ in enumerate(
         ["Só", "no", "Cúria", "Zap,", "o", "atendimento", "tem"])]
     it2 = [(s_, M[5] + w_[7 + j]["ini"], cc, True) for j, (s_, cc) in enumerate(
-        [("a", "z_ink"), ("identidade", "z_orange2"), ("da", "z_orange2"), ("sua", "z_orange2"),
-         ("paróquia", "z_orange2")])]
+        [("a", tinta()), ("identidade", tinta2()), ("da", tinta2()), ("sua", tinta2()), ("paróquia", tinta2())])]
     linhas = (it[:4], it[4:], it2) if VERT else (it, it2)    # no vertical, três linhas entre o logo e o celular
     for ln, y in zip(linhas, FIM_Y):
         synced_words(c, ln, COL_X, y, FIM_SIZE, t)
@@ -1455,11 +1532,11 @@ def outro(c, t):
         L = 260 * out3(q)
         c.move_to(COL_X - L, y_tr)
         c.line_to(COL_X + L, y_tr)
-        col(c, "z_orange", 0.9)
+        col(c, traco(), 0.9)
         c.set_line_width(4)
         c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.stroke()
-    parceria(c, COL_X, FIM_PAR, t, M[5] + w_[-1]["fim"] + 0.05)
+    parceria(c, COL_X, FIM_PAR, t, M[5] + w_[-1]["fim"] + 0.05, escuro=CRESOL)
     c.pop_group_to_source()
     c.paint_with_alpha(1 - sai)
 
@@ -1467,7 +1544,12 @@ def outro(c, t):
 def capa(c):
     """Capa do vídeo (miniatura): fundo claro, o logo do Cúria Zap, a frase chiclete em letras grandes, a etiqueta
     "Pix dinâmico gratuito" com o símbolo da Cresol, "Em parceria com" + Cresol e o celular direto no fundo, com o
-    contato da paróquia em destaque. 16:9: texto à esquerda e celular à direita; 9:16: empilhado."""
+    contato da paróquia em destaque. 16:9: texto à esquerda e celular à direita; 9:16: empilhado.
+    Na versão Cresol: fundo laranja, logo branca, pílula verde, título branco e creme, "Em parceria com" + Cresol
+    branca e o celular sobre um brilho m_hi, com arcos creme que somem antes dos textos."""
+    if CRESOL:
+        capa_cresol(c)
+        return
     c.set_source(GRAD_L)
     c.paint()
     if VERT:
@@ -1499,6 +1581,47 @@ def capa(c):
     iphone(c, t_c, pose)
 
 
+def capa_cresol(c):
+    c.set_source(GRAD_N)
+    c.paint()
+    glow(c, W * (0.3 if VERT else 0.28), H * 0.3, 900, "white", 0.08)
+    c.set_source_surface(DOTS_N, -cv.DOT_SP, -cv.DOT_SP)
+    c.mask(DOT_MASK)
+    if VERT:
+        lg, pl, x0, ys, maxw, chip_y, par_y = (84, 96, 0.5), (92, 452), 86, (620, 722, 824), 910, 930, 1040
+        pose = pose_on(FW / 2, FH / 2, 0.44, W / 2, 1540)
+        pose = (pose[0], pose[1], pose[2], 0.04)
+        arco = cairo.LinearGradient(0, 1130, 0, 1300)
+    else:
+        lg, pl, x0, ys, maxw, chip_y, par_y = (100, 54, 0.46), (108, 392), 100, (556, 660, 764), 1000, 866, 976
+        pose = (1430, 548, 0.53, 0.04)
+        arco = cairo.LinearGradient(1080, 0, 1250, 0)
+    zap_logo(c, lg[0], lg[1], lg[2], 1000.0, 0.0)
+    pill(c, pl[0], pl[1], "ATENDIMENTO NO WHATSAPP", "m_cresolg", "m_cresolg2", 1000.0, 0.0, size=30 if VERT else 28)
+    linhas = (("Só o Cúria Zap dá", "white"), ("a identidade visual", "m_clara"), ("da sua paróquia", "m_clara"))
+    font(c, 100, bold=True)
+    fs = min(100.0, 100.0 * maxw / max(adv(c, a) for a, _ in linhas))
+    font(c, fs, bold=True)
+    for (txt_, cor_), y_ in zip(linhas, ys):
+        text(c, txt_, x0, y_, cor_)
+    chip(c, x0 + 4, chip_y, "Pix dinâmico gratuito", "pix", "m_cresolg", 1000.0, 0.0, size=31, light=True, h=74)
+    parceria(c, x0 + 8, par_y, 1000.0, 0.0, size=34, lh=66, align="l", escuro=True)
+    # o celular direto no laranja, com um brilho e arcos creme que somem antes dos textos
+    glow_rgb(c, pose[0], pose[1] - 40, 620, P["m_hi"], 0.5)
+    base = 600 * pose[2] / 0.5
+    for k, (rr, a0, seg_, lw) in enumerate(((1.0, 3.6, 2.2, 3.0), (1.13, 0.4, 1.4, 2.0), (1.27, 2.2, 0.9, 1.4))):
+        g = cairo.LinearGradient(*arco.get_linear_points())
+        g.add_color_stop_rgba(0, *CREME, 0)
+        g.add_color_stop_rgba(1, *CREME, 0.5 * (1 - 0.22 * k))
+        for j_ in range(2):
+            c.arc(pose[0], pose[1], base * rr, a0 + j_ * PI, a0 + j_ * PI + seg_)
+            c.set_source(g)
+            c.set_line_width(lw)
+            c.set_line_cap(cairo.LINE_CAP_ROUND)
+            c.stroke()
+    iphone(c, K["contato"] + 0.6, pose)
+
+
 def frame(c, t):
     c.new_path()
     if CAPA and t < 0.5 / FPS:
@@ -1506,7 +1629,7 @@ def frame(c, t):
         return
     pose = phone_pose(t)
     bg(c, t, pose)
-    if navy_now(t) or t >= K["sw2"]:
+    if escuro_now(t) or t >= K["sw2"]:
         rings(c, t, pose)
     intro(c, t)
     integracao(c, t, pose)
@@ -1514,8 +1637,12 @@ def frame(c, t):
     sections(c, t)
     outro(c, t)
     final(c, t)
-    sweep(c, t, K["sw1"], 1, ("z_orange", "z_navy2", "z_hi"))
-    sweep(c, t, K["sw2"], -1, ("z_navy2", "z_orange", "white"))
+    if CRESOL:   # faixas em verde e laranja (nunca terminam em branco no meio do vídeo)
+        sweep(c, t, K["sw1"], 1, ("m_cresolg", "m_cresol", "m_hi"))
+        sweep(c, t, K["sw2"], -1, ("m_cresolg", "m_cresol", "m_hi"))
+    else:
+        sweep(c, t, K["sw1"], 1, ("z_orange", "z_navy2", "z_hi"))
+        sweep(c, t, K["sw2"], -1, ("z_navy2", "z_orange", "white"))
     selo_curia(c, t)
 
 
@@ -1811,9 +1938,11 @@ def synth_audio(vo_dir, out_wav):
 
 
 # ───────────────────────────── saída ─────────────────────────────
-def _init(img_dir, vo_dir, capa_=False):
+def _init(img_dir, vo_dir, capa_=False, cresol_=False):
     global CAPA
     CAPA = capa_
+    if cresol_:
+        liga_cresol()
     load_assets(img_dir, vo_dir)
 
 
@@ -1863,9 +1992,12 @@ def main():
     ap.add_argument("--vertical", action="store_true", help="1080x1920 (lido antes dos imports)")
     ap.add_argument("--capa", action="store_true", help="o 1º quadro do vídeo é a capa")
     ap.add_argument("--thumb", default="", help="só grava a capa neste PNG")
+    ap.add_argument("--cresol", action="store_true", help="versão Cresol (fundo laranja da Cresol)")
     args = ap.parse_args()
     global CAPA
     CAPA = args.capa
+    if args.cresol:
+        liga_cresol()
     load_assets(args.imagens, args.vo)
     if args.thumb:
         surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
@@ -1899,7 +2031,7 @@ def main():
     nw = max(1, args.workers)
     bounds = [round(NF * i / nw) for i in range(nw + 1)]
     jobs = [(i, bounds[i], bounds[i + 1], os.path.join(tmp, f"parte_{i}.mp4")) for i in range(nw)]
-    with Pool(nw, initializer=_init, initargs=(args.imagens, args.vo, args.capa)) as pool:
+    with Pool(nw, initializer=_init, initargs=(args.imagens, args.vo, args.capa, args.cresol)) as pool:
         codes = pool.map(_chunk, jobs)
     if any(codes):
         sys.exit("falha ao renderizar partes:\n" + "\n".join(str(x) for x in codes if x))

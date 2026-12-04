@@ -219,7 +219,7 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   final, pra ficar chiclete"; Pix sempre ligado à Cresol; "adicionar a parceria no começo e fim também"; capa; "deixa
   o final mostrando 1,5 segundos mais tempo pro pessoal conseguir ler" (`GAP_F` 0,45 → 1,95 e `K["fim"]` =
   `FIM["T"] - 0.33`); "não é pra fazer com fundo laranja ainda" (o "Estilo Cresol" não vale aqui: fundo claro e
-  marinho de sempre). Falas 2, 3 e 5 novas (as outras iguais; copie `narracao_zap` e gere com `--so 2,3,5`):
+  marinho de sempre; depois ele pediu a versão Cresol, abaixo). Falas 2, 3 e 5 novas (as outras iguais; copie `narracao_zap` e gere com `--so 2,3,5`):
   - "Só o Cúria Zap dá a identidade visual da sua paróquia." (com "dá", como o usuário escreveu: ele recusou o "tem",
     que ecoava a frase do fim). Cena: o logo do Zap sobe (`zap_sobe`) e a frase entra embaixo palavra por palavra
     (`frase_chiclete`, "identidade visual da sua paróquia" em laranja, traço no fim), com "Em parceria com" + logo da
@@ -238,6 +238,19 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   - Entrega: `Apresentações\Horizontal\curia-zap-apresentacao.mp4` e
     `Apresentações\Vertical\curia-zap-apresentacao-vertical.mp4` (cada um com `-capa.jpg`), na pasta do projeto
     (`Documents\e\Curia Zap`); a versão anterior em `Versões antigas\`.
+- **Versão Cresol** (`--cresol`, 04/12/2026, "agora faz a versão com fundo laranja da Cresol"): a 4ª versão no
+  Estilo Cresol, com a mesma narração (`narracao_zap4`) e os mesmos tempos. O laranja (`m_hi` → `m_lo`) abre em círculo
+  no logo do Zap (`zap_in` − 0,25 s, `LAR_D` 0,7 s) e vai até o encerramento da Cúria (`fim`), quando o claro volta em
+  círculo a partir da logo da Cúria (`bg`/`bg_cor`/`escuro_now`). O logo do Zap sai branco (`liga_cresol`), com a
+  **estrela em laranja** `m_cresol` (toda branca, o símbolo vira uma bola); a frase chiclete e a do fim em branco e
+  creme `m_clara`; pílulas verdes; etiquetas brancas; "Em parceria com" + Cresol branca (`parceria(..., escuro=True)`)
+  na abertura e no fim do Zap (no bordão da Cúria, que é claro, fica em cores). Na seção do Pix a etiqueta "Pix
+  dinâmico gratuito" leva o ícone do Pix em verde, porque a etiqueta "Em parceria com" + logo já está no quadro.
+  Faixas verde/laranja; anéis e brilhos creme; na integração, os pontos da linha em verde e branco. Capa própria
+  (`capa_cresol`): laranja, logo branca, pílula verde, título branco e creme, etiqueta, parceria branca e o celular
+  sobre um brilho `m_hi` com arcos creme. `CRESOL` só é ligado pelo `main`/`_init` (o `eventos_video` importa este
+  módulo e tem o seu próprio `--cresol`). Entregas: `Apresentações\Horizontal\curia-zap-apresentacao-cresol.mp4` e
+  `Apresentações\Vertical\curia-zap-apresentacao-cresol-vertical.mp4` (cada um com `-capa.jpg`).
 - Contato: `base/zap/contato.png` é o print do usuário (447x79, WhatsApp no computador) com a foto e o nome.
   `zap_telas.py --foto contato.png` troca o avatar (círculo do print ampliado para o do WhatsApp, 51 px) e o nome
   (Arial, a mais parecida com a Roboto entre as fontes instaladas; 20 px estreitado para caber até os três pontinhos).
