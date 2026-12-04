@@ -234,15 +234,19 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   - Fim: "Em parceria com" + Cresol embaixo da frase do Zap e embaixo do bordão da Cúria.
   - Capa (`capa`, `--thumb`/`--capa`): fundo claro, logo do Zap, pílula "ATENDIMENTO NO WHATSAPP", a frase chiclete
     grande, etiqueta "Pix dinâmico gratuito" (símbolo da Cresol), "Em parceria com" + Cresol e o celular direto no
-    fundo com o contato em destaque. `--imagens` precisa de `cresol.svg` (de `base/marca/`).
+    fundo com o contato em destaque. `--imagens` precisa de `cresol.svg` (de `base/marca/`) e, com `--cresol`, de
+  `zap_branca.png` (de `base/zap/`).
   - Entrega: `Apresentações\Horizontal\curia-zap-apresentacao.mp4` e
     `Apresentações\Vertical\curia-zap-apresentacao-vertical.mp4` (cada um com `-capa.jpg`), na pasta do projeto
     (`Documents\e\Curia Zap`); a versão anterior em `Versões antigas\`.
 - **Versão Cresol** (`--cresol`, 04/12/2026, "agora faz a versão com fundo laranja da Cresol"): a 4ª versão no
   Estilo Cresol, com a mesma narração (`narracao_zap4`) e os mesmos tempos. O laranja (`m_hi` → `m_lo`) abre em círculo
   no logo do Zap (`zap_in` − 0,25 s, `LAR_D` 0,7 s) e vai até o encerramento da Cúria (`fim`), quando o claro volta em
-  círculo a partir da logo da Cúria (`bg`/`bg_cor`/`escuro_now`). O logo do Zap sai branco (`liga_cresol`), com a
-  **estrela em laranja** `m_cresol` (toda branca, o símbolo vira uma bola); a frase chiclete e a do fim em branco e
+  círculo a partir da logo da Cúria (`bg`/`bg_cor`/`escuro_now`). No laranja entra a **logo branca oficial do Zap**
+  (`base/zap/zap_branca.png`, do usuário, 2374x1149, com "Chat de Autoatendimento" e os dois balões vazados): ela tem
+  o mesmo desenho da colorida, então reduzida a 1272x616 cai no quadro do `ZGEO`, e cada pixel vai para a parte da
+  colorida mais próxima (`carrega_zap_branca`), para ela se montar igual (`zap_logo_branca`). Recusadas: a colorida
+  pintada de branco ("distorcida") e uma branca sem o subtítulo ("essa logo na real"). A frase chiclete e a do fim em branco e
   creme `m_clara`; pílulas verdes; etiquetas brancas; "Em parceria com" + Cresol branca (`parceria(..., escuro=True)`)
   na abertura e no fim do Zap (no bordão da Cúria, que é claro, fica em cores). Na seção do Pix a etiqueta "Pix
   dinâmico gratuito" leva o ícone do Pix em verde, porque a etiqueta "Em parceria com" + logo já está no quadro.

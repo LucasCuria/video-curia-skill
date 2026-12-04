@@ -216,6 +216,8 @@ def load_assets(img_dir, vo_dir):
             for px, py, pr in ZGEO["pontos"]:
                 a[np.hypot(xx - px, yy - py) < pr + 3] = 0
         ZS[n] = surf_a8(a)
+    if CRESOL:                        # logo branca oficial (precisa do ZGEO e das partes do colorido)
+        carrega_zap_branca(os.path.join(img_dir, "zap_branca.png"), img_dir)
 
     GRAD_N = cairo.RadialGradient(W * 0.5, H * 0.34, 60, W * 0.5, H * 0.34, 1400)
     GRAD_N.add_color_stop_rgb(0, *P["m_hi" if CRESOL else "z_hi"])
@@ -271,10 +273,9 @@ LAR_D = 0.7       # duração dos círculos que abrem o laranja (no logo do Zap)
 
 
 def liga_cresol():
-    global CRESOL, ZNAVY, ZOURO, ZESTRELA
+    global CRESOL, ZNAVY, ZOURO
     CRESOL = True
-    ZNAVY = ZOURO = (1.0, 1.0, 1.0)     # no laranja, o logo do Cúria Zap sai todo branco
-    ZESTRELA = P["m_cresol"]            # e a estrela em laranja, como um recorte (toda branca, o símbolo vira uma bola)
+    ZNAVY = ZOURO = (1.0, 1.0, 1.0)     # (o logo do Zap no laranja é a logo branca oficial: zap_logo_branca)
 
 
 def tinta():        # texto principal: marinho no claro, branco no laranja
@@ -771,7 +772,97 @@ def iphone(c, t, pose):
 
 # ───────────────────────────── logo do Cúria Zap ─────────────────────────────
 ZNAVY, ZOURO = cm.NAVY, cm.LARANJA
-ZESTRELA = (1.0, 1.0, 1.0)
+# logo branca oficial do Cúria Zap (do usuário, 2374x1149, com os dois balões vazados e "Chat de Autoatendimento"):
+# na versão Cresol ela entra no lugar do logo colorido. Tem o mesmo desenho do colorido: reduzida para 1272x616 cai em
+# cima do quadro do ZGEO, e cada pixel vai para a parte do colorido mais próxima (símbolo, curia, zap, os dois balões e
+# o subtítulo), para ela se montar igual.
+ZB = {}
+ZB_GRUPOS = {"simbolo": ("anel_ouro", "anel_navy", "estrela", "navy", "ouro"), "curia": ("curia",), "zap": ("zap",),
+             "balao_o": ("balao_o",), "balao_n": ("balao_n",), "sub": ("sub",)}
+
+
+def carrega_zap_branca(path, img_dir):
+    from scipy import ndimage
+    im = Image.open(path).convert("RGBA")
+    assert abs(im.width / im.height - 1272 / 616) < 0.01, f"logo branca do Zap com outra proporção: {im.size}"
+    a = np.asarray(im.resize((1272, 616), Image.LANCZOS))[..., 3].astype(np.float32)
+    ms = {}
+    for g, ns in ZB_GRUPOS.items():
+        m = np.zeros((616, 1272), bool)
+        for n in ns:
+            m |= np.asarray(Image.open(os.path.join(img_dir, f"zs_{n}.png")).convert("L")) > 40
+        ms[g] = m
+    ms["balao_o"] &= ~ms["balao_n"]          # o balão marinho fica por cima do laranja
+    nomes = list(ms)
+    lab = np.stack([ndimage.distance_transform_edt(~ms[n]) for n in nomes]).argmin(0)
+    yy, xx = np.mgrid[0:616, 0:1272]
+    for i, n in enumerate(nomes):
+        q = np.where(lab == i, a, 0)
+        if n == "balao_n":                   # sem os três pontos: eles são desenhados à parte, "digitando"
+            for px, py, pr in ZGEO["pontos"]:
+                q[np.hypot(xx - px, yy - py) < pr + 3] = 0
+        ZB[n] = surf_a8(q.astype(np.uint8))
+
+
+def zap_logo_branca(c, x, y, s, t, t0, a=1.0, pontos=True):
+    """A logo branca do Zap montada como a colorida: o símbolo cresce girando, "curia" e "zap" entram da esquerda, os
+    balões saltam (o dos textos e depois o dos três pontos digitando) e "Chat de Autoatendimento" sobe."""
+    if a <= MIN_P or t < t0:
+        return
+    G = ZGEO
+    c.save()
+    c.translate(x, y)
+    c.scale(s, s)
+    c.push_group()
+
+    def mb(nome, al):
+        if al > MIN_P:
+            c.set_source_rgba(1, 1, 1, al)
+            c.mask_surface(ZB[nome], 0, 0)
+
+    cx, cy = G["centro"]
+    ps = prog(t, t0, t0 + 0.55)
+    if ps > MIN_P:
+        k = oback(ps, 1.6)
+        c.save()
+        cm.em_volta(c, cx, cy + 120, max(k, 0.01), -0.5 * (1 - min(k, 1.0)))
+        mb("simbolo", min(1.0, ps * 2.5))
+        c.restore()
+    for nome, d0, d1 in (("curia", 0.12, 0.6), ("zap", 0.3, 0.75)):
+        p = out3(prog(t, t0 + d0, t0 + d1))
+        if p > MIN_P:
+            x0, y0, x1, y1 = G[f"zs_{nome}"]
+            c.save()
+            c.rectangle(x0 - 10, y0 - 10, (x1 - x0 + 20) * p, y1 - y0 + 20)
+            c.clip()
+            c.translate(-40 * (1 - p), 0)
+            mb(nome, min(1.0, p * 1.4))
+            c.restore()
+    for nome, d0, piv in (("balao_o", 0.5, (1000, 445)), ("balao_n", 0.64, (1135, 515))):
+        p = prog(t, t0 + d0, t0 + d0 + 0.45)
+        if p > MIN_P:
+            k = oback(p, 2.0)
+            al = min(1.0, p * 3)
+            c.save()
+            cm.em_volta(c, piv[0], piv[1], max(k, 0.01))
+            mb(nome, al)
+            if nome == "balao_n":
+                for i, (px, py, pr) in enumerate(G["pontos"]):
+                    fase = (t - (t0 + 0.95) - i * 0.14) / 0.42
+                    pulo = bump(fase % 1.0) if pontos and fase > 0 and t < t0 + 3.2 else 0.0
+                    c.arc(px, py - 11 * pulo, pr - 0.6, 0, TAU)
+                    c.set_source_rgba(1, 1, 1, al)
+                    c.fill()
+            c.restore()
+    p = out3(prog(t, t0 + 0.78, t0 + 1.25))
+    if p > MIN_P:
+        c.save()
+        c.translate(0, 26 * (1 - p))
+        mb("sub", p)
+        c.restore()
+    c.pop_group_to_source()
+    c.paint_with_alpha(a)
+    c.restore()
 
 
 def zmask(c, nome, rgb, a=1.0):
@@ -784,7 +875,10 @@ def zmask(c, nome, rgb, a=1.0):
 def zap_logo(c, x, y, s, t, t0, a=1.0, pontos=True):
     """Logo do Cúria Zap (1272x616) com o canto de cima à esquerda em (x, y), montado a partir de t0: o símbolo cresce
     girando, "curia" e "zap" aparecem da esquerda, os balões saltam (o laranja e depois o marinho, com os três pontos
-    digitando) e "Chat de Autoatendimento" sobe."""
+    digitando) e "Chat de Autoatendimento" sobe. Na versão Cresol, a logo branca oficial (zap_logo_branca)."""
+    if CRESOL:
+        zap_logo_branca(c, x, y, s, t, t0, a, pontos)
+        return
     if a <= MIN_P or t < t0:
         return
     G = ZGEO
@@ -801,7 +895,7 @@ def zap_logo(c, x, y, s, t, t0, a=1.0, pontos=True):
         al = min(1.0, ps * 2.5)
         zmask(c, "anel_ouro", ZOURO, al)
         zmask(c, "anel_navy", ZNAVY, al)
-        zmask(c, "estrela", ZESTRELA, al)
+        zmask(c, "estrela", (1, 1, 1), al)
         zmask(c, "navy", ZNAVY, al)
         zmask(c, "ouro", ZOURO, al)
         c.restore()
@@ -842,7 +936,7 @@ def zap_logo(c, x, y, s, t, t0, a=1.0, pontos=True):
 
 
 def zap_brilho(c, x, y, s, p):
-    if p <= 0 or p >= 1:
+    if p <= 0 or p >= 1 or CRESOL:     # brilho branco na logo branca não aparece
         return
     c.save()
     c.translate(x, y)
