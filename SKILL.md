@@ -407,6 +407,15 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   por algo como "Aguardando confirmação": `fiel_aprovacao.py` refaz `aprovacao.png` a partir de
   `aprovacao_original.png` (relógio azul no lugar do triângulo, título em Montserrat SemiBold; o texto de baixo fica).
   Capa: `capa()`, `--thumb` e `--capa` (fundo claro, "Contribuir ficou mais fácil", celular com a página da paróquia).
+  **Versão Cresol** (`--cresol`, 04/12/2026, "agora faz ele com fundo laranja"): a mesma narração (`narracao_fiel4`)
+  e os mesmos tempos no Estilo Cresol. O laranja (`GRAD_N` com `m_hi` → `m_lo`) se abre em círculo no meio do logo
+  do Fiel Online (`fiel_in` − 0,25 s, `LAR_D` 0,7 s, `lar_centro`) e vai até `fim`, quando o claro volta em círculo
+  a partir da logo da Cúria (`fim_centro`). A igreja (cena "Na missa") continua como é, com o véu claro; o miolo e
+  o encerramento do Fiel ficam no laranja. Logo do Fiel branca (`fiel_logo(..., branco=True)`), frases em branco e
+  creme (`TX_INK`/`TX_SUB`), etiquetas brancas, pílulas verdes, brilhos e anéis creme (`CREME`), faixas
+  verde/laranja, "Em parceria com" + Cresol branca (`parceria(..., escuro=True)`). Capa laranja com a logo branca,
+  pílula verde e o celular sobre um brilho `m_hi`. Entregas: `Apresentações\Horizontal\fiel-online-tutorial-cresol.mp4`
+  e `Apresentações\Vertical\fiel-online-tutorial-cresol-vertical.mp4` (cada um com `-capa.jpg`).
 - `curia_marca.py`: a marca Cúria Online (logo vertical nova, abertura, selo e bordão; monta as máscaras).
 - `escala_video.py`: **informativo do Cúria Online sem produto** (30/11/2026): o fim da escala 6x1 (EC nº 141/2026)
   na paróquia, a partir do Word de perguntas e respostas do usuário (18 perguntas agrupadas em 10 cenas, ~1min48).

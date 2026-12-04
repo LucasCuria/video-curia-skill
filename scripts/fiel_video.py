@@ -29,6 +29,8 @@ altura toda e o selo em cima à direita; a mesma narração e a mesma trilha:
 Parceria com a Cresol (narração fiel4: a fala 7 termina com o Pix dinâmico gratuito "em parceria com a Cressol"; a
 etiqueta da Cresol, "Em parceria com" no começo e no fim) e capa (--capa: o 1º quadro; --thumb ARQ.png: só a capa):
   python fiel_video.py --imagens base/fiel/prints_fiel --vo base/fiel/narracao_fiel4 --capa [--vertical]
+Versão Cresol (Estilo Cresol do SKILL.md: fundo laranja da logo do Fiel Online até o encerramento da marca):
+  python fiel_video.py --cresol --imagens base/fiel/prints_fiel --vo base/fiel/narracao_fiel4 --capa [--vertical]
 """
 import argparse
 import json
@@ -59,6 +61,12 @@ VERT = H > W
 CRESOL = False                     # a narração (fiel4) fala da Cresol: ligado em load_assets
 CRESOL_SVG = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "base", "marca", "cresol.svg")
 CAPA = False                       # --capa: o 1º quadro do vídeo é a capa (a miniatura que WhatsApp e redes mostram)
+# --cresol: versão no Estilo Cresol do SKILL.md (fundo laranja da logo do Fiel Online até o encerramento da marca;
+# logo do Fiel e da Cresol em branco, títulos brancos, apoio em creme, etiquetas brancas, pílulas verdes). Lido aqui
+# (e não só no main) porque os processos do Pool importam o módulo de novo com o mesmo sys.argv
+LARANJA = "--cresol" in sys.argv
+CREME = (1.0, 0.95, 0.86)
+LAR_D = 0.7                        # o círculo que abre o laranja (logo do Fiel) e o que devolve o claro (marca)
 cv.FAM = "Montserrat"          # a Gotham não está instalada; a Montserrat é a mais parecida (o 1º render usou a Gotham)
 
 P.update({k: _hex(v) for k, v in dict(
@@ -71,7 +79,10 @@ P.update({k: _hex(v) for k, v in dict(
     o_pew="#8E5D38", o_pewfar="#D3B994", o_wood="#94613B", o_wood2="#6A4123", o_rail="#7A4A29",
     o_rail2="#55331C", o_carpet="#A13636", o_carpet2="#7C2626", o_stone="#ECDFC6", o_stone2="#C8AE86",
     o_slate="#1B2533", o_gray="#64748B", o_gray2="#94A3B8", o_border="#CBD5E1", o_yellow="#FFD84D",
+    m_hi="#F9A04A", m_lo="#D45F0C", m_clara="#FFF1E2", m_cresol="#F4831F", m_cresolg="#035D45", m_cresolg2="#03795A",
 ).items()})
+TX_INK = "white" if LARANJA else "o_ink"        # títulos da abertura e do encerramento do Fiel Online
+TX_SUB = "m_clara" if LARANJA else "o_sub"      # e o texto de apoio
 
 LEAD_A = 1.85                # "Cúria Online apresenta": a onda revela "CURIA" quando ele é dito (1,65 na 1ª versão)
 GAP_A = 0.35                 # da abertura à 1ª fala do tutorial
@@ -189,8 +200,8 @@ def load_assets(img_dir, base_dir, vo_dir, direto=False):
     LOGO_N, LOGO_O, LOGO_ALL = build_logo_parts(os.path.join(img_dir, "logo_fiel.png"))
     cm.carrega(img_dir)
     GRAD_N = cairo.RadialGradient(W * 0.62, H * 0.36, 60, W * 0.62, H * 0.36, 1400)
-    GRAD_N.add_color_stop_rgb(0, *P["o_hi"])
-    GRAD_N.add_color_stop_rgb(1, *P["o_lo"])
+    GRAD_N.add_color_stop_rgb(0, *P["m_hi" if LARANJA else "o_hi"])
+    GRAD_N.add_color_stop_rgb(1, *P["m_lo" if LARANJA else "o_lo"])
     GRAD_L = cairo.RadialGradient(W * 0.4, H * 0.42, 60, W * 0.4, H * 0.42, 1300)
     GRAD_L.add_color_stop_rgb(0, *P["o_lhi"])
     GRAD_L.add_color_stop_rgb(1, *P["o_llo"])
@@ -404,7 +415,7 @@ def build_timeline():
     if VERT:   # o mesmo roteiro, com o celular sempre no mesmo lugar (sobe da borda de baixo e sai por ela)
         POSE[:] = [(0.0, V_FORA, 0.0), (K["sobe"] + 0.8, V_POSE, 0.8),
                    (K["fim"], V_POSE, 0.5), (K["fim"] + 0.6, V_SAI, 0.55)]
-    GLOWS[:] = [(0.0, P["o_gold"], 0.0), (K["to_oferta"] + 0.3, P["o_pink"], 0.5),
+    GLOWS[:] = [(0.0, CREME, 0.0)] if LARANJA else [(0.0, P["o_gold"], 0.0), (K["to_oferta"] + 0.3, P["o_pink"], 0.5),
                 (K["esq"] + 0.5, P["o_teal"], 0.5), (K["dir2"] + 0.5, P["o_blue"], 0.5)]
 
     def tr(keys, rad, t_in, t_out):
@@ -1420,7 +1431,8 @@ def fundo_claro(c, t):
 def fundo_navy(c, t, pose):
     c.set_source(GRAD_N)
     c.paint()
-    glow(c, 300 + 60 * math.cos(t * 0.19), 950 + 40 * math.sin(t * 0.23), 700, "o_blue", 0.14)
+    glow(c, 300 + 60 * math.cos(t * 0.19), 950 + 40 * math.sin(t * 0.23), 700, "white" if LARANJA else "o_blue",
+         0.08 if LARANJA else 0.14)
     rgb_ = keyed(t, GLOWS)
     g = cairo.RadialGradient(pose[0], pose[1] - 40, 0, pose[0], pose[1] - 40, 760)
     g.add_color_stop_rgba(0, *rgb_, 0.26)
@@ -1609,7 +1621,7 @@ def cresol_tag(c, x, h, t, light=False):
     c.restore()
 
 
-def parceria(c, cx, y, t, t0, size=30, lh=54, x0=None):
+def parceria(c, cx, y, t, t0, size=30, lh=54, x0=None, escuro=False):
     """"Em parceria com" + a logo da Cresol (em cores, no fundo claro), centrado em cx (ou a partir de x0); y = linha
     de base do texto."""
     p = prog(t, t0, t0 + 0.5)
@@ -1622,8 +1634,8 @@ def parceria(c, cx, y, t, t0, size=30, lh=54, x0=None):
     c.save()
     c.translate(0, 16 * (1 - out3(p)))
     c.push_group()
-    text(c, "Em parceria com", x, y, "o_sub")
-    crl.horizontal(c, x + wt + 20, y - size * 0.36 - lh / 2, lh, "cor")
+    text(c, "Em parceria com", x, y, "m_clara" if escuro else "o_sub")      # escuro: sobre o laranja, logo branca
+    crl.horizontal(c, x + wt + 20, y - size * 0.36 - lh / 2, lh, "branco" if escuro else "cor")
     c.pop_group_to_source()
     c.paint_with_alpha(min(1.0, p * 2))
     c.restore()
@@ -1676,13 +1688,14 @@ def sections(c, t):
             c.set_source(g)
             c.paint_with_alpha(out3(prog(t, t0, t0 + 0.4)))
         c.translate((-60 if s["side"] == "L" else 60) * prog(t, t1 - 0.25, t1), 0)
-        pill(c, tx, top, s["tag"], s["g"][0], s["g"][1], t, t0, size=24)
+        g_ = ("m_cresolg", "m_cresolg2") if LARANJA else s["g"]
+        pill(c, tx, top, s["tag"], g_[0], g_[1], t, t0, size=24)
         head_lines(c, s["head"], tx, top + 49 + 34 + size * 0.8, size, size * 1.18, "o_ink" if light else "white", t,
                    t0 + 0.1)
         y = top + 49 + 34 + size * 2.2 + 46 + 36
         sub_k = s["sub"][0] if ("sub" in s and VERT) else 99
         for k, (tc, ic, label, icol, r) in enumerate(s["chips"]):
-            chip(c, tx, y + (k + (k > sub_k)) * slot, label, ic, icol, t, tc, src=chip_src(r, tc), light=light)
+            chip(c, tx, y + (k + (k > sub_k)) * slot, label, ic, icol, t, tc, src=chip_src(r, tc), light=light or LARANJA)
         if "sub" in s:   # etiquetas menores na linha de uma das etiquetas (os três passos do cadastro)
             k, subs = s["sub"]
             font(c, 29, bold=True)
@@ -1691,14 +1704,14 @@ def sections(c, t):
             if VERT:     # na linha de baixo, um pouco para dentro
                 xs, ys = tx + 40, y + (k + 1) * slot - 6
             for tc, ic, label in subs:
-                chip(c, xs, ys, label, ic, "o_navy2", t, tc, size=22, h=54)
+                chip(c, xs, ys, label, ic, "o_navy2", t, tc, size=22, h=54, light=LARANJA)
                 font(c, 22, bold=True)
                 xs += adv(c, label) + 54 + 34 + 12
         c.pop_group_to_source()
         c.paint_with_alpha(a)
 
 
-def fiel_logo(c, x, y, s, cross=1.0, word=1.0, a=1.0):
+def fiel_logo(c, x, y, s, cross=1.0, word=1.0, a=1.0, branco=False):
     """Logo do Fiel Online (423x129) em (x, y): o nome aparece da esquerda e a cruz cai no lugar."""
     c.save()
     c.translate(x, y)
@@ -1707,9 +1720,13 @@ def fiel_logo(c, x, y, s, cross=1.0, word=1.0, a=1.0):
     def pn(surf, alpha):
         c.save()
         c.scale(1 / LK, 1 / LK)
-        c.set_source_surface(surf, 0, 0)
-        c.get_source().set_filter(cairo.FILTER_GOOD)
-        c.paint_with_alpha(clamp(alpha * a))
+        if branco:   # sobre o laranja: o logo inteiro em branco, com ele mesmo de máscara
+            c.set_source_rgba(1, 1, 1, clamp(alpha * a))
+            c.mask_surface(surf, 0, 0)
+        else:
+            c.set_source_surface(surf, 0, 0)
+            c.get_source().set_filter(cairo.FILTER_GOOD)
+            c.paint_with_alpha(clamp(alpha * a))
         c.restore()
 
     if word > MIN_P:
@@ -1865,6 +1882,13 @@ def final(c, t):
 def intro(c, t):
     """Abertura: "Cúria Online apresenta", o logo do Fiel Online se monta e a frase entra com a fala."""
     fundo_claro(c, t)
+    t0 = K["fiel_in"] - 0.25
+    if LARANJA and t >= t0:   # o laranja se abre em círculo a partir do meio do logo do Fiel Online
+        c.save()
+        c.arc(*lar_centro(), max(1.0, math.hypot(W, H) * 1.05 * io3(prog(t, t0, t0 + LAR_D))), 0, TAU)
+        c.clip()
+        fundo_navy(c, t, (W / 2, H * 0.6, 0.5, 0.0))
+        c.restore()
     curia_abertura(c, t)
     f0 = K["fiel_in"]
     s = 2.0 if not VERT else 1.9
@@ -1872,17 +1896,18 @@ def intro(c, t):
     c.translate(0, INTRO_DY)
     lx, ly = W / 2 - LW * s / 2, 250
     if t >= f0:
-        fiel_logo(c, lx, ly, s, oback(prog(t, f0, f0 + 0.55), 2.0), out3(prog(t, f0 + 0.15, f0 + 0.8)))
+        fiel_logo(c, lx, ly, s, oback(prog(t, f0, f0 + 0.55), 2.0), out3(prog(t, f0 + 0.15, f0 + 0.8)),
+                  branco=LARANJA)
         logo_brilho(c, lx, ly, s, prog(t, f0 + 0.75, f0 + 1.45))
     w_ = FALAS[0]["palavras"]
-    it = [(s_, M[0] + w_[k]["ini"], "o_ink", True) for k, s_ in enumerate(
+    it = [(s_, M[0] + w_[k]["ini"], TX_INK, True) for k, s_ in enumerate(
         ["Contribuir", "com", "a", "sua", "paróquia"])]
     synced_words(c, it, W / 2, 640, 58, t)
-    it = [(s_, M[0] + w_[5 + k]["ini"], "o_sub", False) for k, s_ in enumerate(
+    it = [(s_, M[0] + w_[5 + k]["ini"], TX_SUB, False) for k, s_ in enumerate(
         ["ficou", "muito", "mais", "fácil"])]
     synced_words(c, it, W / 2, 716, 44, t)
     # o celular e o QR Code aparecem como dois ícones grandes
-    for k, (ic, cc, x) in enumerate((("qr", "o_gold", W / 2 - 70), ("phone", "o_navy2", W / 2 + 70))):
+    for k, (ic, cc, x) in enumerate((("qr", "m_cresolg" if LARANJA else "o_gold", W / 2 - 70), ("phone", "o_navy2", W / 2 + 70))):
         q = prog(t, M[0] + w_[7 + k]["ini"], M[0] + w_[7 + k]["ini"] + 0.45)
         if q > MIN_P:
             e = oback(q, 1.8)
@@ -1895,7 +1920,7 @@ def intro(c, t):
             c.scale(2.2, 2.2)
             icon(c, ic, 0, 0)
             c.restore()
-    parceria(c, W / 2, 1000, t, f0 + 0.9)       # "Em parceria com" + Cresol, embaixo, enquanto a frase entra
+    parceria(c, W / 2, 1000, t, f0 + 0.9, escuro=LARANJA)       # "Em parceria com" + Cresol, embaixo, enquanto a frase entra
     c.restore()
 
 
@@ -1922,6 +1947,17 @@ def fundo(c, t, pose):
         fundo_navy(c, t, pose)
         aneis(c, t, pose, keyed(t, GLOWS), 0.42)
         return
+    if LARANJA:   # o encerramento do Fiel Online também no laranja; o claro volta em círculo da logo da Cúria
+        t1 = K["fim"]
+        fundo_navy(c, t, pose)
+        aneis(c, t, pose, CREME, 0.42 * (1 - prog(t, t1, t1 + 0.45)))
+        if t >= t1:
+            c.save()
+            c.arc(*fim_centro(), max(1.0, math.hypot(W, H) * 1.05 * io3(prog(t, t1, t1 + LAR_D))), 0, TAU)
+            c.clip()
+            fundo_claro(c, t)
+            c.restore()
+        return
     fundo_claro(c, t)
     aneis(c, t, pose, P["o_gold"], 0.5 * (1 - prog(t, K["fim"], K["fim"] + 0.45)))
 
@@ -1943,12 +1979,13 @@ def outro(c, t):
     t0 = K["sw2"]
     s = 1.25
     lx, ly = COL_X - LW * s / 2, 190
-    fiel_logo(c, lx, ly, s, oback(prog(t, t0 + 0.05, t0 + 0.5), 1.8), out3(prog(t, t0 + 0.05, t0 + 0.55)))
+    fiel_logo(c, lx, ly, s, oback(prog(t, t0 + 0.05, t0 + 0.5), 1.8), out3(prog(t, t0 + 0.05, t0 + 0.55)),
+              branco=LARANJA)
     logo_brilho(c, lx, ly, s, prog(t, WT(10, "fiel") - 0.1, WT(10, "fiel") + 0.7))
     w_ = FALAS[9]["palavras"]
-    it = [(s_, M[9] + w_[k]["ini"], "o_ink", True) for k, s_ in enumerate(["Escaneie,", "escolha", "e", "contribua"])]
+    it = [(s_, M[9] + w_[k]["ini"], TX_INK, True) for k, s_ in enumerate(["Escaneie,", "escolha", "e", "contribua"])]
     synced_words(c, it, COL_X, 500, 60, t)
-    it = [(s_, M[9] + w_[4 + k]["ini"], "o_sub", False) for k, s_ in enumerate(["com", "o", "Fiel", "Online"])]
+    it = [(s_, M[9] + w_[4 + k]["ini"], TX_SUB, False) for k, s_ in enumerate(["com", "o", "Fiel", "Online"])]
     synced_words(c, it, COL_X, 570, 42, t)
     font(c, 29, bold=True)
     ws = [adv(c, lab) + 106 for _, _, lab, _ in RECAP]
@@ -1957,9 +1994,21 @@ def outro(c, t):
     for (wd, ic, lab, cc), w in zip(RECAP, ws):
         chip(c, x, 690, lab, ic, cc, t, WT(10, wd) - 0.05, light=True)
         x += w + gap
-    parceria(c, COL_X, 800, t, WT(10, "contribua") + 0.25)    # embaixo das etiquetas
+    parceria(c, COL_X, 800, t, WT(10, "contribua") + 0.25, escuro=LARANJA)    # embaixo das etiquetas
     c.pop_group_to_source()
     c.paint_with_alpha(1 - sai)
+
+
+def lar_centro():
+    """Onde o laranja nasce: no meio do logo do Fiel Online da abertura."""
+    s = 1.9 if VERT else 2.0
+    return W / 2, INTRO_DY + 250 + LH * s / 2
+
+
+def fim_centro():
+    """Onde o claro volta: no meio da logo vertical da Cúria do encerramento."""
+    _, h = cm.GEO["tamanho"]
+    return W / 2, CL_FIM_TOPO + h * CL_FIM_S / 2
 
 
 def capa(c):
@@ -1969,33 +2018,42 @@ def capa(c):
     celular à direita; 9:16: empilhado, o celular embaixo."""
     T_ = 1000.0
     t_tela = K["fim"] - 0.05          # a página da paróquia limpa, sem destaque nem toque
-    fundo_claro(c, 0.0)
+    L = LARANJA                       # versão Cresol: laranja, logo branca, pílula verde, títulos brancos e creme
+    pg = ("m_cresolg", "m_cresolg2") if L else ("o_gold", "o_gold2")
+    if L:
+        fundo_navy(c, 0.0, (W / 2, H / 2, 0.5, 0.0))
+    else:
+        fundo_claro(c, 0.0)
     if VERT:
-        fiel_logo(c, W / 2 - LW * 1.2 / 2, 150, 1.2)
-        pill(c, W / 2, 372, "DÍZIMO E OFERTA", "o_gold", "o_gold2", T_, 0, size=30, align="c")
+        fiel_logo(c, W / 2 - LW * 1.2 / 2, 150, 1.2, branco=L)
+        pill(c, W / 2, 372, "DÍZIMO E OFERTA", pg[0], pg[1], T_, 0, size=30, align="c")
         font(c, 96, bold=True)
-        text(c, "Contribuir ficou", W / 2, 540, "o_ink", align="c")
-        text(c, "mais fácil", W / 2, 650, "o_gold2", align="c")
+        text(c, "Contribuir ficou", W / 2, 540, "white" if L else "o_ink", align="c")
+        text(c, "mais fácil", W / 2, 650, "m_clara" if L else "o_gold2", align="c")
         font(c, 40)
-        text(c, "QR Code no banco e Pix na hora", W / 2, 730, "o_sub", align="c")
+        text(c, "QR Code no banco e Pix na hora", W / 2, 730, "m_clara" if L else "o_sub", align="c")
         font(c, 32, bold=True)
         wc = adv(c, "Pix dinâmico gratuito") + 84 + 34
         chip(c, W / 2 - wc / 2, 826, "Pix dinâmico gratuito", "coin", "o_gold", T_, 0, size=32, light=True, h=84)
-        parceria(c, W / 2, 940, T_, 0, size=32, lh=58)
+        parceria(c, W / 2, 940, T_, 0, size=32, lh=58, escuro=L)
         pose = (W / 2, 1450, 0.5, 0.0)
     else:
-        fiel_logo(c, 104, 92, 1.25)
-        pill(c, 110, 318, "DÍZIMO E OFERTA", "o_gold", "o_gold2", T_, 0, size=28)
+        fiel_logo(c, 104, 92, 1.25, branco=L)
+        pill(c, 110, 318, "DÍZIMO E OFERTA", pg[0], pg[1], T_, 0, size=28)
         font(c, 108, bold=True)
-        text(c, "Contribuir ficou", 102, 500, "o_ink")
-        text(c, "mais fácil", 102, 620, "o_gold2")
+        text(c, "Contribuir ficou", 102, 500, "white" if L else "o_ink")
+        text(c, "mais fácil", 102, 620, "m_clara" if L else "o_gold2")
         font(c, 42)
-        text(c, "QR Code no banco da igreja e Pix na hora", 108, 704, "o_sub")
+        text(c, "QR Code no banco da igreja e Pix na hora", 108, 704, "m_clara" if L else "o_sub")
         chip(c, 108, 806, "Pix dinâmico gratuito", "coin", "o_gold", T_, 0, size=32, light=True, h=84)
-        parceria(c, 0, 935, T_, 0, size=32, lh=58, x0=112)
+        parceria(c, 0, 935, T_, 0, size=32, lh=58, x0=112, escuro=L)
         pose = (1440, 548, 0.5, 0.0)
-    glow(c, pose[0], pose[1] - 40, 620, "o_gold", 0.22)
-    aneis(c, 0.0, pose, P["o_gold"], 0.5)
+    if L:   # brilho m_hi atrás do celular e arcos creme que somem antes dos textos
+        glow(c, pose[0], pose[1] - 40, 620, "m_hi", 0.5)
+        aneis(c, 0.0, pose, CREME, 0.5)
+    else:
+        glow(c, pose[0], pose[1] - 40, 620, "o_gold", 0.22)
+        aneis(c, 0.0, pose, P["o_gold"], 0.5)
     iphone(c, t_tela, pose)
     cm.selo(c, T_, 1.0, [])
 
@@ -2007,8 +2065,12 @@ def frame(c, t):
     c.new_path()
     pose = phone_pose(t)
     fundo(c, t, pose)
-    sweep(c, t, K["sw1"], 1, ("o_gold", "o_navy2", "o_hi"))
-    sweep(c, t, K["sw2"], -1, ("o_navy2", "o_gold", "white"))
+    if LARANJA:   # faixas verde e laranja (nunca terminam em branco no meio do vídeo)
+        sweep(c, t, K["sw1"], 1, ("m_cresolg", "m_cresol", "m_hi"))
+        sweep(c, t, K["sw2"], -1, ("m_cresolg", "m_cresol", "m_hi"))
+    else:
+        sweep(c, t, K["sw1"], 1, ("o_gold", "o_navy2", "o_hi"))
+        sweep(c, t, K["sw2"], -1, ("o_navy2", "o_gold", "white"))
     iphone(c, t, pose)
     sections(c, t)
     outro(c, t)
@@ -2362,12 +2424,14 @@ def main():
     ap.add_argument("--vertical", action="store_true", help="1080x1920 (lido antes dos imports)")
     ap.add_argument("--trilha", default="", help="usa esta trilha (.wav) em vez de gerar de novo")
     ap.add_argument("--capa", action="store_true", help="o 1º quadro do vídeo é a capa")
+    ap.add_argument("--cresol", action="store_true", help="Estilo Cresol: fundo laranja (lido antes dos imports)")
     ap.add_argument("--thumb", default="", help="só grava a capa neste PNG")
     args = ap.parse_args()
     global CAPA
     CAPA = args.capa
-    args.out = args.out or os.path.join(os.path.expanduser("~"), "Downloads", "fiel-online-tutorial%s%s.mp4"
-                                        % ("-direto" if args.direto else "", "-vertical" if VERT else ""))
+    args.out = args.out or os.path.join(os.path.expanduser("~"), "Downloads", "fiel-online-tutorial%s%s%s.mp4"
+                                        % ("-direto" if args.direto else "", "-cresol" if LARANJA else "",
+                                           "-vertical" if VERT else ""))
     load_assets(args.imagens, None, args.vo, args.direto)
     if args.thumb:
         surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
