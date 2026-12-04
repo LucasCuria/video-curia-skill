@@ -203,7 +203,7 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   "alfinetada" nos sistemas que só têm uma identidade visual genérica de dízimo; "moldamos para a personalidade da sua paróquia";
   falar da integração com o Cúria Online "conforme as sincronizações, como no Pay" (dizimistas, tipos de oferta e
   recebimentos), mas sem nenhuma tela do Curia Pay.
-- Roteiro feito (`--video zap`, 41 s na 3ª versão): "Cúria Online apresenta: Cúria Zap." / "Tem sistema de dízimo com
+- Roteiro da 3ª versão (41 s; a 4ª, abaixo, trocou as falas 2, 3 e 5): "Cúria Online apresenta: Cúria Zap." / "Tem sistema de dízimo com
   uma identidade visual genérica, igual para todas as paróquias." (três celulares cinza iguais, desenhados, sem imitar
   nenhum sistema) / "O Cúria Zap atende com o nome e a foto da sua paróquia, direto no WhatsApp, sem instalar
   aplicativo." (câmera perto do contato no alto da conversa, com o destaque na foto e no nome) / "Liturgia diária, santo do dia, agenda e localização da paróquia." (menu) / "E o dízimo e as
@@ -214,6 +214,30 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
 - 3ª versão: o usuário achou "cara" informal ("algo mais formal, tipo identidade visual") e pediu: "foque nos dados do
   contato, não no balão do texto". Por isso o destaque (na cena e no final) é só a barra do contato (foto e nome); o
   nome dentro da saudação não tem destaque.
+- **4ª versão (04/12/2026, ~43 s, a atual)**, pedidos do usuário: "retire o ataque aos softwares com identidade
+  genérica" (saíram a fala e os celulares cinza); "quando for falar do Cúria Zap já no início, quase igual à fala do
+  final, pra ficar chiclete"; Pix sempre ligado à Cresol; "adicionar a parceria no começo e fim também"; capa; "deixa
+  o final mostrando 1,5 segundos mais tempo pro pessoal conseguir ler" (`GAP_F` 0,45 → 1,95 e `K["fim"]` =
+  `FIM["T"] - 0.33`); "não é pra fazer com fundo laranja ainda" (o "Estilo Cresol" não vale aqui: fundo claro e
+  marinho de sempre). Falas 2, 3 e 5 novas (as outras iguais; copie `narracao_zap` e gere com `--so 2,3,5`):
+  - "Só o Cúria Zap dá a identidade visual da sua paróquia." (com "dá", como o usuário escreveu: ele recusou o "tem",
+    que ecoava a frase do fim). Cena: o logo do Zap sobe (`zap_sobe`) e a frase entra embaixo palavra por palavra
+    (`frase_chiclete`, "identidade visual da sua paróquia" em laranja, traço no fim), com "Em parceria com" + logo da
+    Cresol embaixo (`parceria`, como no Cúria Festa); a varredura leva tudo para o marinho.
+  - "Ele atende com o nome e a foto da paróquia, direto no WhatsApp, sem instalar aplicativo."
+  - "E o dízimo e as doações ali mesmo na conversa, pelo Pix dinâmico, que é gratuito em parceria com a Cressol: sem
+    taxa por Pix recebido." (o "s" de "Cressol" conferido com `fricativa.py`: surdo, igual ao do Eventos). A mensagem
+    do Pix chega em "conversa", o destaque vai da mensagem ao QR Code em "Pix"; a seção é "Direto na conversa" (título
+    de 1 linha, para caber 4 etiquetas no 9:16): "Dízimo e doações", "Pix dinâmico gratuito" com o símbolo da Cresol
+    no círculo (`icon("cresol")`), etiqueta branca "Em parceria com" + logo (`chip_parceria`, em "Cressol") e "Sem
+    taxa por Pix recebido".
+  - Fim: "Em parceria com" + Cresol embaixo da frase do Zap e embaixo do bordão da Cúria.
+  - Capa (`capa`, `--thumb`/`--capa`): fundo claro, logo do Zap, pílula "ATENDIMENTO NO WHATSAPP", a frase chiclete
+    grande, etiqueta "Pix dinâmico gratuito" (símbolo da Cresol), "Em parceria com" + Cresol e o celular direto no
+    fundo com o contato em destaque. `--imagens` precisa de `cresol.svg` (de `base/marca/`).
+  - Entrega: `Apresentações\Horizontal\curia-zap-apresentacao.mp4` e
+    `Apresentações\Vertical\curia-zap-apresentacao-vertical.mp4` (cada um com `-capa.jpg`), na pasta do projeto
+    (`Documents\e\Curia Zap`); a versão anterior em `Versões antigas\`.
 - Contato: `base/zap/contato.png` é o print do usuário (447x79, WhatsApp no computador) com a foto e o nome.
   `zap_telas.py --foto contato.png` troca o avatar (círculo do print ampliado para o do WhatsApp, 51 px) e o nome
   (Arial, a mais parecida com a Roboto entre as fontes instaladas; 20 px estreitado para caber até os três pontinhos).

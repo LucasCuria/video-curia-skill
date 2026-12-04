@@ -221,12 +221,15 @@ FALAS_FESTA_CRESOL = FALAS_FESTA_MAQ[:3] + [
 # "identidade" no lugar de "personalidade" (pedido do usuário). "djizimistas" é a grafia para a voz dizer
 # "dizimistas" com i (escrito certo, ela dizia "dezimistas"). Na 3ª versão, sem "cara" (o usuário pediu algo mais
 # formal): "identidade visual genérica" na 2ª fala e "o nome e a foto da sua paróquia" na 3ª (o contato no WhatsApp)
+# 4ª versão (04/12/2026): sem a alfinetada aos sistemas de identidade genérica; a 2ª fala é a frase "chiclete",
+# quase igual à do fim; o Pix dinâmico gratuito sempre com a Cresol ("Cressol" só aqui, na tela é Cresol)
 FALAS_ZAP = [
     "Cúria Online apresenta: Cúria Zap.",
-    "Tem sistema de dízimo com uma identidade visual genérica, igual para todas as paróquias.",
-    "O Cúria Zap atende com o nome e a foto da sua paróquia, direto no WhatsApp, sem instalar aplicativo.",
+    "Só o Cúria Zap dá a identidade visual da sua paróquia.",
+    "Ele atende com o nome e a foto da paróquia, direto no WhatsApp, sem instalar aplicativo.",
     "Liturgia diária, santo do dia, agenda e localização da paróquia.",
-    "E o dízimo e as doações pelo Pix dinâmico gratuito, ali mesmo na conversa.",
+    "E o dízimo e as doações ali mesmo na conversa, pelo Pix dinâmico, que é gratuito em parceria com a Cressol: "
+    "sem taxa por Pix recebido.",
     "Tudo integrado ao Cúria Online: djizimistas, tipos de oferta e recebimentos, sempre sincronizados.",
     "Só no Cúria Zap o atendimento tem a identidade da sua paróquia.",
     "Cúria Online: missão de servir a Igreja.",

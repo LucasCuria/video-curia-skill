@@ -2,14 +2,17 @@
 """Cúria Zap: apresentação (1920x1080 @ 60 fps) do chat de autoatendimento da paróquia no WhatsApp, como produto do
 Cúria Online.
 
-Roteiro (curto, a pedido do usuário: só o mais importante do bot): depois da marca, a alfinetada nos sistemas que são
-sistemas de dízimo "com uma identidade visual genérica, igual para todas as paróquias" (três celulares cinza, iguais,
-desenhados aqui, sem imitar nenhum sistema); o Cúria Zap "atende com o nome e a foto da sua paróquia" (câmera perto do
-contato no alto da conversa, com o destaque só na foto e no nome: na 3ª versão o usuário trocou "cara" por algo mais
-formal e pediu o foco nos dados do contato, não no balão), o menu (liturgia diária, santo do dia, agenda e localização), a contribuição (dízimo ou doações) pelo Pix
-dinâmico gratuito na própria conversa (QR Code), a integração com o Cúria Online (dizimistas, tipos de oferta e
-recebimentos sincronizados; sem nenhuma tela do Curia Pay, a pedido do usuário) e a frase "Só no Cúria Zap o atendimento
-tem a identidade da sua paróquia".
+Roteiro (curto, a pedido do usuário: só o mais importante do bot). 4ª versão (04/12/2026): sem a alfinetada aos
+sistemas de identidade genérica (o usuário mandou tirar); logo depois da marca, a frase "chiclete", quase igual à do fim:
+"Só o Cúria Zap dá a identidade visual da sua paróquia" (o logo do Zap sobe e a frase entra embaixo, com "Em parceria
+com" + a logo da Cresol). Depois o Cúria Zap "atende com o nome e a foto da paróquia" (câmera perto do contato no alto da
+conversa, com o destaque só na foto e no nome), o menu (liturgia diária, santo do dia, agenda e localização), a
+contribuição (dízimo ou doações) na própria conversa "pelo Pix dinâmico, que é gratuito em parceria com a Cresol: sem
+taxa por Pix recebido" (etiquetas "Pix dinâmico gratuito" com o símbolo da Cresol, "Em parceria com" + logo e "Sem taxa
+por Pix recebido"; sem o fundo laranja da Cresol, que o usuário ainda não quer aqui), a integração com o Cúria Online
+(dizimistas, tipos de oferta e recebimentos sincronizados; sem nenhuma tela do Curia Pay, a pedido do usuário) e a frase
+"Só no Cúria Zap o atendimento tem a identidade da sua paróquia", com "Em parceria com" + Cresol embaixo; essa tela fica
+1,5 s a mais para dar tempo de ler. Capa (--capa / --thumb): fundo claro, logo, a frase e o celular com o contato.
 
 As telas do WhatsApp vêm da gravação do celular (zap_telas.py: quadros parados, sem as barras do Android, com o nome da
 contato e a saudação da Concatedral Nossa Senhora da Glória, que o usuário
@@ -25,6 +28,8 @@ marinho "digitam") e "Chat de Autoatendimento". Narração:
 Uso:
   python zap_video.py --imagens prints_zap --vo narracao_zap [--out arquivo.mp4] [--workers 6]
   python zap_video.py --imagens prints_zap --vo narracao_zap --stills 3,12.5 --dir PASTA
+  python zap_video.py ... --thumb capa.png   só a capa (miniatura)
+  python zap_video.py ... --capa             o 1º quadro do vídeo é a capa
   python zap_video.py ... --vertical      versão vertical (1080x1920, Reels): texto em cima, celular embaixo no meio e
                                           o selo no canto de cima (mesma narração e mesma trilha)
 """
@@ -53,6 +58,7 @@ from curia_video import (PI, TAU, W, H, FPS, clamp, prog, lerp, out3, in3, io3, 
 from festa_video import MIN_P, keyed, sweep
 from pay_video import icon as icon_base, lowpass, true_peak
 import curia_marca as cm
+import cresol_logo as crl
 
 cv.FAM = "Montserrat"          # a Gotham não está instalada; a Montserrat é a mais parecida
 cv2.setNumThreads(1)
@@ -69,7 +75,7 @@ P.update({k: _hex(v) for k, v in dict(
 LEAD_A = 1.85                 # "Cúria Online apresenta": a onda revela "CURIA" quando ele é dito
 GAP_A = 0.35                  # da abertura à 1ª fala
 GAPS = [0.55, 0.8, 0.7, 0.55, 0.65]
-GAP_F = 0.45                  # da última fala ao bordão
+GAP_F = 1.95                  # da última fala ao bordão (+1,5 s na 4ª versão: tempo para ler a tela do fim)
 TAIL = 1.7
 DUR = 40.0                    # recalculado em load_assets: fim do bordão + TAIL
 NF = int(round(FPS * DUR))
@@ -195,6 +201,7 @@ def load_assets(img_dir, vo_dir):
         a = np.asarray(Image.open(os.path.join(img_dir, f"folha_{n}.png")).convert("RGBA"))
         LAYER[n] = (surf_rgba(escala(a)), fp(0, INFO["topos"][n]))
     cm.carrega(img_dir)               # logo vertical da Cúria e a horizontal do selo
+    crl.carrega(os.path.join(img_dir, "cresol.svg"))
     with open(os.path.join(img_dir, "zap.json"), encoding="utf-8") as f:
         ZGEO.update(json.load(f))
     for n in ("anel_ouro", "anel_navy", "estrela", "navy", "ouro", "curia", "zap", "balao_o", "balao_n", "sub"):
@@ -242,11 +249,16 @@ def load_assets(img_dir, vo_dir):
     NF = int(round(DUR * FPS))
     assert DUR <= 60, f"vídeo passaria de 1 minuto ({DUR:.2f}s)"
     assert [norm(w["palavra"]) for w in ABRE["fala"]["palavras"]] == ["cúria", "online", "apresenta", "cúria", "zap"]
+    assert [norm(w["palavra"]) for w in FALAS[0]["palavras"]] == CHICLETE, "a 2ª fala mudou: refaça frase_chiclete"
     assert [norm(w["palavra"]) for w in FALAS[5]["palavras"]] == [
         "só", "no", "cúria", "zap", "o", "atendimento", "tem", "a", "identidade", "da", "sua", "paróquia"]
     assert [norm(w["palavra"]) for w in FIM["fala"]["palavras"]] == [
         "cúria", "online", "missão", "de", "servir", "a", "igreja"]
     build_timeline()
+
+
+CHICLETE = ["só", "o", "cúria", "zap", "dá", "a", "identidade", "visual", "da", "sua", "paróquia"]
+CAPA = False      # --capa: o 1º quadro do vídeo é a capa (a miniatura que WhatsApp e redes mostram)
 
 
 # ───────────────────────────── geometria ─────────────────────────────
@@ -284,6 +296,7 @@ COL_X = 560                        # eixo da coluna de texto no encerramento
 VERT = H > W
 TOPO_TX, TX_V = 200, 90
 V_TOPO = 830
+V_FIM = 950                        # topo da moldura no encerramento (vertical)
 if VERT:
     P_FORA = (760, H + 1150, 0.9, 0.12)
     P_INT = (W / 2, 1495, 0.42, 0.0)
@@ -306,11 +319,11 @@ def build_timeline():
     assert K["c_figuras"] >= 0.3, "a abertura precisa de tempo antes da fala"
     assert K["c_sub"] + 0.18 + 0.45 <= K["voa"], "a logo voa antes de terminar de se montar"
     assert K["c_onda"] + cm.ONDA_DUR <= K["voa"], "a onda ainda está na tela quando a logo voa"
-    # alfinetada: o logo do Zap sobe e some; os celulares genéricos entram
-    K["zap_sai"] = T[0] - 0.1
-    K["gen1"] = WT(1, "sistema") - 0.05
-    K["gen3"] = WT(1, "igual") - 0.05
-    K["gen_rot"] = WT(1, "todas") - 0.05
+    # frase "chiclete" (quase igual à do fim): o logo do Zap sobe e a frase entra embaixo, palavra por palavra;
+    # embaixo, "Em parceria com" + Cresol
+    K["zap_sobe"] = T[0] - 0.5                   # já parado quando ela diz "Só"
+    assert K["zap_sobe"] + 0.5 <= T[0] - 0.05 + FALAS[0]["palavras"][0]["ini"], "a frase entra com o logo subindo"
+    K["par_ini"] = K["zap_sobe"] + 0.35
     K["sw1"] = E[0] + 0.22
     K["dev_in"] = K["sw1"] + 0.05
     # personalidade: o balão chega e o nome da paróquia se destaca
@@ -329,16 +342,20 @@ def build_timeline():
     K["troca"] = K["tap_ctb"] + 0.16
     assert K["troca"] + 0.55 <= WT(4, "dízimo") - 0.02, "a folha de contribuição não abriu antes de 'dízimo'"
     K["tap_doa"] = WT(4, "doações") + 0.1
-    K["pix"] = WT(4, "pix") - 0.42
+    K["pix"] = WT(4, "conversa") - 0.3              # a mensagem do Pix chega quando ela diz "conversa"
     assert K["tap_doa"] + 0.15 <= K["pix"], "o Pix entra antes do toque em Doações"
-    K["qr"] = WT(4, "pix") + 0.03
-    K["conversa"] = WT(4, "conversa") - 0.1
+    K["msg"] = K["pix"] + 0.5                       # destaque na mensagem (depois de a conversa parar de subir)
+    K["qr"] = WT(4, "pix") + 0.03                   # e no QR Code em "Pix dinâmico"
+    assert K["qr"] - 0.3 >= K["msg"], "o destaque vai para o QR Code antes de pousar na mensagem"
+    K["cresol"] = WT(4, "cressol") - 0.05           # "em parceria com a Cresol"
+    K["taxa"] = WT(4, "taxa") - 0.05
     # integração
     K["int"] = E[3] + 0.15
     K["sinc"] = WT(5, "sincronizados") - 0.05
     K["sw2"] = E[4] + 0.26
     K["fim_nome"] = WT(6, "identidade") - 0.1
-    K["fim"] = E[5] + 0.12                       # encerramento da marca: o selo volta para o centro
+    K["fim"] = FIM["T"] - 0.33                   # encerramento da marca: o selo volta para o centro (a tela do
+    assert K["fim"] >= E[5] + 1.6                # Zap fica 1,5 s a mais que na 3ª versão, para dar tempo de ler)
     K["end_all"] = K["fim"] + 0.25
 
     # telas: (início, duração, tipo, de, para)
@@ -359,7 +376,7 @@ def build_timeline():
     if VERT:   # o celular embaixo do texto: o topo da moldura em V_TOPO (no fim, um pouco mais embaixo)
         z_balao = pose_on(*FOCO_CONTATO, 1.0, W / 2, V_TOPO + (FOCO_CONTATO[1] + BZ + AR) * 1.0)
         z_menu = pose_on(FW / 2, 0, 0.62, W / 2, V_TOPO + (BZ + AR) * 0.62)       # a tela inteira
-        z_fim = pose_on(*FOCO_CONTATO, 0.8, W / 2, 905 + (FOCO_CONTATO[1] + BZ + AR) * 0.8)
+        z_fim = pose_on(*FOCO_CONTATO, 0.8, W / 2, V_FIM + (FOCO_CONTATO[1] + BZ + AR) * 0.8)
     else:
         z_balao = pose_on(*FOCO_CONTATO, 1.0, 1240, 270)   # a câmera no contato (foto e nome da paróquia)
         z_menu = pose_on(*FOCO_MENU, 0.62, 530, 600)
@@ -399,8 +416,8 @@ def build_timeline():
     tr([(WT(4, "dízimo") - 0.05, R_DIZIMO, 0.0, False), (WT(4, "doações") - 0.05, R_DOACOES, 0.25, False),
         (K["tap_doa"], R_DOACOES, 0.0, True, (0.88, 0.5))], 18,
        max(WT(4, "dízimo") - 0.25, K["troca"] + 0.55), K["pix"] + 0.05)
-    tr([(K["qr"], R_QR, 0.0, False), (K["conversa"], R_PIXMSG, 0.3, False)], 20,
-       max(K["qr"] - 0.15, K["pix"] + 0.47), K["int"] + 0.05)     # depois de a conversa parar de subir
+    tr([(K["msg"], R_PIXMSG, 0.0, False), (K["qr"], R_QR, 0.3, False)], 20,
+       K["pix"] + 0.47, K["int"] + 0.05)     # depois de a conversa parar de subir
     for x in TRACKS:
         for (ta, *_), (tb, _, mv, *_) in zip(x["keys"], x["keys"][1:]):
             assert tb - mv >= ta - 1e-6, f"destaque: movimento que chega em {tb:.2f}s começa antes de {ta:.2f}s"
@@ -422,11 +439,12 @@ def build_timeline():
                 (WT(3, "santo") - 0.05, "halo", "Santo do dia", "z_orange", R_SANTO),
                 (WT(3, "agenda") - 0.05, "cal", "Agenda paroquial", "z_blue", R_AGENDA),
                 (WT(3, "localização") - 0.05, "pin", "Localização", "z_red", R_LOCAL)]),
-        dict(side="R", tag="CONTRIBUIÇÕES", g=("z_green2", "z_teal2"), head=["A qualquer hora,", "de qualquer lugar"],
+        dict(side="R", tag="CONTRIBUIÇÕES", g=("z_green2", "z_teal2"), head=["Direto na conversa"],
              t0=E[2] + 0.45, t1=K["int"] + 0.1, chips=[
                 (WT(4, "dízimo") - 0.05, "hand", "Dízimo e doações", "z_orange", R_DIZIMO),
-                (K["qr"] + 0.05, "pix", "Pix dinâmico gratuito", "z_teal", R_QR),
-                (K["conversa"], "chat", "Na própria conversa", "z_green2", R_PIXMSG)]),
+                (K["qr"] + 0.05, "cresol", "Pix dinâmico gratuito", "white", R_QR),
+                (K["cresol"], "parceria", "Em parceria com", "white", None),     # etiqueta branca com a logo
+                (K["taxa"], "coin", "Sem taxa por Pix recebido", "z_teal", None)]),
     ]
 
 
@@ -723,128 +741,6 @@ def iphone(c, t, pose):
     c.restore()
 
 
-# ───────────────────────────── alfinetada: celulares genéricos ─────────────────────────────
-GEN_W, GEN_H = 300, 600
-
-
-def celular_generico(c, cx, cy, s, a, rot=0.0):
-    """Um celular qualquer com uma tela de dízimo genérica, toda em cinza (sem imitar nenhum sistema)."""
-    if a <= MIN_P or s <= 0.01:
-        return
-    c.save()
-    c.translate(cx, cy)
-    c.rotate(rot)
-    c.scale(s, s)
-    c.push_group()
-    w, h = GEN_W, GEN_H
-    shadow(c, -w / 2, -h / 2, w, h, 40, 26, 0.22, 18)
-    rrect(c, -w / 2, -h / 2, w, h, 40)
-    col(c, "g_body")
-    c.fill()
-    rrect(c, -w / 2 + 12, -h / 2 + 12, w - 24, h - 24, 30)
-    col(c, "g_screen")
-    c.fill()
-    x0, y0 = -w / 2 + 12, -h / 2 + 12
-    iw = w - 24
-    rrect(c, x0, y0, iw, 92, 30)
-    col(c, "g_bar")
-    c.fill()
-    c.rectangle(x0, y0 + 50, iw, 42)
-    c.fill()
-    font(c, 30, bold=True)
-    text(c, "DÍZIMO", 0, y0 + 66, "white", align="c", track=3)
-    yy = y0 + 132
-    for k, wl in enumerate((0.62, 0.45)):
-        rrect(c, x0 + 26, yy + k * 30, iw * wl, 14, 7)
-        col(c, "g_line")
-        c.fill()
-    yy += 90
-    for lab in ("Nome", "CPF", "Valor"):
-        font(c, 18, bold=True)
-        text(c, lab, x0 + 26, yy, "g_text")
-        rrect(c, x0 + 22, yy + 12, iw - 44, 46, 10)
-        c.set_source_rgb(1, 1, 1)
-        c.fill_preserve()
-        col(c, "g_line")
-        c.set_line_width(2)
-        c.stroke()
-        yy += 86
-    rrect(c, x0 + 22, yy + 4, iw - 44, 56, 12)
-    col(c, "g_body2")
-    c.fill()
-    font(c, 22, bold=True)
-    text(c, "PAGAR", 0, yy + 40, "white", align="c", track=2)
-    c.pop_group_to_source()
-    c.paint_with_alpha(a)
-    c.restore()
-
-
-def genericos(c, t):
-    """Três celulares iguais (uma tela genérica de dízimo para qualquer paróquia), da fala 2 até a varredura."""
-    if t < K["gen1"] - 0.05 or t > K["sw1"] + 0.3:
-        return
-    sai = prog(t, K["sw1"] - 0.35, K["sw1"] + 0.05)
-    a = 1 - sai
-    cx, cy = W / 2, (1270 if VERT else 640)
-    gs = 0.8 if VERT else 0.88                # escala dos celulares
-    p1 = prog(t, K["gen1"], K["gen1"] + 0.55)
-    p3 = prog(t, K["gen3"], K["gen3"] + 0.6)
-    e3 = io3(p3)
-    dx = 330 if VERT else 380
-    labels = ("Paróquia A", "Paróquia B", "Paróquia C")
-    for k, (lado, lab) in enumerate(zip((-1, 0, 1), labels)):
-        if lado == 0:
-            s = gs * oback(p1, 1.5) if p1 < 1 else gs
-            x, rot, al = cx, 0.0, min(1.0, p1 * 2.5)
-        else:
-            if p3 <= 0:
-                continue
-            s = gs * lerp(0.92, 1.0, e3)
-            x, rot, al = cx + lado * dx * e3, lado * 0.06 * (1 - e3), min(1.0, p3 * 3)
-        celular_generico(c, x, cy + 40 * sai, s * (1 - 0.06 * sai), al * a, rot)
-        q = prog(t, K["gen_rot"] + 0.08 * k, K["gen_rot"] + 0.08 * k + 0.4)
-        if q > MIN_P:                         # o nome da paróquia em cima de cada um (a tela é a mesma)
-            font(c, 26, bold=True)
-            yl = cy - GEN_H * gs / 2 - 36 + 10 * (1 - out3(q))
-            ic_x = x - adv(c, lab) / 2 - 22
-            c.save()
-            c.translate(ic_x, yl - 9)
-            c.scale(1.05, 1.05)
-            icon(c, "church", 0, 0, "g_text")
-            c.restore()
-            text(c, lab, x + 12, yl, "g_text", out3(q) * a, align="c")
-    # o igual: um sinal de "=" entre os celulares quando os três aparecem
-    q = prog(t, K["gen3"] + 0.4, K["gen3"] + 0.8)
-    if q > MIN_P:
-        for lado in (-1, 1):
-            xm = cx + lado * dx / 2
-            for dy in (-9, 9):
-                L = 20 * out3(q)
-                c.move_to(xm - L, cy + dy)
-                c.line_to(xm + L, cy + dy)
-                col(c, "g_text", a * out3(q))
-                c.set_line_width(6)
-                c.set_line_cap(cairo.LINE_CAP_ROUND)
-                c.stroke()
-    # a frase, com as palavras entrando quando são faladas
-    w_ = FALAS[0]["palavras"]
-    idx = {norm(w["palavra"]): i for i, w in reversed(list(enumerate(w_)))}
-    it = [(s_, M[0] + w_[idx[norm(s_.strip(","))]]["ini"], cor, True) for s_, cor in (
-        ("Identidade", "z_ink"), ("visual", "z_ink"), ("genérica,", "g_body2"))]
-    it2 = [(s_, M[0] + w_[idx[norm(s_)]]["ini"], "z_sub", False) for s_ in
-           ("igual", "para", "todas", "as", "paróquias")]
-    c.push_group()
-    if VERT:   # em três linhas, em cima dos celulares
-        synced_words(c, it[:2], W / 2, 620, 68, t)
-        synced_words(c, it[2:], W / 2, 702, 68, t)
-        synced_words(c, it2, W / 2, 784, 46, t)
-    else:
-        synced_words(c, it, W / 2, 150, 60, t)
-        synced_words(c, it2, W / 2, 222, 44, t)
-    c.pop_group_to_source()
-    c.paint_with_alpha(a)
-
-
 # ───────────────────────────── logo do Cúria Zap ─────────────────────────────
 ZNAVY, ZOURO = cm.NAVY, cm.LARANJA
 
@@ -1114,6 +1010,9 @@ def rings(c, t, pose):
 def icon(c, name, x, y, color="white"):
     """Ícones de traço de 20 px; os que não existem em pay_video são desenhados aqui."""
     novos = ("church", "noapp", "book", "halo", "cal", "pin", "hand", "pix", "user", "tag", "coin")
+    if name == "cresol":        # símbolo da Cresol (o anel) no círculo branco da etiqueta
+        crl.simbolo(c, x, y, 46)
+        return
     if name not in novos:
         icon_base(c, name, x, y, color)
         return
@@ -1264,6 +1163,50 @@ def chip(c, x, y, label, ic, icol, t, t0, size=29, src=None, light=False, h=72):
     c.restore()
 
 
+def chip_parceria(c, x, y, t, t0, h=72, size=27, light=False):
+    """Etiqueta branca "Em parceria com" + a logo da Cresol em cores, no lugar de uma etiqueta da coluna."""
+    p = prog(t, t0, t0 + 0.42)
+    if p <= MIN_P:
+        return
+    font(c, size)
+    tw = adv(c, "Em parceria com")
+    lh = 40
+    w = 32 + tw + 16 + lh * crl.LARG_H + 32
+    e = oback(p, 1.7)
+    c.save()
+    c.translate(x + 30 * (1 - out3(p)), y)
+    c.scale(max(e, 0.01), max(e, 0.01))
+    c.push_group()
+    shadow(c, 0, -h / 2, w, h, h / 2, 16, 0.2 if light else 0.4, 8)
+    rrect(c, 0, -h / 2, w, h, h / 2)
+    c.set_source_rgb(1, 1, 1)
+    c.fill_preserve()
+    col(c, "z_lline")
+    c.set_line_width(1.5)
+    c.stroke()
+    text(c, "Em parceria com", 32, size * 0.36, "z_sub")
+    crl.horizontal(c, 32 + tw + 16, -lh / 2 - 1, lh)
+    c.pop_group_to_source()
+    c.paint_with_alpha(min(1.0, p * 2.5))
+    c.restore()
+
+
+def parceria(c, x, y, t, t0, size=32, lh=62, a=1.0, align="c"):
+    """"Em parceria com" + a logo da Cresol (como no Cúria Festa); y = meio da linha; align "c" (x = centro) ou "l"."""
+    p = prog(t, t0, t0 + 0.5)
+    if p <= MIN_P or a <= MIN_P:
+        return
+    font(c, size)
+    tw = adv(c, "Em parceria com")
+    lw = lh * crl.LARG_H
+    x0 = x - (tw + 20 + lw) / 2 if align == "c" else x
+    c.save()
+    c.translate(0, 16 * (1 - out3(p)))
+    text(c, "Em parceria com", x0, y + size * 0.36, "z_sub", out3(p) * a)
+    crl.horizontal(c, x0 + tw + 20, y - lh / 2, lh, "cor", out3(p) * a)
+    c.restore()
+
+
 _SRC = {}   # de onde cada etiqueta sai (calculado uma vez por processo)
 
 
@@ -1305,7 +1248,10 @@ def sections(c, t):
         head_lines(c, s["head"], tx, top + 49 + 34 + size * 0.8, size, size * 1.18, "white", t, t0 + 0.1)
         y = top + 49 + 34 + alt + 46 + 36
         for k, (tc, ic, label, icol, r) in enumerate(s["chips"]):
-            chip(c, tx, y + k * slot, label, ic, icol, t, tc, src=chip_src(r, tc))
+            if ic == "parceria":
+                chip_parceria(c, tx, y + k * slot, t, tc)
+            else:
+                chip(c, tx, y + k * slot, label, ic, icol, t, tc, src=chip_src(r, tc))
         c.pop_group_to_source()
         c.paint_with_alpha(a)
 
@@ -1314,9 +1260,19 @@ def sections(c, t):
 CL_S, CL_TOPO = 1.25, 120           # logo vertical da Cúria na abertura (escala e topo)
 CL_FIM_S, CL_FIM_TOPO = 1.08, 140   # e no encerramento
 ZL_S, ZL_Y = 0.78, 330              # logo do Cúria Zap na abertura (escala e topo)
+ZL_S2, ZL_Y2 = 0.6, 150             # e depois de subir para a frase chiclete
+FR_Y, FR_SIZE, PAR_Y = (668, 760), 70, 944     # linhas da frase, tamanho e a linha "Em parceria com" + Cresol
+PAR_S, PAR_LH = 32, 62              # tamanho do texto e altura da logo na linha da parceria
+FIM_Y, FIM_SIZE, FIM_PAR = (640, 712), 50, 850  # tela do fim: linhas da frase, tamanho e a parceria
+FIM_LS, FIM_LY = 0.56, 170          # e o logo do Zap
 if VERT:                            # no meio da altura
     CL_TOPO, CL_FIM_TOPO = 560, 590
     ZL_S, ZL_Y = 0.74, 700
+    ZL_S2, ZL_Y2 = 0.62, 420
+    FR_Y, FR_SIZE, PAR_Y = (968, 1060, 1152), 76, 1330
+    PAR_S, PAR_LH = 36, 70
+    FIM_Y, FIM_SIZE, FIM_PAR = (610, 678, 746), 52, 864
+    FIM_LS, FIM_LY = 0.56, 175
 
 
 def apresenta(c, t, a=1.0, dy=0.0):
@@ -1424,29 +1380,49 @@ def final(c, t):
         c.set_line_width(4)
         c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.stroke()
+    parceria(c, W / 2, yb + 140, t, FIM["M"] + wf[-1]["ini"] + 0.3, size=PAR_S, lh=PAR_LH)
 
 
 def intro(c, t):
-    """Abertura: "Cúria Online apresenta" e o logo do Cúria Zap se monta no centro; quando a fala da alfinetada começa,
-    ele sobe e some."""
+    """Abertura: "Cúria Online apresenta" e o logo do Cúria Zap se monta no centro; na 2ª fala ele sobe e a frase
+    chiclete entra embaixo, com "Em parceria com" + Cresol; a varredura leva tudo."""
     if t >= K["sw1"]:
         return
     curia_abertura(c, t)
     f0 = K["zap_in"]
     if t < f0:
         return
-    sai = io3(prog(t, K["zap_sai"], K["zap_sai"] + 0.55))
-    if sai >= 1:
-        return
+    sobe = io3(prog(t, K["zap_sobe"], K["zap_sobe"] + 0.5))
     zw, zh = ZGEO["tamanho"]
-    s = ZL_S * lerp(1.0, 0.7, sai)
+    s = lerp(ZL_S, ZL_S2, sobe)
     x = W / 2 - zw * s / 2
-    y = lerp(ZL_Y, -40, sai)
+    y = lerp(ZL_Y, ZL_Y2, sobe)
     gl = prog(t, f0, f0 + 0.5) * (1 - prog(t, f0 + 1.0, f0 + 2.2))
     if gl > MIN_P:
         glow(c, x + 195 * s, y + 160 * s, 360, "z_orange", 0.22 * gl)
-    zap_logo(c, x, y, s, t, f0, a=1 - sai)
+    zap_logo(c, x, y, s, t, f0)
     zap_brilho(c, x, y, s, prog(t, f0 + 1.3, f0 + 2.0))
+    frase_chiclete(c, t)
+    parceria(c, W / 2, PAR_Y, t, K["par_ini"], size=PAR_S, lh=PAR_LH)
+
+
+def frase_chiclete(c, t):
+    """"Só o Cúria Zap dá a identidade visual da sua paróquia", palavra por palavra, com um traço laranja no fim."""
+    w_ = FALAS[0]["palavras"]
+    rot = ["Só", "o", "Cúria", "Zap", "dá", "a", "identidade", "visual", "da", "sua", "paróquia"]
+    it = [(s_, M[0] + w_[j]["ini"], "z_ink" if j < 6 else "z_orange2", True) for j, s_ in enumerate(rot)]
+    linhas = (it[:6], it[6:]) if not VERT else (it[:6], it[6:8], it[8:])
+    for ln, y in zip(linhas, FR_Y):
+        synced_words(c, ln, W / 2, y, FR_SIZE, t)
+    q = prog(t, M[0] + w_[-1]["fim"] - 0.1, M[0] + w_[-1]["fim"] + 0.5)
+    if q > MIN_P:
+        L = 300 * out3(q)
+        c.move_to(W / 2 - L, FR_Y[-1] + 48)
+        c.line_to(W / 2 + L, FR_Y[-1] + 48)
+        col(c, "z_orange", 0.9)
+        c.set_line_width(4)
+        c.set_line_cap(cairo.LINE_CAP_ROUND)
+        c.stroke()
 
 
 def outro(c, t):
@@ -1461,8 +1437,8 @@ def outro(c, t):
     c.translate(-90 * io3(sai), 0)
     w_ = FALAS[5]["palavras"]
     zw, zh = ZGEO["tamanho"]
-    s = 0.6 if VERT else 0.56
-    lx, ly = COL_X - zw * s / 2, (190 if VERT else 170)
+    s = FIM_LS
+    lx, ly = COL_X - zw * s / 2, FIM_LY
     zap_logo(c, lx, ly, s, t, K["sw2"] + 0.05, pontos=True)
     zap_brilho(c, lx, ly, s, prog(t, M[5] + w_[3]["ini"], M[5] + w_[3]["ini"] + 0.8))
     it = [(s_, M[5] + w_[j]["ini"], "z_ink", True) for j, s_ in enumerate(
@@ -1470,15 +1446,10 @@ def outro(c, t):
     it2 = [(s_, M[5] + w_[7 + j]["ini"], cc, True) for j, (s_, cc) in enumerate(
         [("a", "z_ink"), ("identidade", "z_orange2"), ("da", "z_orange2"), ("sua", "z_orange2"),
          ("paróquia", "z_orange2")])]
-    if VERT:   # três linhas, entre o logo e o celular
-        synced_words(c, it[:4], COL_X, 660, 52, t)
-        synced_words(c, it[4:], COL_X, 728, 52, t)
-        synced_words(c, it2, COL_X, 796, 52, t)
-        y_tr = 836
-    else:
-        synced_words(c, it, COL_X, 640, 50, t)
-        synced_words(c, it2, COL_X, 712, 50, t)
-        y_tr = 752
+    linhas = (it[:4], it[4:], it2) if VERT else (it, it2)    # no vertical, três linhas entre o logo e o celular
+    for ln, y in zip(linhas, FIM_Y):
+        synced_words(c, ln, COL_X, y, FIM_SIZE, t)
+    y_tr = FIM_Y[-1] + 40
     q = prog(t, M[5] + w_[-1]["fim"] - 0.1, M[5] + w_[-1]["fim"] + 0.5)
     if q > MIN_P:
         L = 260 * out3(q)
@@ -1488,18 +1459,56 @@ def outro(c, t):
         c.set_line_width(4)
         c.set_line_cap(cairo.LINE_CAP_ROUND)
         c.stroke()
+    parceria(c, COL_X, FIM_PAR, t, M[5] + w_[-1]["fim"] + 0.05)
     c.pop_group_to_source()
     c.paint_with_alpha(1 - sai)
 
 
+def capa(c):
+    """Capa do vídeo (miniatura): fundo claro, o logo do Cúria Zap, a frase chiclete em letras grandes, a etiqueta
+    "Pix dinâmico gratuito" com o símbolo da Cresol, "Em parceria com" + Cresol e o celular direto no fundo, com o
+    contato da paróquia em destaque. 16:9: texto à esquerda e celular à direita; 9:16: empilhado."""
+    c.set_source(GRAD_L)
+    c.paint()
+    if VERT:
+        glow(c, 300, 520, 900, "z_orange", 0.16)
+        glow(c, 860, 1500, 900, "z_navy2", 0.10)
+    else:
+        glow(c, 500, 430, 900, "z_orange", 0.16)
+        glow(c, 1560, 820, 800, "z_navy2", 0.10)
+    c.set_source_surface(DOTS_L, -cv.DOT_SP, -cv.DOT_SP)
+    c.mask(DOT_MASK)
+    if VERT:
+        lg, pl, x0, ys, maxw, chip_y, par_y = (84, 96, 0.5), (92, 452), 86, (620, 722, 824), 910, 930, 1040
+        pose = pose_on(FW / 2, FH / 2, 0.44, W / 2, 1540)
+        pose = (pose[0], pose[1], pose[2], 0.04)
+    else:
+        lg, pl, x0, ys, maxw, chip_y, par_y = (100, 54, 0.46), (108, 392), 100, (556, 660, 764), 1000, 866, 976
+        pose = (1430, 548, 0.53, 0.04)
+    zap_logo(c, lg[0], lg[1], lg[2], 1000.0, 0.0)
+    pill(c, pl[0], pl[1], "ATENDIMENTO NO WHATSAPP", "z_green2", "z_teal2", 1000.0, 0.0, size=30 if VERT else 28)
+    linhas = (("Só o Cúria Zap dá", "z_ink"), ("a identidade visual", "z_orange2"), ("da sua paróquia", "z_orange2"))
+    font(c, 100, bold=True)
+    fs = min(100.0, 100.0 * maxw / max(adv(c, a) for a, _ in linhas))
+    font(c, fs, bold=True)
+    for (txt_, cor_), y_ in zip(linhas, ys):
+        text(c, txt_, x0, y_, cor_)
+    chip(c, x0 + 4, chip_y, "Pix dinâmico gratuito", "cresol", "white", 1000.0, 0.0, size=31, light=True, h=74)
+    parceria(c, x0 + 8, par_y, 1000.0, 0.0, size=34, lh=66, align="l")
+    t_c = K["contato"] + 0.6                 # a conversa com o contato da paróquia em destaque
+    iphone(c, t_c, pose)
+
+
 def frame(c, t):
     c.new_path()
+    if CAPA and t < 0.5 / FPS:
+        capa(c)
+        return
     pose = phone_pose(t)
     bg(c, t, pose)
     if navy_now(t) or t >= K["sw2"]:
         rings(c, t, pose)
     intro(c, t)
-    genericos(c, t)
     integracao(c, t, pose)
     iphone(c, t, pose)
     sections(c, t)
@@ -1702,11 +1711,10 @@ def synth_audio(vo_dir, out_wav):
     add(sfx, pop(), f0 + 0.69, 0.13, 0.45)
     for i in range(6):
         add(sfx, blip(93 + (i % 3), 0.03), f0 + 0.95 + i * 0.14, 0.012, 0.45)
-    # alfinetada: os celulares genéricos caem com uma pancada abafada
-    add(sfx, whoosh(0.5, 0.3, 300, 3000), K["zap_sai"], 0.08)
-    add(sfx, thud(), K["gen1"] + 0.12, 0.3)
-    add(sfx, thud(), K["gen3"] + 0.15, 0.22, -0.4)
-    add(sfx, thud(), K["gen3"] + 0.2, 0.22, 0.4)
+    # frase chiclete: o logo do Zap sobe, a frase entra e a parceria com a Cresol aparece embaixo
+    add(sfx, whoosh(0.5, 0.3, 300, 3000), K["zap_sobe"], 0.08)
+    add(sfx, bell(81, 2.0), WT(1, "identidade"), 0.06, 0.2)
+    add(sfx, blip(86, 0.05), K["par_ini"] + 0.05, 0.03, -0.2)
     for tc in (K["sw1"], K["sw2"]):
         add(sfx, whoosh(0.9, 0.42, 200, 6500), tc - 0.42, 0.24)
         add(sfx, boom(), tc, 0.2)
@@ -1803,7 +1811,9 @@ def synth_audio(vo_dir, out_wav):
 
 
 # ───────────────────────────── saída ─────────────────────────────
-def _init(img_dir, vo_dir):
+def _init(img_dir, vo_dir, capa_=False):
+    global CAPA
+    CAPA = capa_
     load_assets(img_dir, vo_dir)
 
 
@@ -1844,14 +1854,26 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--imagens", required=True)
     ap.add_argument("--vo", required=True)
-    ap.add_argument("--out", default=os.path.join(os.path.expanduser("~"), "Downloads", "curia-zap-apresentacao.mp4"))
+    ap.add_argument("--out", default="curia-zap-apresentacao.mp4",
+                    help="na pasta do projeto: Apresentações/Horizontal ou Apresentações/Vertical")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--stills", default="")
     ap.add_argument("--dir", default=".")
     ap.add_argument("--audio", default="", help="só gera a trilha neste .wav")
     ap.add_argument("--vertical", action="store_true", help="1080x1920 (lido antes dos imports)")
+    ap.add_argument("--capa", action="store_true", help="o 1º quadro do vídeo é a capa")
+    ap.add_argument("--thumb", default="", help="só grava a capa neste PNG")
     args = ap.parse_args()
+    global CAPA
+    CAPA = args.capa
     load_assets(args.imagens, args.vo)
+    if args.thumb:
+        surf = cairo.ImageSurface(cairo.FORMAT_RGB24, W, H)
+        c = cairo.Context(surf)
+        capa(c)
+        surf.write_to_png(args.thumb)
+        print("capa:", args.thumb)
+        return
     if args.audio:
         l0, l1, pk = synth_audio(args.vo, args.audio)
         print(f"áudio: {l0:.1f} → {l1:.1f} LUFS, pico {pk:.3f}")
@@ -1877,7 +1899,7 @@ def main():
     nw = max(1, args.workers)
     bounds = [round(NF * i / nw) for i in range(nw + 1)]
     jobs = [(i, bounds[i], bounds[i + 1], os.path.join(tmp, f"parte_{i}.mp4")) for i in range(nw)]
-    with Pool(nw, initializer=_init, initargs=(args.imagens, args.vo)) as pool:
+    with Pool(nw, initializer=_init, initargs=(args.imagens, args.vo, args.capa)) as pool:
         codes = pool.map(_chunk, jobs)
     if any(codes):
         sys.exit("falha ao renderizar partes:\n" + "\n".join(str(x) for x in codes if x))
