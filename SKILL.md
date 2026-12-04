@@ -27,7 +27,7 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
   cobrança Pix gerada pelo banco parceiro (a **Cresol**) na conta em que a paróquia recebe o dinheiro dos fiéis. Na
   maioria dos bancos a instituição paga uma taxa por Pix recebido (uns R$ 0,10 cada); com a Cúria não há taxa. Sempre
   que o vídeo mostrar Pix, **diga que é gratuito**, numa menção só: a fala aprovada no Cúria Eventos é "E a paróquia
-  recebe pelo Pix dinâmico, que é gratuito com a Cresol: sem taxa por Pix recebido." (o usuário gostou do "sem
+  recebe pelo Pix dinâmico, que é gratuito em parceria com a Cresol: sem taxa por Pix recebido." (o usuário gostou do "sem
   taxa"). Na tela, leve: etiqueta "Gratuito", selo pequeno "GRÁTIS"; taxa riscada e R$ 0,00 "forçou muito". Não
   compare com outros bancos.
   **Cresol junto do Pix dinâmico gratuito** (pedido do usuário em 03/12/2026, vale para todos os vídeos): sempre que
@@ -38,11 +38,14 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
   "s" medindo a fricativa (`fricativa.py`): sem vibração grave (surdo) e ~130 ms; o "z" tem grave forte e ~60 ms (no
   Festa Cresol: "Cressol" 140 ms, grave 0,02; "Cresol" grave 0,14). Logo da Cresol: em vetor, `cresol_logo.py` com
   `base/marca/cresol.svg` (o SVG oficial do site da Cresol, horizontal; anel laranja `#F48321`, símbolo e nome verde
-  `#025C45`; modos "cor" e "branco", horizontal, vertical ou só o símbolo); em imagem, `base/marca/cresol.png`
-  (500x342, vertical com o slogan). Mostre a marca, mas **sem exagero, para não perder o sentido**: no Cúria Eventos é a etiqueta "Pix dinâmico Cresol" e um rodapé no cartão da
-  paróquia ("Pix dinâmico" + logo com 80 px de altura) que pulsa de leve quando a voz diz "Cresol", e no fechamento
-  a etiqueta "Pix gratuito Cresol" (símbolo da Cresol no lugar do ícone, "Cresol" no verde da marca). Nada de logo
-  gigante, tela só da Cresol ou vinheta do banco.
+  `#025C45`; modos "cor" e "branco", horizontal, vertical ou só o símbolo). A imagem antiga
+  (`cresol.png`) foi apagada em 03/12/2026, quando o usuário mandou trocar todas pela logo nova: use sempre o vetor.
+  Mostre a marca, mas **sem exagero, para não perder o sentido**. No Cúria Eventos (pedido de 03/12/2026: "SEMPRE q
+  falar de pix... coloca a logo da cresol"): etiquetas "Pix dinâmico gratuito" e "Em parceria com a Cresol"; um
+  cartão branco "Pix dinâmico gratuito / em parceria com a" + logo vertical da Cresol quando a voz fala do Pix
+  (`pix_parceria`, ~22 s); o cartão da paróquia com o rodapé "em parceria com a" + logo (~27 s); e no fechamento a
+  etiqueta "Pix dinâmico gratuito" com "Em parceria com a" + logo embaixo das etiquetas. Nada de logo gigante, tela
+  só da Cresol ou vinheta do banco.
   **Quem paga usa um Pix comum**: o fiel/participante "paga no Pix", nunca "paga pelo Pix dinâmico" (o usuário corrigiu).
   O Pix dinâmico é do lado da **paróquia**, que recebe por ele: "a paróquia recebe pelo Pix dinâmico, que é gratuito".
 - **Cúria Eventos**: a integração com o **Cúria Festa é opcional** (nunca "já vem integrado"); com o Cúria Online é
@@ -53,7 +56,7 @@ copie o script do vídeo mais parecido para a pasta de trabalho e adapte; não c
 - Vídeos **curtos** ("o mais breve possível"); tutoriais até ~1 min; apresentações 30–50 s.
 - Voz não muito rápida (o usuário reclamou de vídeo corrido): rate +0% a +8%.
 - Formato padrão 1920x1080 @ 60 fps (16:9); vertical (1080x1920) só quando pedir: os scripts que aceitam
-  `--vertical` (hoje `festa_maq_video.py`, `maquininha_video.py`, `zap_video.py` e `fiel_video.py`) ligam `CURIA_VERTICAL=1` antes de importar `curia_video` (W e H trocam) e o
+  `--vertical` (hoje `festa_maq_video.py`, `maquininha_video.py`, `zap_video.py`, `fiel_video.py` e `eventos_video.py`) ligam `CURIA_VERTICAL=1` antes de importar `curia_video` (W e H trocam) e o
   selo do `curia_marca` vai para o canto de **cima** à direita (embaixo fica o aparelho). Num script sem `--vertical`,
   faça o mesmo: texto em cima, aparelho embaixo no meio, a mesma narração e a mesma trilha.
 - **Salve o MP4 na pasta em que o usuário está trabalhando** (o diretório de trabalho da sessão, ex.
@@ -252,8 +255,29 @@ vídeo do Fiel Online e do Cúria Zap. Para Cúria Festa e Curia Pay, pergunte a
   exemplo.com.br, conferidos com o leitor.
 - Arquivos prontos: `base/eventos/telas/` (web_*.png e telas.json de `eventos_telas.py`; ev_*.png e ev_logo.json, o
   logo em partes, 2400x741, k=3) e `base/eventos/narracao/`. Para `--imagens`, junte numa pasta `base/marca/*`,
-  `base/15.png`, `base/32.png` e `base/eventos/telas/*` (a logo da Cresol vem de `base/marca/cresol.png`). Entrega em
+  `base/15.png`, `base/32.png` e `base/eventos/telas/*` (a logo da Cresol vem de `base/marca/cresol.svg`). Entrega em
   `Apresentações\Horizontal\curia-eventos-apresentacao.mp4` (com `-capa.jpg`).
+- Parceria Cresol (03/12/2026): fala 5 "...que é gratuito em parceria com a Cressol: sem taxa por Pix recebido.";
+  cartão `pix_parceria` e rodapé no cartão da paróquia (ver a regra do Pix dinâmico); o fechamento do produto fica
+  `SEGURA_FIM` = 2 s a mais na tela ("deixar mais tempo nesta tela pro pessoal ler"). Vídeo com ~56 s.
+- **Vertical** (`--vertical`, `Apresentações\Vertical\curia-eventos-apresentacao-vertical.mp4`): as cenas de
+  notebook e celular são o palco 16:9 desenhado em escala (`palco()`: `PALCO_S` 0,88, centro (1288, 550) do 16:9 em
+  (W/2, `PALCO_Y` 1250)); o texto da seção fica nativo em cima (título 74 px); a integração vira uma coluna (Cúria
+  Online, Eventos, Festa); no fechamento as etiquetas vão uma por linha. Selo em cima à direita.
+- **Versão Cresol** (`--cresol`, 04/12/2026, "faca uma versao horizontal e vertical, pra versao cresol"): o Estilo
+  Cresol do Curia Pay maquininha. Laranja (`m_hi` → `m_lo`) abrindo em círculo a partir da logo do Eventos e o claro
+  voltando em círculo no bordão da Cúria; logo do Eventos branca (`EV_NAVY = EV_LARANJA` = branco), títulos brancos,
+  "num só lugar" e textos de apoio em creme `m_clara`, etiquetas brancas, pílulas verdes (`m_cresolg` →
+  `m_cresolg2`), faixas verde/laranja; no fechamento "Em parceria com a" + logo da Cresol **branca**. A etiqueta "Em
+  parceria com a Cresol" leva um check verde no lugar do símbolo da Cresol (o cartão ao lado já mostra a logo: não
+  repetir no mesmo quadro). Capa própria (`capa_cresol`): logo branca, pílula verde "INSCRIÇÕES ONLINE", "Inscrição,
+  / Pix e check-in / num só lugar", etiqueta "Pix dinâmico gratuito", "Em parceria com a" + Cresol branca, iPhone com
+  a página pública sobre um brilho `m_hi` e o cartão "Inscrição confirmada"; no 9:16 tudo empilhado e o iPhone
+  embaixo à direita. Narração e tempos iguais aos da versão normal. Entregas:
+  `Apresentações\Horizontal\curia-eventos-apresentacao-cresol.mp4` e
+  `Apresentações\Vertical\curia-eventos-apresentacao-cresol-vertical.mp4` (cada um com `-capa.jpg`). Comando:
+  `eventos_video.py --cresol [--vertical] --imagens PASTA --vo base/eventos/narracao --out X.mp4 --workers 6 --capa`
+  (`--thumb capa.png` grava só a capa).
 
 ## Conferência antes de entregar
 - Capa: o 1º quadro do MP4 é a capa, a capa está embutida (`ffprobe` mostra o stream `attached_pic`) e o JPG está na

@@ -306,12 +306,13 @@ PAUSAS = {"escala3": (0.35, 0.45)}
 # eventos" na transcrição); com a ordem e o ponto abaixo ela fala certo.
 # Fala 5: o usuário pediu "Cresol" logo depois de "gratuito" (03/12/2026); na tela, rodapé discreto com a logo.
 # A voz lê "Cresol" como "Crezol"; o certo é "Cressol" (som de dois ss): escrito "Cressol" só aqui, na tela é Cresol.
+# Depois o usuário pediu "gratuito em parceria com a Cresol" (como no Festa e na maquininha).
 FALAS_EVENTOS = [
     "Cúria Online apresenta: Cúria Eventos.",
     "Retiro, encontro, peregrinação ou rifa: a paróquia cria tudo no Cúria Eventos, em poucos passos.",
     "E monta a página pública do jeito que quiser: modelos, cores, fotos e textos.",
     "O participante abre a página pelo link ou pelo QR Code, se inscreve e paga no Pix, com aprovação na hora.",
-    "E a paróquia recebe pelo Pix dinâmico, que é gratuito com a Cressol: sem taxa por Pix recebido.",
+    "E a paróquia recebe pelo Pix dinâmico, que é gratuito em parceria com a Cressol: sem taxa por Pix recebido.",
     "A confirmação já traz o ingresso com QR Code, e na entrada a equipe faz o check-in.",
     "No painel, você acompanha inscritos, recebimentos e presença, com relatórios em PDF e Excel.",
     "Tudo integrado ao Cúria Online e, se quiser, ao Cúria Festa.",
